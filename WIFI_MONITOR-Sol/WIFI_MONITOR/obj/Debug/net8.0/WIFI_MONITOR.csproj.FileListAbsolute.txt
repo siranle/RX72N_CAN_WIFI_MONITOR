@@ -1,0 +1,15 @@
+C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\WIFI_MONITOR-Sol\WIFI_MONITOR\bin\Debug\net8.0\WIFI_MONITOR.exe
+C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\WIFI_MONITOR-Sol\WIFI_MONITOR\bin\Debug\net8.0\WIFI_MONITOR.deps.json
+C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\WIFI_MONITOR-Sol\WIFI_MONITOR\bin\Debug\net8.0\WIFI_MONITOR.runtimeconfig.json
+C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\WIFI_MONITOR-Sol\WIFI_MONITOR\bin\Debug\net8.0\WIFI_MONITOR.dll
+C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\WIFI_MONITOR-Sol\WIFI_MONITOR\bin\Debug\net8.0\WIFI_MONITOR.pdb
+C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\WIFI_MONITOR-Sol\WIFI_MONITOR\obj\Debug\net8.0\WIFI_MONITOR.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\WIFI_MONITOR-Sol\WIFI_MONITOR\obj\Debug\net8.0\WIFI_MONITOR.AssemblyInfoInputs.cache
+C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\WIFI_MONITOR-Sol\WIFI_MONITOR\obj\Debug\net8.0\WIFI_MONITOR.AssemblyInfo.cs
+C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\WIFI_MONITOR-Sol\WIFI_MONITOR\obj\Debug\net8.0\WIFI_MONITOR.csproj.CoreCompileInputs.cache
+C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\WIFI_MONITOR-Sol\WIFI_MONITOR\obj\Debug\net8.0\WIFI_MONITOR.sourcelink.json
+C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\WIFI_MONITOR-Sol\WIFI_MONITOR\obj\Debug\net8.0\WIFI_MONITOR.dll
+C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\WIFI_MONITOR-Sol\WIFI_MONITOR\obj\Debug\net8.0\refint\WIFI_MONITOR.dll
+C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\WIFI_MONITOR-Sol\WIFI_MONITOR\obj\Debug\net8.0\WIFI_MONITOR.pdb
+C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\WIFI_MONITOR-Sol\WIFI_MONITOR\obj\Debug\net8.0\WIFI_MONITOR.genruntimeconfig.cache
+C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\WIFI_MONITOR-Sol\WIFI_MONITOR\obj\Debug\net8.0\ref\WIFI_MONITOR.dll
