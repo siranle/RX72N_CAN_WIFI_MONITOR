@@ -1,0 +1,96 @@
+Renesas Optimizing Linker (W2.07.00 )             25-May-2026 13:19:52
+
+*** Options ***
+
+-subcommand=LinkerCAN_API_Demo_RX63N_RDK.tmp
+-noprelink 
+-input=".\r_bsp/board/rdkrx63n\lowlvl.obj"
+-input=".\r_bsp/board/rdkrx63n\dbsct.obj"
+-input=".\r_bsp/board/rdkrx63n\flash_options.obj"
+-input=".\r_bsp/board/rdkrx63n\hwsetup.obj"
+-input=".\r_bsp/board/rdkrx63n\lcd.obj"
+-input=".\r_bsp/board/rdkrx63n\lowsrc.obj"
+-input=".\r_bsp/board/rdkrx63n\resetprg.obj"
+-input=".\r_bsp/board/rdkrx63n\sbrk.obj"
+-input=".\r_bsp/board/rdkrx63n\vecttbl.obj"
+-input=".\r_glyph/src/glyph/drivers\st7579_lcd.obj"
+-input=".\r_glyph/src/glyph/fonts\bitmap_font.obj"
+-input=".\r_glyph/src/glyph/fonts\font_8x16.obj"
+-input=".\r_glyph/src/glyph/fonts\font_8x8.obj"
+-input=".\r_glyph/src/glyph/fonts\font_helvr10.obj"
+-input=".\r_glyph/src/glyph/fonts\font_winfreesystem14x16.obj"
+-input=".\r_glyph/src/glyph/fonts\font_x5x7.obj"
+-input=".\r_glyph/src/glyph/fonts\font_x6x13.obj"
+-input=".\r_glyph/src/glyph\glyph.obj"
+-input=".\r_glyph/src\r_glyph.obj"
+-input=".\r_glyph/src\r_glyph_register.obj"
+-input=".\r_rspi_rx600/src\r_rspi_rx600.obj"
+-input=".\src\can_api_demo.obj"
+-input=".\src\main.obj"
+-input=".\src\r_can_api.obj"
+-input=".\src\switches.obj"
+-library=".\CAN_API_Demo_RX63N_RDK.lib"
+-output="CAN_API_Demo_RX63N_RDK.abs" 
+-form=absolute 
+-nomessage 
+-list 
+-nooptimize 
+-start=SU,SI,B_1,R_1,B_2,R_2,B,R/04,C_1,C_2,C,C$*,D*,W*,L,P/0FFF00000,FIXEDVECT/0FFFFFF90 
+-rom=D=R,D_1=R_1,D_2=R_2 
+-nologo
+
+*** Error information ***
+
+*** Mapping List ***
+
+SECTION                            START      END         SIZE   ALIGN
+SU
+                                  00000004  00001003      1000   4
+SI
+                                  00001004  00001403       400   4
+B_1
+                                  00001404  0000142e        2b   1
+R_1
+                                  0000142f  00001483        55   1
+B_2
+                                  00001484  00001484         0   1
+R_2
+                                  00001484  00001484         0   1
+B
+                                  00001484  0000194b       4c8   4
+R
+                                  0000194c  000037eb      1ea0   4
+$ADDR_C_FF7FFFE8
+                                  ff7fffe8  ff7fffff        18   1
+C_1
+                                  fff00000  fff0354c      354d   1
+C_2
+                                  fff0354e  fff0374f       202   2
+C
+                                  fff03750  fff03913       1c4   4
+C$DSEC
+                                  fff03914  fff03937        24   4
+C$BSEC
+                                  fff03938  fff0394f        18   4
+C$VECT
+                                  fff03950  fff03d4f       400   4
+D
+                                  fff03d50  fff05bef      1ea0   4
+D_1
+                                  fff05bf0  fff05c44        55   1
+D_2
+                                  fff05c45  fff05c45         0   1
+W
+                                  fff05c48  fff05c48         0   4
+W_1
+                                  fff05c48  fff05c59        12   1
+W_2
+                                  fff05c5a  fff05c5a         0   2
+L
+                                  fff05c5c  fff05e14       1b9   4
+P
+                                  fff05e15  fff09f19      4105   1
+$ADDR_C_FFFFFF80
+                                  ffffff80  ffffff8f        10   1
+FIXEDVECT
+                                  ffffff90  ffffffff        70   4

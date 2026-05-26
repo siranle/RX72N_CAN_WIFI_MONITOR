@@ -1,0 +1,15 @@
+-isa=rxv1
+-include="C:\Program Files (x86)\Renesas\e2_studio_2018\RX\2_7_0\/include"
+-include="C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX63N\CAN_API_Demo_RX63N_RDK\r_bsp"
+-include="C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX63N\CAN_API_Demo_RX63N_RDK\r_glyph"
+-include="C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX63N\CAN_API_Demo_RX63N_RDK\r_glyph\src"
+-include="C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX63N\CAN_API_Demo_RX63N_RDK\r_glyph\src\glyph"
+-include="C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX63N\CAN_API_Demo_RX63N_RDK\r_rspi_rx600"
+-include="C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX63N\CAN_API_Demo_RX63N_RDK\r_rspi_rx600\src"
+-include="C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX63N\CAN_API_Demo_RX63N_RDK\src"
+-lang=c99
+-nomessage
+-output=obj
+-obj_path="r_glyph/src"
+-debug
+-nologo
