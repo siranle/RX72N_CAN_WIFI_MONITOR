@@ -1,0 +1,8 @@
+-MAKEUD="C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX72N\CAN_LAN\HardwareDebug\\CAN_LAN_c.ud" 
+-input="CAN_LAN.abs" 
+-form=stype 
+-output="CAN_LAN.mot" 
+-byte_count=10 
+-nologo 
+-nomessage 
+-exit
