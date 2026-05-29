@@ -16,7 +16,7 @@ src/smc_gen/r_pincfg/Pin.d \
 src/smc_gen/r_pincfg/r_sci_rx_pinset.d 
 
 # Each subdirectory must supply rules for building sources it contributes
-src/smc_gen/r_pincfg/%.obj: ../src/smc_gen/r_pincfg/%.c src/smc_gen/r_pincfg/Compiler.sub
+src/smc_gen/r_pincfg/%.obj: ../src/smc_gen/r_pincfg/%.c 
 	@echo 'Scanning and building file: $<'
 	ccrx -subcommand="src\smc_gen\r_pincfg\cDepSubCommand.tmp" -output=dep="$(@:%.obj=%.d)" -MT="$(@:%.d=%.obj)" -MT="$(@:%.obj=%.d)" "$<"
 	ccrx -subcommand="src\smc_gen\r_pincfg\cSubCommand.tmp" "$<"

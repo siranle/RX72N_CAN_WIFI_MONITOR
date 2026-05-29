@@ -22,7 +22,7 @@ src/smc_gen/general/r_smc_cgc_user.d \
 src/smc_gen/general/r_smc_interrupt.d 
 
 # Each subdirectory must supply rules for building sources it contributes
-src/smc_gen/general/%.obj: ../src/smc_gen/general/%.c src/smc_gen/general/Compiler.sub
+src/smc_gen/general/%.obj: ../src/smc_gen/general/%.c 
 	@echo 'Scanning and building file: $<'
 	ccrx -subcommand="src\smc_gen\general\cDepSubCommand.tmp" -output=dep="$(@:%.obj=%.d)" -MT="$(@:%.d=%.obj)" -MT="$(@:%.obj=%.d)" "$<"
 	ccrx -subcommand="src\smc_gen\general\cSubCommand.tmp" "$<"

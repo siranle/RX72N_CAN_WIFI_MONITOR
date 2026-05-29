@@ -13,7 +13,7 @@ C_DEPS += \
 src/smc_gen/r_bsp/board/generic_rx72n/hwsetup.d 
 
 # Each subdirectory must supply rules for building sources it contributes
-src/smc_gen/r_bsp/board/generic_rx72n/%.obj: ../src/smc_gen/r_bsp/board/generic_rx72n/%.c src/smc_gen/r_bsp/board/generic_rx72n/Compiler.sub
+src/smc_gen/r_bsp/board/generic_rx72n/%.obj: ../src/smc_gen/r_bsp/board/generic_rx72n/%.c 
 	@echo 'Scanning and building file: $<'
 	ccrx -subcommand="src\smc_gen\r_bsp\board\generic_rx72n\cDepSubCommand.tmp" -output=dep="$(@:%.obj=%.d)" -MT="$(@:%.d=%.obj)" -MT="$(@:%.obj=%.d)" "$<"
 	ccrx -subcommand="src\smc_gen\r_bsp\board\generic_rx72n\cSubCommand.tmp" "$<"

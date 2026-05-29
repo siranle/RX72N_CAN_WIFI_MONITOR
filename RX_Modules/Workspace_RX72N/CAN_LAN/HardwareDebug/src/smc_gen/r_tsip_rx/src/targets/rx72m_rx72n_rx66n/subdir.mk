@@ -40,7 +40,7 @@ src/smc_gen/r_tsip_rx/src/targets/rx72m_rx72n_rx66n/r_tsip_tdes_rx.d \
 src/smc_gen/r_tsip_rx/src/targets/rx72m_rx72n_rx66n/r_tsip_tls_rx.d 
 
 # Each subdirectory must supply rules for building sources it contributes
-src/smc_gen/r_tsip_rx/src/targets/rx72m_rx72n_rx66n/%.obj: ../src/smc_gen/r_tsip_rx/src/targets/rx72m_rx72n_rx66n/%.c src/smc_gen/r_tsip_rx/src/targets/rx72m_rx72n_rx66n/Compiler.sub
+src/smc_gen/r_tsip_rx/src/targets/rx72m_rx72n_rx66n/%.obj: ../src/smc_gen/r_tsip_rx/src/targets/rx72m_rx72n_rx66n/%.c 
 	@echo 'Scanning and building file: $<'
 	ccrx -subcommand="src\smc_gen\r_tsip_rx\src\targets\rx72m_rx72n_rx66n\cDepSubCommand.tmp" -output=dep="$(@:%.obj=%.d)" -MT="$(@:%.d=%.obj)" -MT="$(@:%.obj=%.d)" "$<"
 	ccrx -subcommand="src\smc_gen\r_tsip_rx\src\targets\rx72m_rx72n_rx66n\cSubCommand.tmp" "$<"

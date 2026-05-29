@@ -13,7 +13,7 @@ C_DEPS += \
 src/frtos_startup/freertos_object_init.d 
 
 # Each subdirectory must supply rules for building sources it contributes
-src/frtos_startup/%.obj: ../src/frtos_startup/%.c src/frtos_startup/Compiler.sub
+src/frtos_startup/%.obj: ../src/frtos_startup/%.c 
 	@echo 'Scanning and building file: $<'
 	ccrx -subcommand="src\frtos_startup\cDepSubCommand.tmp" -output=dep="$(@:%.obj=%.d)" -MT="$(@:%.d=%.obj)" -MT="$(@:%.obj=%.d)" "$<"
 	ccrx -subcommand="src\frtos_startup\cSubCommand.tmp" "$<"

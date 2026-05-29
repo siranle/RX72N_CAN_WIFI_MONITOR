@@ -11,7 +11,7 @@ class MyTcpListener
         try
         {
             // Set the TcpListener on port 13000.
-            Int32 port = 5000;
+            Int32 port = 80;
             IPAddress localAddr = IPAddress.Parse("192.168.1.131");
 
             // TcpListener server = new TcpListener(port);
@@ -52,10 +52,6 @@ class MyTcpListener
                     data = data.ToUpper();
 
                     byte[] msg = System.Text.Encoding.ASCII.GetBytes(data);
-
-                    // Send back a response.
-                    stream.Write(msg, 0, msg.Length);
-                    Console.WriteLine("Sent: {0}", data);
                 }
             }
         }

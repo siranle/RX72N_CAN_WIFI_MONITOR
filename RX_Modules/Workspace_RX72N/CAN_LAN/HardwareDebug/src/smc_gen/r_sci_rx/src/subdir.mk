@@ -19,7 +19,7 @@ src/smc_gen/r_sci_rx/src/r_sci_rx_dmaca.d \
 src/smc_gen/r_sci_rx/src/r_sci_rx_dtc.d 
 
 # Each subdirectory must supply rules for building sources it contributes
-src/smc_gen/r_sci_rx/src/%.obj: ../src/smc_gen/r_sci_rx/src/%.c src/smc_gen/r_sci_rx/src/Compiler.sub
+src/smc_gen/r_sci_rx/src/%.obj: ../src/smc_gen/r_sci_rx/src/%.c 
 	@echo 'Scanning and building file: $<'
 	ccrx -subcommand="src\smc_gen\r_sci_rx\src\cDepSubCommand.tmp" -output=dep="$(@:%.obj=%.d)" -MT="$(@:%.d=%.obj)" -MT="$(@:%.obj=%.d)" "$<"
 	ccrx -subcommand="src\smc_gen\r_sci_rx\src\cSubCommand.tmp" "$<"

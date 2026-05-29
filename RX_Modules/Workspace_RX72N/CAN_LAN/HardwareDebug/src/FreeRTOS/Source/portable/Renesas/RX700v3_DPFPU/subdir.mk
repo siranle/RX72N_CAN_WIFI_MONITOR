@@ -22,7 +22,7 @@ C_DEPS += \
 src/FreeRTOS/Source/portable/Renesas/RX700v3_DPFPU/port.d 
 
 # Each subdirectory must supply rules for building sources it contributes
-src/FreeRTOS/Source/portable/Renesas/RX700v3_DPFPU/%.obj: ../src/FreeRTOS/Source/portable/Renesas/RX700v3_DPFPU/%.c src/FreeRTOS/Source/portable/Renesas/RX700v3_DPFPU/Compiler.sub
+src/FreeRTOS/Source/portable/Renesas/RX700v3_DPFPU/%.obj: ../src/FreeRTOS/Source/portable/Renesas/RX700v3_DPFPU/%.c 
 	@echo 'Scanning and building file: $<'
 	ccrx -subcommand="src\FreeRTOS\Source\portable\Renesas\RX700v3_DPFPU\cDepSubCommand.tmp" -output=dep="$(@:%.obj=%.d)" -MT="$(@:%.d=%.obj)" -MT="$(@:%.obj=%.d)" "$<"
 	ccrx -subcommand="src\FreeRTOS\Source\portable\Renesas\RX700v3_DPFPU\cSubCommand.tmp" "$<"

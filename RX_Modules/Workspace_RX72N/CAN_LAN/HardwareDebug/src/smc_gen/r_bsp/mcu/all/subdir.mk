@@ -49,7 +49,7 @@ src/smc_gen/r_bsp/mcu/all/resetprg.d \
 src/smc_gen/r_bsp/mcu/all/sbrk.d 
 
 # Each subdirectory must supply rules for building sources it contributes
-src/smc_gen/r_bsp/mcu/all/%.obj: ../src/smc_gen/r_bsp/mcu/all/%.c src/smc_gen/r_bsp/mcu/all/Compiler.sub
+src/smc_gen/r_bsp/mcu/all/%.obj: ../src/smc_gen/r_bsp/mcu/all/%.c 
 	@echo 'Scanning and building file: $<'
 	ccrx -subcommand="src\smc_gen\r_bsp\mcu\all\cDepSubCommand.tmp" -output=dep="$(@:%.obj=%.d)" -MT="$(@:%.d=%.obj)" -MT="$(@:%.obj=%.d)" "$<"
 	ccrx -subcommand="src\smc_gen\r_bsp\mcu\all\cSubCommand.tmp" "$<"

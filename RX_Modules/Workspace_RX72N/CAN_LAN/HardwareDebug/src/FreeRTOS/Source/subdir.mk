@@ -31,7 +31,7 @@ src/FreeRTOS/Source/tasks.d \
 src/FreeRTOS/Source/timers.d 
 
 # Each subdirectory must supply rules for building sources it contributes
-src/FreeRTOS/Source/%.obj: ../src/FreeRTOS/Source/%.c src/FreeRTOS/Source/Compiler.sub
+src/FreeRTOS/Source/%.obj: ../src/FreeRTOS/Source/%.c 
 	@echo 'Scanning and building file: $<'
 	ccrx -subcommand="src\FreeRTOS\Source\cDepSubCommand.tmp" -output=dep="$(@:%.obj=%.d)" -MT="$(@:%.d=%.obj)" -MT="$(@:%.obj=%.d)" "$<"
 	ccrx -subcommand="src\FreeRTOS\Source\cSubCommand.tmp" "$<"

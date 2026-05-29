@@ -26,85 +26,219 @@ extern void abort(void);
 #endif
 
 /* === CONFIGURA TU RED AQUÍ === */
-#define WIFI_SSID     "DIGIFIBRA-EXsP"
-#define WIFI_PASSWORD "Pue7zHutezDP"
+#define WIFI_SSID     "DIGIFIBRA-EXsP"//"thesirius""DIGIFIBRA-EXsP"
+#define WIFI_PASSWORD "Pue7zHutezDP"//"12345678"//
+const uint16_t socket_port = 80;
+//Estructura de comunucacion CAN
+
+typedef struct {
+    uint32_t id;
+    uint8_t  dlc;
+    uint8_t  data[8];
+} can_packet_t;
+
+//Maquina de estado para reiniciar conexion automaticamente.
+
+typedef enum {
+    ESTADO_SIN_WIFI,
+    ESTADO_SIN_SOCKET,
+    ESTADO_CONECTADO
+} estado_red_t;
+
+//Cola de comunicacion entre tareas
+
+static QueueHandle_t xCanDataQueue = NULL;
+
+//Tareas principales
+
+void tcp_task(void *pvParameters);
+//void can_task(void *pvParameters);
 
 void main_task(void *pvParameters)
 {
-    wifi_err_t wifi_err;
-    wifi_ip_configuration_t ip_config;
+
 
     /* Inicializar pines base */
     R_Pins_Create();
+    printf("\r\n--- Iniciando TFG: Sistema Multitarea con Empaquetado ---\r\n");
 
-    /* Obliga al printf a escupir el texto al instante al e2 studio */
-    //setvbuf(stdout, NULL, _IONBF, 0);
+        /* 1. CREAR LA COLA: Capacidad para 10 paquetes CAN en memoria */
+        xCanDataQueue = xQueueCreate(10, sizeof(can_packet_t));
 
-    //printf("\r\n--- Iniciando TFG: Demo Wi-Fi + TCP (Opcion A) ---\r\n");
-    PORT2.PDR.BIT.B7 = 1;
-
-    PORT2.PODR.BIT.B7 = 0;
-    /* 1. INICIALIZAR EL MÓDULO WI-FI */
-    //printf("Encendiendo modulo Wi-Fi...\r\n");
-    wifi_err = R_WIFI_ESP32_Open();
-    //printf("Estado wifi_err: %d\r\n", wifi_err);
-    if(wifi_err != WIFI_SUCCESS)
-    {
-        printf("Error al iniciar Wi-Fi. Codigo: %d\r\n", wifi_err);
-        while(1) vTaskDelay(100);
-    }
-
-    /* 2. CONECTAR A LA RED */
-    printf("Conectando a %s...\r\n", WIFI_SSID);
-    wifi_err = R_WIFI_ESP32_Connect((uint8_t*)WIFI_SSID, (uint8_t*)WIFI_PASSWORD, WIFI_SECURITY_WPA2, 1, &ip_config);
-
-    if(wifi_err == WIFI_SUCCESS)
-    {
-        printf("¡Conectado con exito a Internet!\r\n");
-        printf("Mi IP es: %d.%d.%d.%d\r\n",
-            WIFI_ULONG_TO_IPV4BYTE_1(ip_config.ipaddress),
-            WIFI_ULONG_TO_IPV4BYTE_2(ip_config.ipaddress),
-            WIFI_ULONG_TO_IPV4BYTE_3(ip_config.ipaddress),
-            WIFI_ULONG_TO_IPV4BYTE_4(ip_config.ipaddress));
-
-        /* ========================================================
-           OPCIÓN A: PRUEBA DE ENVÍO TCP AL ORDENADOR
-           ======================================================== */
-        printf("Creando socket TCP...\r\n");
-        int32_t mi_socket = R_WIFI_ESP32_SocketCreate(WIFI_SOCKET_IP_PROTOCOL_TCP, WIFI_SOCKET_IP_VERSION_4);
-
-        if (mi_socket >= 0)
+        if (xCanDataQueue != NULL)
         {
-            /* ATENCIÓN: CAMBIA ESTA IP POR LA IP LOCAL DE TU ORDENADOR */
-            uint32_t ip_destino = WIFI_IPV4BYTE_TO_ULONG(192, 168, 1, 131);
 
-            printf("Conectando al puerto 5000 del PC...\r\n");
-            wifi_err = R_WIFI_ESP32_SocketConnect(mi_socket, ip_destino, 5000);
+            xTaskCreate(tcp_task, "TCP_Task", 2048, NULL, 2, NULL);
+            //xTaskCreate(can_task, "CAN_Task", 512, NULL, 3, NULL);
 
-            if (wifi_err == WIFI_SUCCESS)
-            {
-                char *mensaje = "¡Hola desde el RX72N por Wi-Fi!\r\n";
-                printf("Enviando mensaje de prueba...\r\n");
-                R_WIFI_ESP32_SocketSend(mi_socket, (uint8_t*)mensaje, strlen(mensaje), 5000);
-                printf("¡Mensaje enviado correctamente!\r\n");
-
-                R_WIFI_ESP32_SocketClose(mi_socket);
-            }
-            else
-            {
-                printf("Fallo al conectar al PC. Codigo: %d (Abre Hercules en el PC)\r\n", wifi_err);
-            }
         }
-    }
-    else
-    {
-        printf("Fallo al conectar al Wi-Fi. Codigo de error: %d\r\n", wifi_err);
-    }
+        else
+        {
+            printf("Error crítico: No se pudo crear la cola FreeRTOS.\r\n");
+        }
 
-    /* Bucle principal infinito */
+
+    vTaskDelete(NULL);
+}
+
+void tcp_task(void *pvParameters){
+	printf("Error al iniciar Wi-Fi. Codigo: \r\n");
+	wifi_err_t wifi_err;
+	wifi_ip_configuration_t ip_config;
+
+	int32_t mi_socket = -1;
+	uint32_t ip_destino = WIFI_IPV4BYTE_TO_ULONG(192, 168, 1, 131);
+
+	estado_red_t estado_actual = ESTADO_SIN_WIFI;
+	int reintentos_socket = 0;
+
+
+	wifi_err = R_WIFI_ESP32_Open();
+
+
+	if(wifi_err != WIFI_SUCCESS){
+	    printf("Error al iniciar Wi-Fi. Codigo: %d\r\n", wifi_err);
+	    vTaskDelete(NULL);
+	}
+
+	while(1){
+		can_packet_t buffer_mensajes[10];
+		int mensajes_listos = 0;
+
+		if(estado_actual == ESTADO_SIN_WIFI){
+			printf("Conectando a %s...\r\n", WIFI_SSID);
+			wifi_err = R_WIFI_ESP32_Connect((uint8_t*)WIFI_SSID, (uint8_t*)WIFI_PASSWORD, WIFI_SECURITY_WPA2, 1, &ip_config);
+
+			if(wifi_err == WIFI_SUCCESS){
+
+				printf("¡Conectado con exito a Internet!\r\n");
+		        reintentos_socket = 0;
+		        estado_actual = ESTADO_SIN_SOCKET;
+
+			}else{
+				printf("Fallo de conexion a la red\r\n");
+				vTaskDelay(pdMS_TO_TICKS(5000));
+			    continue;
+			}
+		}else if(estado_actual == ESTADO_SIN_SOCKET){
+
+			printf("Creando socket TCP...\r\n");
+	        mi_socket = R_WIFI_ESP32_SocketCreate(WIFI_SOCKET_IP_PROTOCOL_TCP, WIFI_SOCKET_IP_VERSION_4);
+
+	        if(mi_socket >= 0){
+	        	printf("Conectando al puerto %d del PC...\r\n",socket_port);
+	   	        wifi_err = R_WIFI_ESP32_SocketConnect(mi_socket, ip_destino, socket_port);
+	   	        if (wifi_err == WIFI_SUCCESS) {
+
+		        	printf("Enlace TCP establecido\r\n");
+
+	              	estado_actual = ESTADO_CONECTADO;
+	               	reintentos_socket = 0;
+	            } else {
+
+	             	printf("El PC no responde. Intento %d/10\r\n", reintentos_socket + 1);
+	               	R_WIFI_ESP32_SocketClose(mi_socket);
+	              	reintentos_socket++;
+	               	vTaskDelay(pdMS_TO_TICKS(2000));
+
+	               	if (reintentos_socket >= 10) {
+	   	        		printf("Demasiados fallos TCP. Reiniciando Wi-Fi...\r\n");
+	      		   		estado_actual = ESTADO_SIN_WIFI;
+	               	}
+	               	continue;
+	            }
+	       }
+		}
+
+		if(estado_actual == ESTADO_CONECTADO){
+			char *mensaje = "¡Hola desde el RX72N por Wi-Fi!\r\n";
+	        printf("Enviando mensaje de prueba...\r\n");
+	        mi_socket = R_WIFI_ESP32_SocketSend(mi_socket, (uint8_t*)mensaje, strlen(mensaje), socket_port);
+
+	        if (xQueueReceive(xCanDataQueue, &buffer_mensajes[0], portMAX_DELAY) == pdPASS){
+	        	mensajes_listos = 1;
+
+	        	while (mensajes_listos < 10){
+	        		if (xQueueReceive(xCanDataQueue, &buffer_mensajes[mensajes_listos], 0) == pdPASS) {
+	        			mensajes_listos++;
+	        		} else {
+	        			break;
+	        		}
+	        	}
+
+
+	        	char buffer_envio[1024] = "";
+
+	        	for (int i = 0; i < mensajes_listos; i++){
+	        		char linea[100];
+	        		sprintf(linea, "CAN_ID: 0x%X -> DATA: %02X %02X %02X %02X\r\n",
+	        				buffer_mensajes[i].id,
+							buffer_mensajes[i].data[0], buffer_mensajes[i].data[1],
+							buffer_mensajes[i].data[2], buffer_mensajes[i].data[3]);
+
+	        		strcat(buffer_envio, linea);
+	        	}
+
+
+	        	printf("[TCP] Enviando rafaga de %d mensajes CAN al PC...\r\n", mensajes_listos);
+	        	mi_socket = R_WIFI_ESP32_SocketSend(mi_socket, (uint8_t*)buffer_envio, strlen(buffer_envio), 5000);
+	        	if(mi_socket >= 0){
+	        		printf("¡Mensaje enviado correctamente!\r\n");
+	        		vTaskDelay(pdMS_TO_TICKS(3000));
+	        	}else{
+	        		printf("Fallo de conexion con el PC\r\n");
+	        		estado_actual = ESTADO_SIN_SOCKET;
+	        		R_WIFI_ESP32_SocketClose(mi_socket);
+	        		vTaskDelay(pdMS_TO_TICKS(3000));
+	        	}
+	      }
+		}
+	}
+
+
+	vTaskDelete(NULL);
+}
+
+void can_task(void *pvParameters)
+{
+    can_packet_t paquete_rx;
+
+    printf("Escuchando el bus CAN\r\n");
+
     while(1)
     {
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        /* 1. ¿Hay datos nuevos en el Buzón 0?
+         * El registro MCTL (Message Control) tiene un bit llamado NEWDATA.
+         * El propio hardware lo pone a 1 cuando entra un mensaje por el cable. */
+        if (CAN0.MCTL[0].BIT.RX.NEWDATA == 1)
+        {
+            /* 2. Extraer los datos de los registros (MB = Mailbox) */
+            // Extraemos el ID estándar (Si usas extendido sería .EID)
+            paquete_rx.id = CAN0.MB[0].ID.BIT.SID;
+
+            // Extraemos la longitud de los datos (DLC)
+            paquete_rx.dlc = CAN0.MB[0].DLC;
+
+            // Extraemos los bytes de datos uno a uno
+            for(int i = 0; i < paquete_rx.dlc; i++) {
+                paquete_rx.data[i] = CAN0.MB[0].DATA[i];
+            }
+
+            /* 3. ¡IMPORTANTE! Bajar la bandera para que el hardware sepa
+             * que ya hemos leído el mensaje y libere el buzón. */
+            CAN0.MCTL[0].BIT.RX.NEWDATA = 0;
+
+            /* 4. Meter el paquete en la cola para la tarea TCP */
+            // Le damos 5 ticks de margen por si la cola estuviera llena
+            if (xQueueSend(xCanDataQueue, &paquete_rx, pdMS_TO_TICKS(5)) != pdPASS) {
+                printf("Cola llena\r\n");
+            }
+        }
+
+        /* 5. Dormir la tarea 5 milisegundos.
+         * Si no ponemos esto, la tarea acaparará el 100% de la CPU preguntándole
+         * al registro si hay datos, y no dejará que el Wi-Fi trabaje. */
+        vTaskDelay(pdMS_TO_TICKS(5));
     }
 
     vTaskDelete(NULL);
