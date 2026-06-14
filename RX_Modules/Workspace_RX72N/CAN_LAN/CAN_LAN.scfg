@@ -508,14 +508,14 @@
         <Item currentVect="174" defaultVect="174" id="CMTW1_OC0I1" priority="15" usedState="Not Use"/>
         <Item currentVect="175" defaultVect="175" id="CMTW1_OC1I1" priority="15" usedState="Not Use"/>
         <Item currentVect="176" defaultVect="176" id="RTC_CUP" priority="15" usedState="Not Use"/>
-        <Item currentVect="177" defaultVect="177" id="CAN0_RXF0" priority="2" usedState="Used"/>
-        <Item currentVect="178" defaultVect="178" id="CAN0_TXF0" priority="2" usedState="Used"/>
-        <Item currentVect="179" defaultVect="179" id="CAN0_RXM0" priority="2" usedState="Used"/>
-        <Item currentVect="180" defaultVect="180" id="CAN0_TXM0" priority="2" usedState="Used"/>
-        <Item currentVect="181" defaultVect="181" id="CAN1_RXF1" priority="15" usedState="Not Use"/>
-        <Item currentVect="182" defaultVect="182" id="CAN1_TXF1" priority="15" usedState="Not Use"/>
-        <Item currentVect="183" defaultVect="183" id="CAN1_RXM1" priority="15" usedState="Not Use"/>
-        <Item currentVect="184" defaultVect="184" id="CAN1_TXM1" priority="15" usedState="Not Use"/>
+        <Item currentVect="177" defaultVect="177" id="CAN0_RXF0" priority="2" usedState="Not Use"/>
+        <Item currentVect="178" defaultVect="178" id="CAN0_TXF0" priority="2" usedState="Not Use"/>
+        <Item currentVect="179" defaultVect="179" id="CAN0_RXM0" priority="2" usedState="Not Use"/>
+        <Item currentVect="180" defaultVect="180" id="CAN0_TXM0" priority="2" usedState="Not Use"/>
+        <Item currentVect="181" defaultVect="181" id="CAN1_RXF1" priority="2" usedState="Used"/>
+        <Item currentVect="182" defaultVect="182" id="CAN1_TXF1" priority="2" usedState="Used"/>
+        <Item currentVect="183" defaultVect="183" id="CAN1_RXM1" priority="2" usedState="Used"/>
+        <Item currentVect="184" defaultVect="184" id="CAN1_TXM1" priority="2" usedState="Used"/>
         <Item currentVect="185" defaultVect="185" id="USB0_USBI0" priority="15" usedState="Not Use"/>
         <Item currentVect="186" defaultVect="186" id="S12AD_S12ADI" priority="15" usedState="Not Use"/>
         <Item currentVect="187" defaultVect="187" id="S12AD_S12GBADI" priority="15" usedState="Not Use"/>
@@ -599,6 +599,8 @@
         <pinItem allocation="16" comments="" direction="None" id="FINED" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="30" comments="" direction="None" id="P27" isUsedBySoftware="false" locked="false" operationMode="" status="4"/>
         <pinItem allocation="137" comments="" direction="None" id="P43" isUsedBySoftware="false" locked="false" operationMode="" status="4"/>
+        <pinItem allocation="52" comments="" direction="None" id="CTX1" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
+        <pinItem allocation="51" comments="" direction="None" id="CRX1" isUsedBySoftware="false" locked="false" operationMode="" status="65280"/>
         <pinItem allocation="55" comments="" direction="None" id="SCK2" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="54" comments="" direction="None" id="SMISO2" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinnumItem comment="LCD-B4" id="88" symbolicname=""/>
@@ -801,8 +803,8 @@
                 <gridItem id="CTX0" selectedIndex="0"/>
                 <gridItem id="CAN0" selectedIndex="0"/>
                 <gridItem id="CRX1" selectedIndex="0"/>
-                <gridItem id="CTX1" selectedIndex="0"/>
-                <gridItem id="CAN1" selectedIndex="0"/>
+                <gridItem id="CTX1" selectedIndex="1"/>
+                <gridItem id="CAN1" selectedIndex="1"/>
                 <gridItem id="CRX2" selectedIndex="0"/>
                 <gridItem id="CTX2" selectedIndex="0"/>
                 <gridItem id="CAN2" selectedIndex="0"/>
@@ -814,7 +816,7 @@
                 <gridItem id="CAN2_INT_LVL" selectedIndex="2"/>
                 <gridItem id="CAN_CFG_EN_NESTED_INT" selectedIndex="0"/>
                 <gridItem id="FRAME_ID_MODE" selectedIndex="0"/>
-                <gridItem id="CAN_USE_CAN0" selectedIndex="1"/>
+                <gridItem id="CAN_USE_CAN0" selectedIndex="0"/>
                 <gridItem id="CAN_USE_CAN0_STANDBY_ENABLE_PINS" selectedIndex="0"/>
                 <gridItem id="CAN0_TRX_STB_PORT" selectedIndex="0"/>
                 <gridItem id="CAN0_TRX_STB_PIN" selectedIndex="0"/>
@@ -822,7 +824,7 @@
                 <gridItem id="CAN0_TRX_ENABLE_PORT" selectedIndex="0"/>
                 <gridItem id="CAN0_TRX_ENABLE_PIN" selectedIndex="0"/>
                 <gridItem id="CAN0_TRX_ENABLE_LVL" selectedIndex="0"/>
-                <gridItem id="CAN_USE_CAN1" selectedIndex="0"/>
+                <gridItem id="CAN_USE_CAN1" selectedIndex="1"/>
                 <gridItem id="CAN_USE_CAN1_STANDBY_ENABLE_PINS" selectedIndex="0"/>
                 <gridItem id="CAN1_TRX_STB_PORT" selectedIndex="0"/>
                 <gridItem id="CAN1_TRX_STB_PIN" selectedIndex="0"/>
@@ -1140,85 +1142,7 @@
             <source description="Components supporting Firmware Integration Technology" display="Firmware Integration Technology" id="com.renesas.smc.tools.swcomponent.fit.source"/>
             <source description="Components supporting Firmware Integration Technology" display="Firmware Integration Technology" id="com.renesas.smc.tools.swcomponent.fit.source"/>
         </configuration>
-        <configuration inuse="true" name="r_tsip_rx">
-            <component description="Dependency : r_bsp version(s) 7.30&#10;Support functions: AES, GCM, CCM, CMAC, SHA, MD5, Triple-DES, ARC4, RSA, ECC, Random number generate, Key management, secure boot/secure firmware update." detailDescription="TSIP(Trusted Secure IP) driver." display="r_tsip_rx" id="r_tsip_rx1.24" version="1.24">
-                <gridItem id="AES128" selectedIndex="0"/>
-                <gridItem id="AES128-ECB" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_128_ECB_ENCRYPT" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_128_ECB_DECRYPT" selectedIndex="0"/>
-                <gridItem id="AES128-CBC" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_128_CBC_ENCRYPT" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_128_CBC_DECRYPT" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_128_CTR" selectedIndex="0"/>
-                <gridItem id="AES128-GCM" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_128_GCM_ENCRYPT" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_128_GCM_DECRYPT" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_128_CMAC" selectedIndex="0"/>
-                <gridItem id="AES128-CCM" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_128_CCM_ENCRYPT" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_128_CCM_DECRYPT" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_128_KEY_WRAP" selectedIndex="0"/>
-                <gridItem id="AES256" selectedIndex="0"/>
-                <gridItem id="AES256-ECB" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_256_ECB_ENCRYPT" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_256_ECB_DECRYPT" selectedIndex="0"/>
-                <gridItem id="AES256-CBC" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_256_CBC_ENCRYPT" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_256_CBC_DECRYPT" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_256_CTR" selectedIndex="0"/>
-                <gridItem id="AES256-GCM" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_256_GCM_ENCRYPT" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_256_GCM_DECRYPT" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_256_CMAC" selectedIndex="0"/>
-                <gridItem id="AES256-CCM" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_256_CCM_ENCRYPT" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_256_CCM_DECRYPT" selectedIndex="0"/>
-                <gridItem id="TSIP_AES_256_KEY_WRAP" selectedIndex="0"/>
-                <gridItem id="TDES" selectedIndex="0"/>
-                <gridItem id="TDES-ECB" selectedIndex="0"/>
-                <gridItem id="TSIP_TDES_ECB_ENCRYPT" selectedIndex="0"/>
-                <gridItem id="TSIP_TDES_ECB_DECRYPT" selectedIndex="0"/>
-                <gridItem id="TDES-CBC" selectedIndex="0"/>
-                <gridItem id="TSIP_TDES_CBC_ENCRYPT" selectedIndex="0"/>
-                <gridItem id="TSIP_TDES_CBC_DECRYPT" selectedIndex="0"/>
-                <gridItem id="ARC4" selectedIndex="0"/>
-                <gridItem id="TSIP_ARC4_ENCRYPT" selectedIndex="0"/>
-                <gridItem id="TSIP_ARC4_DECRYPT" selectedIndex="0"/>
-                <gridItem id="RSAES-PKCS1" selectedIndex="0"/>
-                <gridItem id="TSIP_RSAES_1024" selectedIndex="0"/>
-                <gridItem id="TSIP_RSAES_2048" selectedIndex="0"/>
-                <gridItem id="TSIP_RSAES_3072" selectedIndex="0"/>
-                <gridItem id="TSIP_RSAES_4096" selectedIndex="0"/>
-                <gridItem id="RSASSA-PKCS1" selectedIndex="0"/>
-                <gridItem id="TSIP_RSASSA_1024" selectedIndex="0"/>
-                <gridItem id="TSIP_RSASSA_2048" selectedIndex="0"/>
-                <gridItem id="TSIP_RSASSA_3072" selectedIndex="0"/>
-                <gridItem id="TSIP_RSASSA_4096" selectedIndex="0"/>
-                <gridItem id="TSIP_RSA_RETRY_COUNT_FOR_RSA_KEY_GENERATION" selectedIndex="5120*2"/>
-                <gridItem id="ECDSA" selectedIndex="0"/>
-                <gridItem id="TSIP_ECDSA_P192" selectedIndex="0"/>
-                <gridItem id="TSIP_ECDSA_P224" selectedIndex="0"/>
-                <gridItem id="TSIP_ECDSA_P256" selectedIndex="0"/>
-                <gridItem id="TSIP_ECDSA_P384" selectedIndex="0"/>
-                <gridItem id="TSIP_SHA_1" selectedIndex="0"/>
-                <gridItem id="TSIP_SHA_256" selectedIndex="0"/>
-                <gridItem id="TSIP_MD5" selectedIndex="0"/>
-                <gridItem id="TSIP_SHA_1_HMAC" selectedIndex="0"/>
-                <gridItem id="TSIP_SHA_256_HMAC" selectedIndex="0"/>
-                <gridItem id="TSIP_USER_SHA_384_ENABLED" selectedIndex="0"/>
-                <gridItem id="TSIP_USER_SHA_384_FUNCTION" selectedIndex="user_sha384_function"/>
-                <gridItem id="TSIP_ECDH_P256" selectedIndex="0"/>
-                <gridItem id="TSIP_TLS" selectedIndex="0"/>
-                <gridItem id="TSIP_SECURE_BOOT" selectedIndex="0"/>
-                <gridItem id="TSIP_FIRMWARE_UPDATE" selectedIndex="0"/>
-                <gridItem id="TSIP_MULTI_THREADING" selectedIndex="0"/>
-                <gridItem id="TSIP_MULTI_THREADING_LOCK_FUNCTION" selectedIndex="user_lock_function"/>
-                <gridItem id="TSIP_MULTI_THREADING_UNLOCK_FUNCTION" selectedIndex="user_unlock_function"/>
-            </component>
-            <source description="Components supporting Firmware Integration Technology" display="Firmware Integration Technology" id="com.renesas.smc.tools.swcomponent.fit.source"/>
-            <source description="Components supporting Firmware Integration Technology" display="Firmware Integration Technology" id="com.renesas.smc.tools.swcomponent.fit.source"/>
-        </configuration>
-        <configuration enable="true" exclude="false" id="62e553ac-e034-491b-95ad-469965d2b857" inuse="true" name="FreeRTOS_Object">
+        <configuration enable="true" exclude="false" id="dcfa3a1a-4fb9-4b58-af79-dae07414919f" inuse="true" name="FreeRTOS_Object">
             <allocatable id="OBJECT" name="OBJECT" type="">
                 <allocatable id="TASK" name="TASK" type="">
                     <allocatable id="TASKOBJECTLINK1" name="TASK" readonly="true" type="">
@@ -1254,7 +1178,7 @@
             <component description="This component is a part of RTOS Configurator feature that allow user to use the GUI to create and configure new object of FreeRTOS." detailDescription="" display="FreeRTOS_Object" id="com.renesas.smc.tools.swcomponent.rtosconfigurator.freertos.object" version="11.1.0-rx-1.0.0"/>
             <source description="Code generator for Real-time OS" display="RTOS Configurator" id="com.renesas.smc.tools.swcomponent.rtosconfigurator.source"/>
         </configuration>
-        <configuration enable="true" exclude="false" id="a417e702-0052-44d3-8bed-62a84a8101dd" inuse="true" name="FreeRTOS_Kernel">
+        <configuration enable="true" exclude="false" id="4ff64b49-e376-49df-b70a-d1410911779f" inuse="true" name="FreeRTOS_Kernel">
             <component description="This component is a part of RTOS Configurator feature that allow user to use the GUI to configure kernel setting of FreeRTOS." detailDescription="" display="FreeRTOS_Kernel" id="com.renesas.smc.tools.swcomponent.rtosconfigurator.freertos.kernel" version="11.1.0-rx-1.0.0">
                 <gridItem id="configCPU_CLOCK_HZ" selectedIndex="BSP_ICLK_HZ"/>
                 <gridItem id="configPERIPHERAL_CLOCK_HZ" selectedIndex="BSP_PCLKB_HZ"/>

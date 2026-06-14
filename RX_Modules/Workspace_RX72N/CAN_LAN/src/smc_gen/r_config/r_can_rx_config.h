@@ -87,9 +87,9 @@ mailboxes for messages sent and received. */
  * Pins are defined here whether the CAN channel is in use or not to allow driver compatibility with all supported devices.
  * Pins defined here for unused CAN channels are ignored and remain available for other uses.
  ***********************************************************************************************************************/
-#define CAN_USE_CAN0    (1)
+#define CAN_USE_CAN0    (0)
 
-#define CAN_USE_CAN1    (0)
+#define CAN_USE_CAN1    (1)
 
 #define CAN_USE_CAN2    (0)
 

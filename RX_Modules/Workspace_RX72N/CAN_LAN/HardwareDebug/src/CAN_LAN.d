@@ -107,3 +107,7 @@ src/CAN_LAN.obj src/CAN_LAN.d: C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR
 C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX72N\CAN_LAN\src\smc_gen\r_config\r_byteq_config.h:
 src/CAN_LAN.obj src/CAN_LAN.d: C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX72N\CAN_LAN\src\smc_gen\r_config\r_wifi_esp32_config.h
 C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX72N\CAN_LAN\src\smc_gen\r_config\r_wifi_esp32_config.h:
+src/CAN_LAN.obj src/CAN_LAN.d: C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX72N\CAN_LAN\src\smc_gen\r_can_rx\r_can_rx_if.h
+C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX72N\CAN_LAN\src\smc_gen\r_can_rx\r_can_rx_if.h:
+src/CAN_LAN.obj src/CAN_LAN.d: C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX72N\CAN_LAN\src\smc_gen\r_config\r_can_rx_config.h
+C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX72N\CAN_LAN\src\smc_gen\r_config\r_can_rx_config.h:

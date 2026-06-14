@@ -12,7 +12,6 @@
 -include="C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX72N\CAN_LAN\src\smc_gen\r_sys_time_rx\src"
 -include="C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX72N\CAN_LAN\src\smc_gen\r_can_rx\src"
 -include="C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX72N\CAN_LAN\src\smc_gen\r_byteq"
--include="C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX72N\CAN_LAN\src\smc_gen\r_tsip_rx"
 -include="C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX72N\CAN_LAN\src\smc_gen\r_sci_rx\src"
 -include="C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX72N\CAN_LAN\src\smc_gen\r_sci_rx"
 -include="C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX72N\CAN_LAN\src\smc_gen\r_cmt_rx\src"

@@ -43,7 +43,7 @@ r_bsp/board/rdkrx63n/sbrk.d \
 r_bsp/board/rdkrx63n/vecttbl.d 
 
 # Each subdirectory must supply rules for building sources it contributes
-r_bsp/board/rdkrx63n/%.obj: ../r_bsp/board/rdkrx63n/%.c r_bsp/board/rdkrx63n/Compiler.sub
+r_bsp/board/rdkrx63n/%.obj: ../r_bsp/board/rdkrx63n/%.c 
 	@echo 'Scanning and building file: $<'
 	@echo r_bsp\board\rdkrx63n\cDepSubCommand.tmp=
 	@sed -e "s/^/ /" "r_bsp\board\rdkrx63n\cDepSubCommand.tmp"
@@ -53,7 +53,7 @@ r_bsp/board/rdkrx63n/%.obj: ../r_bsp/board/rdkrx63n/%.c r_bsp/board/rdkrx63n/Com
 	ccrx -subcommand="r_bsp\board\rdkrx63n\cSubCommand.tmp" "$<"
 
 
-r_bsp/board/rdkrx63n/%.obj: ../r_bsp/board/rdkrx63n/%.src r_bsp/board/rdkrx63n/Assembler.sub
+r_bsp/board/rdkrx63n/%.obj: ../r_bsp/board/rdkrx63n/%.src 
 	@echo 'Scanning and building file: $<'
 	@echo r_bsp\board\rdkrx63n\srcDepSubCommand.tmp=
 	@sed -e "s/^/ /" "r_bsp\board\rdkrx63n\srcDepSubCommand.tmp"

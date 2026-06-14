@@ -113,7 +113,7 @@ static void blink_leds(uint32_t nr_led_flashes);
 void main(void)
 {
     /* Setup LCD. */
-    lcd_initialize();
+	lcd_initialize();
 
     /* Display splash screen. */
     lcd_display(LCD_LINE1, "RX63N ");

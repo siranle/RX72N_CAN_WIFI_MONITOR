@@ -31,7 +31,7 @@ r_glyph/src/glyph/fonts/font_x5x7.d \
 r_glyph/src/glyph/fonts/font_x6x13.d 
 
 # Each subdirectory must supply rules for building sources it contributes
-r_glyph/src/glyph/fonts/%.obj: ../r_glyph/src/glyph/fonts/%.c r_glyph/src/glyph/fonts/Compiler.sub
+r_glyph/src/glyph/fonts/%.obj: ../r_glyph/src/glyph/fonts/%.c 
 	@echo 'Scanning and building file: $<'
 	@echo r_glyph\src\glyph\fonts\cDepSubCommand.tmp=
 	@sed -e "s/^/ /" "r_glyph\src\glyph\fonts\cDepSubCommand.tmp"

@@ -5,17 +5,19 @@
     </Segment>
     <Segment id="Pin">
         <Setting id="EMLE" value="EMLE"/>
+        <Setting id="P50" value="SMOSI2"/>
+        <Setting id="P30" value="RXD1"/>
+        <Setting id="P52" value="SMISO2"/>
+        <Setting id="P51" value="SCK2"/>
+        <Setting id="P54" value="CTX1"/>
+        <Setting id="P43" value="P43"/>
+        <Setting id="P55" value="CRX1"/>
         <Setting id="P14" value="CTS1#"/>
         <Setting id="P36" value="EXTAL"/>
         <Setting id="P27" value="P27"/>
         <Setting id="P26" value="TXD1"/>
         <Setting id="P37" value="XTAL"/>
         <Setting id="MD" value="FINED"/>
-        <Setting id="P50" value="SMOSI2"/>
-        <Setting id="P30" value="RXD1"/>
-        <Setting id="P52" value="SMISO2"/>
-        <Setting id="P51" value="SCK2"/>
-        <Setting id="P43" value="P43"/>
     </Segment>
     <Segment id="Device">
         <Setting id="Series" value="RX700"/>
@@ -30,7 +32,6 @@
         <Setting id="r_wifi_esp32" value="FIT"/>
         <Setting id="r_cmt_rx" value="FIT"/>
         <Setting id="FreeRTOS_Object" value=""/>
-        <Setting id="r_tsip_rx" value="FIT"/>
         <Setting id="r_byteq" value="FIT"/>
         <Setting id="r_sys_time_rx" value="FIT"/>
         <Setting id="r_sci_rx" value="FIT"/>
@@ -117,11 +118,11 @@
             <Setting id="CAN1_TRX_STB_LVL" value="0"/>
             <Setting id="CAN2_TRX_STB_LVL" value="0"/>
             <Setting id="CAN2_TRX_ENABLE_PIN" value="0"/>
-            <Setting id="CAN_USE_CAN0" value="1"/>
+            <Setting id="CAN_USE_CAN0" value="0"/>
             <Setting id="CAN2_TRX_ENABLE_PORT" value="0"/>
             <Setting id="CAN_CFG_EN_NESTED_INT" value="0"/>
             <Setting id="CAN_USE_CAN1_STANDBY_ENABLE_PINS" value="0"/>
-            <Setting id="CAN_USE_CAN1" value="0"/>
+            <Setting id="CAN_USE_CAN1" value="1"/>
             <Setting id="CAN_USE_CAN2" value="0"/>
             <Setting id="FRAME_ID_MODE" value="STD_ID_MODE"/>
             <Setting id="CAN_USE_CAN0_STANDBY_ENABLE_PINS" value="0"/>
@@ -164,80 +165,6 @@
             <Setting id="CMT_RX_CFG_IPR" value="5"/>
         </Segment>
         <Segment component="com.renesas.smc.tools.swcomponent.rtosconfigurator.freertos.objectfreertos11.1.0-rx-1.0.0" id="FreeRTOS_Object" source="com.renesas.smc.tools.swcomponent.rtosconfigurator.source"/>
-        <Segment component="r_tsip_rx1.24" id="r_tsip_rx" source="com.renesas.smc.tools.swcomponent.fit.source">
-            <Setting id="TSIP_ECDH_P256" value="0"/>
-            <Setting id="TSIP_AES_256_CBC_ENCRYPT" value="0"/>
-            <Setting id="TSIP_RSAES_2048" value="0"/>
-            <Setting id="TSIP_AES_128_GCM_ENCRYPT" value="0"/>
-            <Setting id="TSIP_MD5" value="0"/>
-            <Setting id="TSIP_SHA_1_HMAC" value="0"/>
-            <Setting id="TSIP_RSASSA_4096" value="0"/>
-            <Setting id="TSIP_ARC4_ENCRYPT" value="0"/>
-            <Setting id="TSIP_AES_128_CCM_DECRYPT" value="0"/>
-            <Setting id="TSIP_RSA_RETRY_COUNT_FOR_RSA_KEY_GENERATION" value="5120*2"/>
-            <Setting id="TSIP_MULTI_THREADING" value="0"/>
-            <Setting id="TSIP_TDES_CBC_ENCRYPT" value="0"/>
-            <Setting id="AES128-ECB" value="0"/>
-            <Setting id="AES256" value="0"/>
-            <Setting id="TSIP_TDES_ECB_DECRYPT" value="0"/>
-            <Setting id="TSIP_AES_128_CMAC" value="0"/>
-            <Setting id="AES256-CBC" value="0"/>
-            <Setting id="TSIP_AES_128_ECB_ENCRYPT" value="0"/>
-            <Setting id="TSIP_AES_256_CBC_DECRYPT" value="0"/>
-            <Setting id="TSIP_RSASSA_3072" value="0"/>
-            <Setting id="TSIP_TLS" value="0"/>
-            <Setting id="TSIP_MULTI_THREADING_UNLOCK_FUNCTION" value="user_unlock_function"/>
-            <Setting id="TSIP_AES_128_ECB_DECRYPT" value="0"/>
-            <Setting id="TSIP_AES_256_KEY_WRAP" value="0"/>
-            <Setting id="AES128-CBC" value="0"/>
-            <Setting id="TSIP_TDES_CBC_DECRYPT" value="0"/>
-            <Setting id="TDES" value="0"/>
-            <Setting id="TSIP_AES_256_ECB_DECRYPT" value="0"/>
-            <Setting id="RSAES-PKCS1" value="0"/>
-            <Setting id="TSIP_MULTI_THREADING_LOCK_FUNCTION" value="user_lock_function"/>
-            <Setting id="TSIP_ECDSA_P256" value="0"/>
-            <Setting id="TSIP_FIRMWARE_UPDATE" value="0"/>
-            <Setting id="TSIP_TDES_ECB_ENCRYPT" value="0"/>
-            <Setting id="TSIP_ECDSA_P192" value="0"/>
-            <Setting id="TSIP_AES_128_CBC_DECRYPT" value="0"/>
-            <Setting id="TSIP_RSAES_3072" value="0"/>
-            <Setting id="AES256-ECB" value="0"/>
-            <Setting id="TSIP_USER_SHA_384_FUNCTION" value="user_sha384_function"/>
-            <Setting id="TSIP_AES_128_CTR" value="0"/>
-            <Setting id="TSIP_ECDSA_P224" value="0"/>
-            <Setting id="TSIP_SHA_256" value="0"/>
-            <Setting id="TSIP_RSASSA_2048" value="0"/>
-            <Setting id="TSIP_AES_256_ECB_ENCRYPT" value="0"/>
-            <Setting id="TSIP_ECDSA_P384" value="0"/>
-            <Setting id="TDES-ECB" value="0"/>
-            <Setting id="ARC4" value="0"/>
-            <Setting id="TSIP_AES_128_CBC_ENCRYPT" value="0"/>
-            <Setting id="TSIP_AES_256_GCM_ENCRYPT" value="0"/>
-            <Setting id="ECDSA" value="0"/>
-            <Setting id="TSIP_AES_256_CMAC" value="0"/>
-            <Setting id="TSIP_RSAES_1024" value="0"/>
-            <Setting id="TSIP_AES_128_GCM_DECRYPT" value="0"/>
-            <Setting id="TSIP_SHA_1" value="0"/>
-            <Setting id="TSIP_AES_128_KEY_WRAP" value="0"/>
-            <Setting id="TSIP_ARC4_DECRYPT" value="0"/>
-            <Setting id="TSIP_USER_SHA_384_ENABLED" value="0"/>
-            <Setting id="AES128-GCM" value="0"/>
-            <Setting id="TSIP_AES_256_CTR" value="0"/>
-            <Setting id="TSIP_AES_256_CCM_DECRYPT" value="0"/>
-            <Setting id="AES128-CCM" value="0"/>
-            <Setting id="TSIP_RSAES_4096" value="0"/>
-            <Setting id="TSIP_AES_256_GCM_DECRYPT" value="0"/>
-            <Setting id="TSIP_SECURE_BOOT" value="0"/>
-            <Setting id="AES256-CCM" value="0"/>
-            <Setting id="TSIP_AES_256_CCM_ENCRYPT" value="0"/>
-            <Setting id="AES128" value="0"/>
-            <Setting id="RSASSA-PKCS1" value="0"/>
-            <Setting id="TSIP_RSASSA_1024" value="0"/>
-            <Setting id="AES256-GCM" value="0"/>
-            <Setting id="TSIP_AES_128_CCM_ENCRYPT" value="0"/>
-            <Setting id="TDES-CBC" value="0"/>
-            <Setting id="TSIP_SHA_256_HMAC" value="0"/>
-        </Segment>
         <Segment component="r_byteq2.20" id="r_byteq" source="com.renesas.smc.tools.swcomponent.fit.source">
             <Setting id="BYTEQ_CFG_PARAM_CHECKING_ENABLE" value="BSP_CFG_PARAM_CHECKING_ENABLE"/>
             <Setting id="BYTEQ_CFG_MAX_CTRL_BLKS" value="32"/>

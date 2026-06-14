@@ -13,7 +13,7 @@ C_DEPS += \
 r_glyph/src/glyph/glyph.d 
 
 # Each subdirectory must supply rules for building sources it contributes
-r_glyph/src/glyph/%.obj: ../r_glyph/src/glyph/%.c r_glyph/src/glyph/Compiler.sub
+r_glyph/src/glyph/%.obj: ../r_glyph/src/glyph/%.c 
 	@echo 'Scanning and building file: $<'
 	@echo r_glyph\src\glyph\cDepSubCommand.tmp=
 	@sed -e "s/^/ /" "r_glyph\src\glyph\cDepSubCommand.tmp"

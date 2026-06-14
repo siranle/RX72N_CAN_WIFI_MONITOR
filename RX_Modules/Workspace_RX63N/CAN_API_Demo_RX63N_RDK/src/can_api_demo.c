@@ -104,8 +104,8 @@ Macro definitions
 #define MAX_CHANNELS 3  /* RX63x */
 
 /* Pick only ONE demo testmode below by uncommenting the macro definition. */ 
-//#define DEMO_NORMAL               1
-#define DEMO_TEST_1_INT_LOOPBACK    1
+#define DEMO_NORMAL               1
+//#define DEMO_TEST_1_INT_LOOPBACK    1
 //#define DEMO_TEST_0_EXT_LOOPBACK  1
 //#define DEMO_TEST_LISTEN_ONLY     1
 
@@ -897,6 +897,8 @@ void CAN0_RXM0_ISR(void)
 #pragma interrupt	CAN_ERS_ISR(vect=VECT_ICU_GROUPE0, enable)
 void CAN_ERS_ISR(void)
 {
+	uint32_t estado = CAN0.STR.WORD;
+	printf("CAN Error STR: 0x%08X\r\n", estado);
     /* Error interrupt can have multiple sources. Check interrupt flags to id source. */
     if (IS(CAN0, ERS0))
     {

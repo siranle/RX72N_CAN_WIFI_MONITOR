@@ -20,6 +20,7 @@
 /* Librerías de la placa y Wi-Fi */
 #include "platform.h"
 #include "r_wifi_esp32_if.h"
+#include "r_can_rx_if.h"
 
 #if BSP_CFG_CPLUSPLUS == 1
 extern void abort(void);
@@ -45,14 +46,22 @@ typedef enum {
     ESTADO_CONECTADO
 } estado_red_t;
 
+can_bitrate_config_t my_bitrate = {
+    .BRP   = 8,
+    .TSEG1 = 11,
+    .TSEG2 = 3,
+    .SJW   = 2
+};
+
+
 //Cola de comunicacion entre tareas
 
 static QueueHandle_t xCanDataQueue = NULL;
-
+volatile int enlace_tcp_listo = 0;
 //Tareas principales
 
 void tcp_task(void *pvParameters);
-//void can_task(void *pvParameters);
+void can_task(void *pvParameters);
 
 void main_task(void *pvParameters)
 {
@@ -60,6 +69,13 @@ void main_task(void *pvParameters)
 
     /* Inicializar pines base */
     R_Pins_Create();
+
+    R_CAN_PortSet(1, ENABLE);
+    R_CAN_Create(1, 0, my_bitrate, NULL, NULL, NULL, NULL, NULL);
+    R_CAN_RxSetMask(1, 0, 0x00000000);
+    R_CAN_RxSet(1, 0, 0x000, DATA_FRAME);
+
+
     printf("\r\n--- Iniciando TFG: Sistema Multitarea con Empaquetado ---\r\n");
 
         /* 1. CREAR LA COLA: Capacidad para 10 paquetes CAN en memoria */
@@ -69,7 +85,7 @@ void main_task(void *pvParameters)
         {
 
             xTaskCreate(tcp_task, "TCP_Task", 2048, NULL, 2, NULL);
-            //xTaskCreate(can_task, "CAN_Task", 512, NULL, 3, NULL);
+            xTaskCreate(can_task, "CAN_Task", 512, NULL, 3, NULL);
 
         }
         else
@@ -134,6 +150,10 @@ void tcp_task(void *pvParameters){
 
 	              	estado_actual = ESTADO_CONECTADO;
 	               	reintentos_socket = 0;
+	               	char *mensaje = "¡Hola desde el RX72N por Wi-Fi!\r\n";
+	               	printf("Enviando mensaje de prueba...\r\n");
+	               	mi_socket = R_WIFI_ESP32_SocketSend(mi_socket, (uint8_t*)mensaje, strlen(mensaje), socket_port);
+	               	enlace_tcp_listo = 1;
 	            } else {
 
 	             	printf("El PC no responde. Intento %d/10\r\n", reintentos_socket + 1);
@@ -144,6 +164,7 @@ void tcp_task(void *pvParameters){
 	               	if (reintentos_socket >= 10) {
 	   	        		printf("Demasiados fallos TCP. Reiniciando Wi-Fi...\r\n");
 	      		   		estado_actual = ESTADO_SIN_WIFI;
+	      		   	enlace_tcp_listo = 0;
 	               	}
 	               	continue;
 	            }
@@ -151,9 +172,7 @@ void tcp_task(void *pvParameters){
 		}
 
 		if(estado_actual == ESTADO_CONECTADO){
-			char *mensaje = "¡Hola desde el RX72N por Wi-Fi!\r\n";
-	        printf("Enviando mensaje de prueba...\r\n");
-	        mi_socket = R_WIFI_ESP32_SocketSend(mi_socket, (uint8_t*)mensaje, strlen(mensaje), socket_port);
+
 
 	        if (xQueueReceive(xCanDataQueue, &buffer_mensajes[0], portMAX_DELAY) == pdPASS){
 	        	mensajes_listos = 1;
@@ -180,11 +199,10 @@ void tcp_task(void *pvParameters){
 	        	}
 
 
-	        	printf("[TCP] Enviando rafaga de %d mensajes CAN al PC...\r\n", mensajes_listos);
-	        	mi_socket = R_WIFI_ESP32_SocketSend(mi_socket, (uint8_t*)buffer_envio, strlen(buffer_envio), 5000);
-	        	if(mi_socket >= 0){
+	        	printf("Enviando rafaga de %d mensajes CAN al PC...\r\n", mensajes_listos);
+	        	int32_t erro_envio = R_WIFI_ESP32_SocketSend(mi_socket, (uint8_t*)buffer_envio, strlen(buffer_envio), 5000);
+	        	if(erro_envio >= 0){
 	        		printf("¡Mensaje enviado correctamente!\r\n");
-	        		vTaskDelay(pdMS_TO_TICKS(3000));
 	        	}else{
 	        		printf("Fallo de conexion con el PC\r\n");
 	        		estado_actual = ESTADO_SIN_SOCKET;
@@ -207,38 +225,28 @@ void can_task(void *pvParameters)
 
     while(1)
     {
-        /* 1. ¿Hay datos nuevos en el Buzón 0?
-         * El registro MCTL (Message Control) tiene un bit llamado NEWDATA.
-         * El propio hardware lo pone a 1 cuando entra un mensaje por el cable. */
-        if (CAN0.MCTL[0].BIT.RX.NEWDATA == 1)
-        {
-            /* 2. Extraer los datos de los registros (MB = Mailbox) */
-            // Extraemos el ID estándar (Si usas extendido sería .EID)
-            paquete_rx.id = CAN0.MB[0].ID.BIT.SID;
+    	if(enlace_tcp_listo == 1){
+			if (CAN1.MCTL[0].BIT.RX.NEWDATA == 1)
+			{
+				paquete_rx.id = CAN1.MB[0].ID.BIT.SID;
 
-            // Extraemos la longitud de los datos (DLC)
-            paquete_rx.dlc = CAN0.MB[0].DLC;
+				paquete_rx.dlc = CAN1.MB[0].DLC;
 
-            // Extraemos los bytes de datos uno a uno
-            for(int i = 0; i < paquete_rx.dlc; i++) {
-                paquete_rx.data[i] = CAN0.MB[0].DATA[i];
-            }
+				for(int i = 0; i < paquete_rx.dlc; i++) {
+					paquete_rx.data[i] = CAN1.MB[0].DATA[i];
+				}
 
-            /* 3. ¡IMPORTANTE! Bajar la bandera para que el hardware sepa
-             * que ya hemos leído el mensaje y libere el buzón. */
-            CAN0.MCTL[0].BIT.RX.NEWDATA = 0;
+				CAN1.MCTL[0].BIT.RX.NEWDATA = 0;
 
-            /* 4. Meter el paquete en la cola para la tarea TCP */
-            // Le damos 5 ticks de margen por si la cola estuviera llena
-            if (xQueueSend(xCanDataQueue, &paquete_rx, pdMS_TO_TICKS(5)) != pdPASS) {
-                printf("Cola llena\r\n");
-            }
-        }
+				if (xQueueSend(xCanDataQueue, &paquete_rx, pdMS_TO_TICKS(5)) != pdPASS) {
+					printf("Cola llena\r\n");
+				}
+			}
+			vTaskDelay(pdMS_TO_TICKS(5));
+    	}else{
+    		vTaskDelay(pdMS_TO_TICKS(1000));
+    	}
 
-        /* 5. Dormir la tarea 5 milisegundos.
-         * Si no ponemos esto, la tarea acaparará el 100% de la CPU preguntándole
-         * al registro si hay datos, y no dejará que el Wi-Fi trabaje. */
-        vTaskDelay(pdMS_TO_TICKS(5));
     }
 
     vTaskDelete(NULL);

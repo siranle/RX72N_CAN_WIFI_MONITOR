@@ -16,7 +16,7 @@ r_glyph/src/r_glyph.d \
 r_glyph/src/r_glyph_register.d 
 
 # Each subdirectory must supply rules for building sources it contributes
-r_glyph/src/%.obj: ../r_glyph/src/%.c r_glyph/src/Compiler.sub
+r_glyph/src/%.obj: ../r_glyph/src/%.c 
 	@echo 'Scanning and building file: $<'
 	@echo r_glyph\src\cDepSubCommand.tmp=
 	@sed -e "s/^/ /" "r_glyph\src\cDepSubCommand.tmp"
