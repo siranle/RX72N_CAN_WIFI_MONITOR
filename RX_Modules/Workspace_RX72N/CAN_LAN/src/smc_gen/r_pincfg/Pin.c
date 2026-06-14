@@ -43,8 +43,8 @@ void R_Pins_Create(void)
     R_BSP_RegisterProtectDisable(BSP_REG_PROTECT_MPC);
 
     /* Set CRX1 pin */
-    MPC.P55PFS.BYTE = 0x10U;
-    PORT5.PMR.BYTE |= 0x20U;
+    MPC.P15PFS.BYTE = 0x10U;
+    PORT1.PMR.BYTE |= 0x20U;
 
     /* Set CTS1# pin */
     MPC.P14PFS.BYTE = 0x0BU;

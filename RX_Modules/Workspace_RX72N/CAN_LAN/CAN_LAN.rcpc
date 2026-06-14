@@ -324,7 +324,6 @@
           <Option>-isa=rxv3</Option>
           <Option>-fpu</Option>
           <Option>-dpfpu</Option>
-          <Option>-include="${ProjDirPath}\src\smc_gen\r_bsp\mcu\rx72n\register_access\ccrx\iodefine"</Option>
           <Option>-include="${ProjDirPath}\src\smc_gen\r_bsp\mcu\rx72n\register_access\ccrx"</Option>
           <Option>-include="${ProjDirPath}\src\FreeRTOS\Source\include"</Option>
           <Option>-include="${ProjDirPath}\src"</Option>
@@ -483,7 +482,6 @@
         <NoTargetFile Target="src\FreeRTOS\Source\portable\MemMang\heap_3.c"/>
         <NoTargetFile Target="src\FreeRTOS\Source\portable\MemMang\heap_5.c"/>
         <CommonOptions>
-          <IncludePathForC>"${ProjDirPath}\src\smc_gen\r_bsp\mcu\rx72n\register_access\ccrx\iodefine"</IncludePathForC>
           <IncludePathForC>"${ProjDirPath}\src\smc_gen\r_bsp\mcu\rx72n\register_access\ccrx"</IncludePathForC>
           <IncludePathForC>"${ProjDirPath}\src\FreeRTOS\Source\include"</IncludePathForC>
           <IncludePathForC>"${ProjDirPath}\src"</IncludePathForC>

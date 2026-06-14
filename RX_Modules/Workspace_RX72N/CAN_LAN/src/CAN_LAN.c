@@ -32,11 +32,7 @@ extern void abort(void);
 const uint16_t socket_port = 80;
 //Estructura de comunucacion CAN
 
-typedef struct {
-    uint32_t id;
-    uint8_t  dlc;
-    uint8_t  data[8];
-} can_packet_t;
+
 
 //Maquina de estado para reiniciar conexion automaticamente.
 
@@ -68,18 +64,35 @@ void main_task(void *pvParameters)
 
 
     /* Inicializar pines base */
+
     R_Pins_Create();
 
+
+    uint32_t can_status = R_CAN_Create(1, 0, my_bitrate, NULL, NULL, NULL, NULL, NULL);
+    printf("R_CAN_Create status: 0x%X\r\n", can_status);  // en hex
     R_CAN_PortSet(1, ENABLE);
-    R_CAN_Create(1, 0, my_bitrate, NULL, NULL, NULL, NULL, NULL);
     R_CAN_RxSetMask(1, 0, 0x00000000);
     R_CAN_RxSet(1, 0, 0x000, DATA_FRAME);
+
+    printf("MCTL[0]: 0x%02X\r\n", CAN1.MCTL[0].BYTE);
+    printf("CTLR: 0x%04X\r\n", CAN1.CTLR.WORD);
+    printf("STR: 0x%04X\r\n", CAN1.STR.WORD);
+
+    can_frame_t test_frame = {
+        .id   = 0x123,
+        .dlc  = 4,
+        .data = {0x11, 0x22, 0x33, 0x44}
+    };
+    R_CAN_TxSet(1, 0, 1, &test_frame, DATA_FRAME);
+    vTaskDelay(pdMS_TO_TICKS(100));
+    printf("MCTL[1] TX: 0x%02X\r\n", CAN1.MCTL[1].BYTE);
+
 
 
     printf("\r\n--- Iniciando TFG: Sistema Multitarea con Empaquetado ---\r\n");
 
         /* 1. CREAR LA COLA: Capacidad para 10 paquetes CAN en memoria */
-        xCanDataQueue = xQueueCreate(10, sizeof(can_packet_t));
+        xCanDataQueue = xQueueCreate(10, sizeof(can_frame_t));
 
         if (xCanDataQueue != NULL)
         {
@@ -118,7 +131,7 @@ void tcp_task(void *pvParameters){
 	}
 
 	while(1){
-		can_packet_t buffer_mensajes[10];
+		can_frame_t buffer_mensajes[10];
 		int mensajes_listos = 0;
 
 		if(estado_actual == ESTADO_SIN_WIFI){
@@ -209,6 +222,8 @@ void tcp_task(void *pvParameters){
 	        		R_WIFI_ESP32_SocketClose(mi_socket);
 	        		vTaskDelay(pdMS_TO_TICKS(3000));
 	        	}
+	      }else{
+	    	  vTaskDelay(pdMS_TO_TICKS(500));
 	      }
 		}
 	}
@@ -219,37 +234,28 @@ void tcp_task(void *pvParameters){
 
 void can_task(void *pvParameters)
 {
-    can_packet_t paquete_rx;
+	can_frame_t paquete_rx;
+	printf("Escuchando el bus CAN\r\n");
 
-    printf("Escuchando el bus CAN\r\n");
-
-    while(1)
-    {
-    	if(enlace_tcp_listo == 1){
-			if (CAN1.MCTL[0].BIT.RX.NEWDATA == 1)
-			{
-				paquete_rx.id = CAN1.MB[0].ID.BIT.SID;
-
-				paquete_rx.dlc = CAN1.MB[0].DLC;
-
-				for(int i = 0; i < paquete_rx.dlc; i++) {
-					paquete_rx.data[i] = CAN1.MB[0].DATA[i];
-				}
-
-				CAN1.MCTL[0].BIT.RX.NEWDATA = 0;
-
-				if (xQueueSend(xCanDataQueue, &paquete_rx, pdMS_TO_TICKS(5)) != pdPASS) {
-					printf("Cola llena\r\n");
-				}
+	while(1)
+	{
+		if (CAN1.MCTL[0].BIT.RX.NEWDATA == 1)
+		{
+			printf("Mensaje en la mailbox\r\n");
+			paquete_rx.id  = CAN1.MB[0].ID.BIT.SID;
+			paquete_rx.dlc = CAN1.MB[0].DLC;
+			for(int i = 0; i < paquete_rx.dlc; i++) {
+				paquete_rx.data[i] = CAN1.MB[0].DATA[i];
 			}
-			vTaskDelay(pdMS_TO_TICKS(5));
-    	}else{
-    		vTaskDelay(pdMS_TO_TICKS(1000));
-    	}
+			CAN1.MCTL[0].BIT.RX.NEWDATA = 0;
 
-    }
-
-    vTaskDelete(NULL);
+			printf("CAN recibido! ID: 0x%X\r\n", paquete_rx.id);
+			if (xQueueSend(xCanDataQueue, &paquete_rx, pdMS_TO_TICKS(5)) != pdPASS)
+				printf("Cola llena\r\n");
+		}
+	        vTaskDelay(pdMS_TO_TICKS(5));
+	    }
+	    vTaskDelete(NULL);
 }
 
 #if BSP_CFG_CPLUSPLUS == 1
