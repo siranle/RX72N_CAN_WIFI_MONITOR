@@ -32,6 +32,13 @@ void R_CAN_PinSet_CAN1()
 {
     R_BSP_RegisterProtectDisable(BSP_REG_PROTECT_MPC);
 
+    /* Set CRX1 pin */
+    PORT5.PMR.BIT.B5 = 0U;
+    PORT5.PDR.BIT.B5 = 0U;
+    MPC.P55PFS.BYTE = 0x10U;
+    PORT5.PMR.BIT.B5 = 1U;
+    PORT5.PDR.BIT.B5 = 0U;
+
     /* Set CTX1 pin */
     PORT5.PMR.BIT.B4 = 0U;
     PORT5.PDR.BIT.B4 = 0U;

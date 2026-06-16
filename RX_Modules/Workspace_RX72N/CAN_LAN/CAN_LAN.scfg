@@ -591,7 +591,7 @@
     <tool id="Pins" version="1.0.1.0">
         <pinItem allocation="10" comments="" direction="None" id="EMLE" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="20" comments="" direction="None" id="XTAL" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="43" comments="" direction="None" id="CTS1#" isUsedBySoftware="true" locked="false" operationMode="" status="65280"/>
+        <pinItem allocation="28" comments="" direction="None" id="CTS1#" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="29" comments="" direction="None" id="RXD1" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="56" comments="" direction="None" id="SMOSI2" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="31" comments="" direction="None" id="TXD1" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
@@ -600,7 +600,7 @@
         <pinItem allocation="30" comments="" direction="None" id="P27" isUsedBySoftware="false" locked="false" operationMode="" status="4"/>
         <pinItem allocation="137" comments="" direction="None" id="P43" isUsedBySoftware="false" locked="false" operationMode="" status="4"/>
         <pinItem allocation="52" comments="" direction="None" id="CTX1" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
-        <pinItem allocation="42" comments="" direction="None" id="CRX1" isUsedBySoftware="false" locked="false" operationMode="" status="65280"/>
+        <pinItem allocation="51" comments="" direction="None" id="CRX1" isUsedBySoftware="true" locked="false" operationMode="" status="65280"/>
         <pinItem allocation="55" comments="" direction="None" id="SCK2" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinItem allocation="54" comments="" direction="None" id="SMISO2" isUsedBySoftware="true" locked="false" operationMode="" status="0"/>
         <pinnumItem comment="LCD-B4" id="88" symbolicname=""/>
@@ -802,7 +802,7 @@
                 <gridItem id="CRX0" selectedIndex="0"/>
                 <gridItem id="CTX0" selectedIndex="0"/>
                 <gridItem id="CAN0" selectedIndex="0"/>
-                <gridItem id="CRX1" selectedIndex="0"/>
+                <gridItem id="CRX1" selectedIndex="1"/>
                 <gridItem id="CTX1" selectedIndex="1"/>
                 <gridItem id="CAN1" selectedIndex="1"/>
                 <gridItem id="CRX2" selectedIndex="0"/>
@@ -1142,7 +1142,7 @@
             <source description="Components supporting Firmware Integration Technology" display="Firmware Integration Technology" id="com.renesas.smc.tools.swcomponent.fit.source"/>
             <source description="Components supporting Firmware Integration Technology" display="Firmware Integration Technology" id="com.renesas.smc.tools.swcomponent.fit.source"/>
         </configuration>
-        <configuration enable="true" exclude="false" id="b4b0acd1-60c0-4a3b-8e6d-60c8cb597748" inuse="true" name="FreeRTOS_Object">
+        <configuration enable="true" exclude="false" id="522ccc10-681a-4ac3-8121-c39d9c22f49a" inuse="true" name="FreeRTOS_Object">
             <allocatable id="OBJECT" name="OBJECT" type="">
                 <allocatable id="TASK" name="TASK" type="">
                     <allocatable id="TASKOBJECTLINK1" name="TASK" readonly="true" type="">
@@ -1178,7 +1178,7 @@
             <component description="This component is a part of RTOS Configurator feature that allow user to use the GUI to create and configure new object of FreeRTOS." detailDescription="" display="FreeRTOS_Object" id="com.renesas.smc.tools.swcomponent.rtosconfigurator.freertos.object" version="11.1.0-rx-1.0.0"/>
             <source description="Code generator for Real-time OS" display="RTOS Configurator" id="com.renesas.smc.tools.swcomponent.rtosconfigurator.source"/>
         </configuration>
-        <configuration enable="true" exclude="false" id="bcb5601c-399d-48cb-ac23-07f21a6e2e0e" inuse="true" name="FreeRTOS_Kernel">
+        <configuration enable="true" exclude="false" id="9382efd8-1846-41bb-b878-ff18eac867cc" inuse="true" name="FreeRTOS_Kernel">
             <component description="This component is a part of RTOS Configurator feature that allow user to use the GUI to configure kernel setting of FreeRTOS." detailDescription="" display="FreeRTOS_Kernel" id="com.renesas.smc.tools.swcomponent.rtosconfigurator.freertos.kernel" version="11.1.0-rx-1.0.0">
                 <gridItem id="configCPU_CLOCK_HZ" selectedIndex="BSP_ICLK_HZ"/>
                 <gridItem id="configPERIPHERAL_CLOCK_HZ" selectedIndex="BSP_PCLKB_HZ"/>

@@ -36,6 +36,8 @@ const uint16_t socket_port = 80;
 
 //Maquina de estado para reiniciar conexion automaticamente.
 
+
+
 typedef enum {
     ESTADO_SIN_WIFI,
     ESTADO_SIN_SOCKET,
@@ -67,25 +69,20 @@ void main_task(void *pvParameters)
 
     R_Pins_Create();
 
-
+    R_CAN_SetBitrate(1, my_bitrate );
     uint32_t can_status = R_CAN_Create(1, 0, my_bitrate, NULL, NULL, NULL, NULL, NULL);
-    printf("R_CAN_Create status: 0x%X\r\n", can_status);  // en hex
-    R_CAN_PortSet(1, ENABLE);
+    printf("R_CAN_Create status: 0x%X\r\n", can_status);
+
     R_CAN_RxSetMask(1, 0, 0x00000000);
-    R_CAN_RxSet(1, 0, 0x000, DATA_FRAME);
+    R_CAN_RxSet(1, 0, 0, DATA_FRAME);
 
-    printf("MCTL[0]: 0x%02X\r\n", CAN1.MCTL[0].BYTE);
-    printf("CTLR: 0x%04X\r\n", CAN1.CTLR.WORD);
-    printf("STR: 0x%04X\r\n", CAN1.STR.WORD);
 
-    can_frame_t test_frame = {
-        .id   = 0x123,
-        .dlc  = 4,
-        .data = {0x11, 0x22, 0x33, 0x44}
-    };
-    R_CAN_TxSet(1, 0, 1, &test_frame, DATA_FRAME);
-    vTaskDelay(pdMS_TO_TICKS(100));
-    printf("MCTL[1] TX: 0x%02X\r\n", CAN1.MCTL[1].BYTE);
+    uint32_t can_status4 = R_CAN_PortSet(1, ENABLE);
+    printf("R_CAN_PortSet (Cables fisicos) status: 0x%X\r\n", can_status4);
+
+
+
+
 
 
 
@@ -239,6 +236,22 @@ void can_task(void *pvParameters)
 
 	while(1)
 	{
+
+
+        can_frame_t test_frame = {
+            .id   = 0x123,
+            .dlc  = 4,
+            .data = {0x11, 0x22, 0x33, 0x44}
+        };
+
+
+        printf("Enviando mensaje al PC...\r\n");
+        uint32_t can_status2 = R_CAN_TxSet(1, 0, 2, &test_frame, DATA_FRAME);
+
+
+        printf("Resultado del envio: 0x%X\r\n", can_status2);
+
+
 		if (CAN1.MCTL[0].BIT.RX.NEWDATA == 1)
 		{
 			printf("Mensaje en la mailbox\r\n");
@@ -253,8 +266,10 @@ void can_task(void *pvParameters)
 			if (xQueueSend(xCanDataQueue, &paquete_rx, pdMS_TO_TICKS(5)) != pdPASS)
 				printf("Cola llena\r\n");
 		}
-	        vTaskDelay(pdMS_TO_TICKS(5));
+	        vTaskDelay(pdMS_TO_TICKS(5000));
 	    }
+
+
 	    vTaskDelete(NULL);
 }
 

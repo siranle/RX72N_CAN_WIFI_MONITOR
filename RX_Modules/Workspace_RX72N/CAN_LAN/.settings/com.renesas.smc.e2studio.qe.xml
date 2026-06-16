@@ -11,10 +11,10 @@
         <Setting id="P51" value="SCK2"/>
         <Setting id="P54" value="CTX1"/>
         <Setting id="P43" value="P43"/>
-        <Setting id="P14" value="CTS1#"/>
+        <Setting id="P31" value="CTS1#"/>
+        <Setting id="P55" value="CRX1"/>
         <Setting id="P36" value="EXTAL"/>
         <Setting id="P27" value="P27"/>
-        <Setting id="P15" value="CRX1"/>
         <Setting id="P26" value="TXD1"/>
         <Setting id="P37" value="XTAL"/>
         <Setting id="MD" value="FINED"/>

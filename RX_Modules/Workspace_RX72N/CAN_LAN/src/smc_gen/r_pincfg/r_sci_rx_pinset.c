@@ -41,8 +41,8 @@ void R_SCI_PinSet_SCI1()
     PORT2.PMR.BIT.B6 = 1U;
 
     /* Set CTS1#/RTS1#/SS1# pin */
-    MPC.P14PFS.BYTE = 0x0BU;
-    PORT1.PMR.BIT.B4 = 1U;
+    MPC.P31PFS.BYTE = 0x0BU;
+    PORT3.PMR.BIT.B1 = 1U;
 
     R_BSP_RegisterProtectEnable(BSP_REG_PROTECT_MPC);
 }
