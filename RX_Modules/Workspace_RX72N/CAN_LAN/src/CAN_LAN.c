@@ -69,7 +69,7 @@ void main_task(void *pvParameters)
 
     R_Pins_Create();
 
-    R_CAN_SetBitrate(1, my_bitrate );
+
     uint32_t can_status = R_CAN_Create(1, 0, my_bitrate, NULL, NULL, NULL, NULL, NULL);
     printf("R_CAN_Create status: 0x%X\r\n", can_status);
 
@@ -104,11 +104,11 @@ void main_task(void *pvParameters)
         }
 
 
-    vTaskDelete(NULL);
+        vTaskDelete(NULL);
 }
 
 void tcp_task(void *pvParameters){
-	printf("Error al iniciar Wi-Fi. Codigo: \r\n");
+
 	wifi_err_t wifi_err;
 	wifi_ip_configuration_t ip_config;
 
@@ -118,6 +118,7 @@ void tcp_task(void *pvParameters){
 	estado_red_t estado_actual = ESTADO_SIN_WIFI;
 	int reintentos_socket = 0;
 
+	int32_t erro_envio;
 
 	wifi_err = R_WIFI_ESP32_Open();
 
@@ -162,7 +163,9 @@ void tcp_task(void *pvParameters){
 	               	reintentos_socket = 0;
 	               	char *mensaje = "¡Hola desde el RX72N por Wi-Fi!\r\n";
 	               	printf("Enviando mensaje de prueba...\r\n");
-	               	mi_socket = R_WIFI_ESP32_SocketSend(mi_socket, (uint8_t*)mensaje, strlen(mensaje), socket_port);
+	               	erro_envio = R_WIFI_ESP32_SocketSend(mi_socket, (uint8_t*)mensaje, strlen(mensaje), socket_port);
+	               	printf("estado mensaje prueba %d\r\n", erro_envio);
+	               	vTaskDelay(pdMS_TO_TICKS(500));
 	               	enlace_tcp_listo = 1;
 	            } else {
 
@@ -174,7 +177,7 @@ void tcp_task(void *pvParameters){
 	               	if (reintentos_socket >= 10) {
 	   	        		printf("Demasiados fallos TCP. Reiniciando Wi-Fi...\r\n");
 	      		   		estado_actual = ESTADO_SIN_WIFI;
-	      		   	enlace_tcp_listo = 0;
+	      		   		enlace_tcp_listo = 0;
 	               	}
 	               	continue;
 	            }
@@ -182,9 +185,12 @@ void tcp_task(void *pvParameters){
 		}
 
 		if(estado_actual == ESTADO_CONECTADO){
-
-
-	        if (xQueueReceive(xCanDataQueue, &buffer_mensajes[0], portMAX_DELAY) == pdPASS){
+			char *mensaje = "Activo\r\n";
+			printf("Activo\r\n");
+			erro_envio = R_WIFI_ESP32_SocketSend(mi_socket, (uint8_t*)mensaje, strlen(mensaje), socket_port);
+			printf("Error %d\r\n", erro_envio);
+			vTaskDelay(pdMS_TO_TICKS(500));
+	        if (xQueueReceive(xCanDataQueue, &buffer_mensajes[0], pdMS_TO_TICKS(500)) == pdPASS){
 	        	mensajes_listos = 1;
 
 	        	while (mensajes_listos < 10){
@@ -210,7 +216,7 @@ void tcp_task(void *pvParameters){
 
 
 	        	printf("Enviando rafaga de %d mensajes CAN al PC...\r\n", mensajes_listos);
-	        	int32_t erro_envio = R_WIFI_ESP32_SocketSend(mi_socket, (uint8_t*)buffer_envio, strlen(buffer_envio), 5000);
+	        	erro_envio = R_WIFI_ESP32_SocketSend(mi_socket, (uint8_t*)buffer_envio, strlen(buffer_envio), 5000);
 	        	if(erro_envio >= 0){
 	        		printf("¡Mensaje enviado correctamente!\r\n");
 	        	}else{
@@ -221,6 +227,7 @@ void tcp_task(void *pvParameters){
 	        	}
 	      }else{
 	    	  vTaskDelay(pdMS_TO_TICKS(500));
+
 	      }
 		}
 	}
@@ -237,19 +244,29 @@ void can_task(void *pvParameters)
 	while(1)
 	{
 
+		can_frame_t test_frame = {
 
-        can_frame_t test_frame = {
-            .id   = 0x123,
-            .dlc  = 4,
-            .data = {0x11, 0x22, 0x33, 0x44}
-        };
+		.id = 0x123,
+
+		.dlc = 4,
+
+		.data = {0x11, 0x22, 0x33, 0x44}
+
+		};
 
 
-        printf("Enviando mensaje al PC...\r\n");
-        uint32_t can_status2 = R_CAN_TxSet(1, 0, 2, &test_frame, DATA_FRAME);
 
 
-        printf("Resultado del envio: 0x%X\r\n", can_status2);
+
+		printf("Enviando mensaje al PC...\r\n");
+
+		uint32_t can_status2 = R_CAN_TxSet(1, 0, 2, &test_frame, DATA_FRAME);
+
+
+
+
+
+		printf("Resultado del envio: 0x%X\r\n", can_status2);
 
 
 		if (CAN1.MCTL[0].BIT.RX.NEWDATA == 1)
@@ -266,7 +283,7 @@ void can_task(void *pvParameters)
 			if (xQueueSend(xCanDataQueue, &paquete_rx, pdMS_TO_TICKS(5)) != pdPASS)
 				printf("Cola llena\r\n");
 		}
-	        vTaskDelay(pdMS_TO_TICKS(5000));
+	        vTaskDelay(pdMS_TO_TICKS(1000));
 	    }
 
 
