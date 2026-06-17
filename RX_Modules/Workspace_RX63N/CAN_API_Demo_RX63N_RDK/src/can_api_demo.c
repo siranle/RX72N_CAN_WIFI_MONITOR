@@ -241,7 +241,10 @@ void can_api_demo(void)
     /*****************************************************************************/
     if (FRAME_ID_MODE == STD_ID_MODE )
     {
-        api_status |= R_CAN_TxSet(g_can_channel, CANBOX_TX, &g_tx_dataframe, DATA_FRAME);   
+    	for (int rafaga = 0; rafaga < 5; rafaga++)
+        {
+    		api_status |= R_CAN_TxSet(g_can_channel, CANBOX_TX, &g_tx_dataframe, DATA_FRAME);
+    	}
     }
     else
     {
@@ -299,7 +302,7 @@ void can_api_demo(void)
             can_poll_demo();
             #else
             can_int_demo();
-            #endif 
+            #endif
         }
         else
             /* Bus Off. */

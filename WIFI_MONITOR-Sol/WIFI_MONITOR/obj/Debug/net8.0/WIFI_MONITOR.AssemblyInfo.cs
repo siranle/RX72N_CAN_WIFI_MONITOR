@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("WIFI_MONITOR")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+34e55b69f4886d18881b1193958d7cb91f583742")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+220b5962412b9fecf1f5917d5d6e3edf659842c8")]
 [assembly: System.Reflection.AssemblyProductAttribute("WIFI_MONITOR")]
 [assembly: System.Reflection.AssemblyTitleAttribute("WIFI_MONITOR")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
