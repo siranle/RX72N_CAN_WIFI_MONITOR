@@ -73,12 +73,14 @@ void main_task(void *pvParameters)
     uint32_t can_status = R_CAN_Create(1, 0, my_bitrate, NULL, NULL, NULL, NULL, NULL);
     printf("R_CAN_Create status: 0x%X\r\n", can_status);
 
-    R_CAN_RxSetMask(1, 0, 0x00000000);
+    uint32_t can_status1 = R_CAN_PortSet(1, ENABLE);
+   	printf("R_CAN_PortSet (Cables fisicos) status: 0x%X\r\n", can_status1);
+
+   	R_CAN_RxSetMask(1, 0, 0x00000000);
     R_CAN_RxSet(1, 0, 0, DATA_FRAME);
 
-
-    uint32_t can_status4 = R_CAN_PortSet(1, ENABLE);
-    printf("R_CAN_PortSet (Cables fisicos) status: 0x%X\r\n", can_status4);
+    uint32_t can_status3 = R_CAN_Control(1,OPERATE_CANMODE);
+    printf("R_CAN_PortSet (Cables fisicos) status: 0x%X\r\n", can_status3);
 
 
 
@@ -88,7 +90,7 @@ void main_task(void *pvParameters)
 
     printf("\r\n--- Iniciando TFG: Sistema Multitarea con Empaquetado ---\r\n");
 
-        /* 1. CREAR LA COLA: Capacidad para 10 paquetes CAN en memoria */
+
         xCanDataQueue = xQueueCreate(10, sizeof(can_frame_t));
 
         if (xCanDataQueue != NULL)
@@ -165,8 +167,9 @@ void tcp_task(void *pvParameters){
 	               	printf("Enviando mensaje de prueba...\r\n");
 	               	erro_envio = R_WIFI_ESP32_SocketSend(mi_socket, (uint8_t*)mensaje, strlen(mensaje), socket_port);
 	               	printf("estado mensaje prueba %d\r\n", erro_envio);
-	               	vTaskDelay(pdMS_TO_TICKS(500));
 	               	enlace_tcp_listo = 1;
+	               	vTaskDelay(pdMS_TO_TICKS(500));
+
 	            } else {
 
 	             	printf("El PC no responde. Intento %d/10\r\n", reintentos_socket + 1);
@@ -185,12 +188,7 @@ void tcp_task(void *pvParameters){
 		}
 
 		if(estado_actual == ESTADO_CONECTADO){
-			char *mensaje = "Activo\r\n";
-			printf("Activo\r\n");
-			erro_envio = R_WIFI_ESP32_SocketSend(mi_socket, (uint8_t*)mensaje, strlen(mensaje), socket_port);
-			printf("Error %d\r\n", erro_envio);
-			vTaskDelay(pdMS_TO_TICKS(500));
-	        if (xQueueReceive(xCanDataQueue, &buffer_mensajes[0], pdMS_TO_TICKS(500)) == pdPASS){
+	        if (xQueueReceive(xCanDataQueue, &buffer_mensajes[0], portMAX_DELAY ) == pdPASS){
 	        	mensajes_listos = 1;
 
 	        	while (mensajes_listos < 10){
@@ -216,13 +214,14 @@ void tcp_task(void *pvParameters){
 
 
 	        	printf("Enviando rafaga de %d mensajes CAN al PC...\r\n", mensajes_listos);
-	        	erro_envio = R_WIFI_ESP32_SocketSend(mi_socket, (uint8_t*)buffer_envio, strlen(buffer_envio), 5000);
+	        	erro_envio = R_WIFI_ESP32_SocketSend(mi_socket, (uint8_t*)buffer_envio, strlen(buffer_envio), socket_port);
 	        	if(erro_envio >= 0){
 	        		printf("¡Mensaje enviado correctamente!\r\n");
 	        	}else{
 	        		printf("Fallo de conexion con el PC\r\n");
 	        		estado_actual = ESTADO_SIN_SOCKET;
 	        		R_WIFI_ESP32_SocketClose(mi_socket);
+	        		enlace_tcp_listo = 0;
 	        		vTaskDelay(pdMS_TO_TICKS(3000));
 	        	}
 	      }else{
@@ -243,49 +242,18 @@ void can_task(void *pvParameters)
 
 	while(1)
 	{
-
-		can_frame_t test_frame = {
-
-		.id = 0x123,
-
-		.dlc = 4,
-
-		.data = {0x11, 0x22, 0x33, 0x44}
-
-		};
-
-
-
-
-
-		printf("Enviando mensaje al PC...\r\n");
-
-		uint32_t can_status2 = R_CAN_TxSet(1, 0, 2, &test_frame, DATA_FRAME);
-
-
-
-
-
-		printf("Resultado del envio: 0x%X\r\n", can_status2);
-
-
-		if (CAN1.MCTL[0].BIT.RX.NEWDATA == 1)
-		{
-			printf("Mensaje en la mailbox\r\n");
-			paquete_rx.id  = CAN1.MB[0].ID.BIT.SID;
-			paquete_rx.dlc = CAN1.MB[0].DLC;
-			for(int i = 0; i < paquete_rx.dlc; i++) {
-				paquete_rx.data[i] = CAN1.MB[0].DATA[i];
-			}
-			CAN1.MCTL[0].BIT.RX.NEWDATA = 0;
-
-			printf("CAN recibido! ID: 0x%X\r\n", paquete_rx.id);
-			if (xQueueSend(xCanDataQueue, &paquete_rx, pdMS_TO_TICKS(5)) != pdPASS)
-				printf("Cola llena\r\n");
-		}
-	        vTaskDelay(pdMS_TO_TICKS(1000));
-	    }
-
+        if(enlace_tcp_listo == 1){
+        	if (R_CAN_RxPoll(1, 0) == R_CAN_OK)
+            {
+        		R_CAN_RxRead(1, 0, 0, &paquete_rx);
+                if (xQueueSend(xCanDataQueue, &paquete_rx, pdMS_TO_TICKS(5)) != pdPASS)
+                printf("Cola llena\r\n");
+            }
+            vTaskDelay(pdMS_TO_TICKS(1));
+        } else {
+            vTaskDelay(pdMS_TO_TICKS(1000));
+        }
+	}
 
 	    vTaskDelete(NULL);
 }

@@ -1,8 +1,0 @@
--MAKEUD_LBG="C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\RX_Modules\Workspace_RX72N\CAN_LAN\HardwareDebug\\CAN_LAN_lbg.ud" 
--isa=rxv3 
--fpu 
--dpfpu 
--lang=c99 
--head=runtime,stdio,stdlib,string,new 
--output="CAN_LAN.lib" 
--nologo
