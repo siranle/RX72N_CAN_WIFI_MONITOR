@@ -330,7 +330,10 @@ void sw1_function(void)
     
     if (FRAME_ID_MODE == STD_ID_MODE )
     {
-        R_CAN_TxSet(0, CANBOX_TX, &g_tx_dataframe, DATA_FRAME);
+    	for(uint32_t i = 0; i<10;i++){
+    		R_CAN_TxSet(0, CANBOX_TX, &g_tx_dataframe, DATA_FRAME);
+    	}
+
     }
     else
     {   /* Extended ID mode. */

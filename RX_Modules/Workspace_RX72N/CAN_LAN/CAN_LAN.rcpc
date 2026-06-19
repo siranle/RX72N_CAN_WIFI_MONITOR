@@ -324,10 +324,10 @@
           <Option>-isa=rxv3</Option>
           <Option>-fpu</Option>
           <Option>-dpfpu</Option>
+          <Option>-include="${ProjDirPath}\src\smc_gen\r_bsp\mcu\rx72n\register_access\ccrx"</Option>
           <Option>-include="${ProjDirPath}\src\FreeRTOS\Source\include"</Option>
           <Option>-include="${ProjDirPath}\src"</Option>
           <Option>-include="${ProjDirPath}\src\FreeRTOS\Source\portable\Renesas\RX700v3_DPFPU"</Option>
-          <Option>-include="${ProjDirPath}\src\smc_gen\r_bsp\mcu\rx72n\register_access\ccrx"</Option>
           <Option>-include="${ProjDirPath}\src\frtos_startup"</Option>
           <Option>-include="${ProjDirPath}\src\frtos_config"</Option>
           <Option>-include="${ProjDirPath}\src\application\startup"</Option>
@@ -482,10 +482,10 @@
         <NoTargetFile Target="src\FreeRTOS\Source\portable\MemMang\heap_3.c"/>
         <NoTargetFile Target="src\FreeRTOS\Source\portable\MemMang\heap_5.c"/>
         <CommonOptions>
+          <IncludePathForC>"${ProjDirPath}\src\smc_gen\r_bsp\mcu\rx72n\register_access\ccrx"</IncludePathForC>
           <IncludePathForC>"${ProjDirPath}\src\FreeRTOS\Source\include"</IncludePathForC>
           <IncludePathForC>"${ProjDirPath}\src"</IncludePathForC>
           <IncludePathForC>"${ProjDirPath}\src\FreeRTOS\Source\portable\Renesas\RX700v3_DPFPU"</IncludePathForC>
-          <IncludePathForC>"${ProjDirPath}\src\smc_gen\r_bsp\mcu\rx72n\register_access\ccrx"</IncludePathForC>
           <IncludePathForC>"${ProjDirPath}\src\frtos_startup"</IncludePathForC>
           <IncludePathForC>"${ProjDirPath}\src\frtos_config"</IncludePathForC>
           <IncludePathForC>"${ProjDirPath}\src\application\startup"</IncludePathForC>

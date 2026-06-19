@@ -241,10 +241,7 @@ void can_api_demo(void)
     /*****************************************************************************/
     if (FRAME_ID_MODE == STD_ID_MODE )
     {
-    	for (int rafaga = 0; rafaga < 5; rafaga++)
-        {
-    		api_status |= R_CAN_TxSet(g_can_channel, CANBOX_TX, &g_tx_dataframe, DATA_FRAME);
-    	}
+    	api_status |= R_CAN_TxSet(g_can_channel, CANBOX_TX, &g_tx_dataframe, DATA_FRAME);
     }
     else
     {
@@ -272,6 +269,7 @@ void can_api_demo(void)
     {
         /* Poll loop. Flag set by hardware. A real application should provide for timeout. */
     }
+
 
     CAN0_tx_sentdata_flag = 0;
 
@@ -420,6 +418,8 @@ static void can_int_demo(void)
             g_tx_dataframe.data[2], 
             g_tx_dataframe.data[3] );
 
+
+
         lcd_display(LCD_LINE8, disp_buf);
         lcd_flash();
     }
@@ -477,17 +477,24 @@ static void can_int_demo(void)
     /* Set up remote reply if remote request came in. */
     if (1 == CAN0_rx_g_remote_frame_flag)
     {
-        CAN0_rx_g_remote_frame_flag = 0;
-        g_remote_frame.data[0]++;
-        
-        if (FRAME_ID_MODE == STD_ID_MODE )
-        {
-            R_CAN_TxSet(g_can_channel, CANBOX_REMOTE_TX, &g_remote_frame, DATA_FRAME);   
-        }
-        else
-        {
-            R_CAN_TxSetXid(g_can_channel, CANBOX_REMOTE_TX, &g_remote_frame, DATA_FRAME);             
-        }    
+
+    	for(uint32_t  i = 0; i <= 5; i++){
+    		CAN0_rx_g_remote_frame_flag = 0;
+    	    g_remote_frame.data[0]++;
+
+    	    if (FRAME_ID_MODE == STD_ID_MODE )
+    	    {
+
+    	    	R_CAN_TxSet(g_can_channel, CANBOX_REMOTE_TX, &g_remote_frame, DATA_FRAME);
+
+    	    }
+    	    else
+    	    {
+    	    	R_CAN_TxSetXid(g_can_channel, CANBOX_REMOTE_TX, &g_remote_frame, DATA_FRAME);
+
+    	    }
+    	}
+
     }
 
     LED4 = LED_OFF;
@@ -936,6 +943,7 @@ void CAN1_TXM1_ISR(void)
     if (api_status == R_CAN_OK)
     {
         CAN1_tx_sentdata_flag = 1;
+        printf("texto");
     }
     /* Use mailbox search reg. Should be faster than above if a lot of mail-
     boxes to check. Not verified. */

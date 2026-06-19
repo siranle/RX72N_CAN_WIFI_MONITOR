@@ -6,7 +6,7 @@
 
 #define WIFI_CFG_SCI_INTERRUPT_LEVEL    14
 
-#define WIFI_CFG_SCI_BAUDRATE           115200                    
+#define WIFI_CFG_SCI_BAUDRATE           115200                      
 
 #define WIFI_CFG_SCI_USE_FLOW_CONTROL		0
 

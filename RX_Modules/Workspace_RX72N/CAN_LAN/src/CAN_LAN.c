@@ -22,21 +22,29 @@
 #include "r_wifi_esp32_if.h"
 #include "r_can_rx_if.h"
 
+/*
+ * MODO_INTERRUPCIONES indica si se quiere utilizar polling en la tarea del bus CAN, lo cual hace que vaya más lento,
+ * pero permite mayores facilidades a la hora de depurar; o por interrupción, lo que permite una mayor velocidad.
+ * Si utilizamos polling y lanzamos muchas tramas juntas, algunas se llegarán a perder; sin embargo, por interrupciones no tendremos ningún
+ * problema.
+ * MODO_INTERRUPCIONES == 1 -> se utilizan interrupciones en el CAN
+ * MODO_INTERRUPCIONES == 0 -> no se utilizan interrupciones en el CAN
+ */
+#define MODO_INTERRUPCIONES 1
+
 #if BSP_CFG_CPLUSPLUS == 1
 extern void abort(void);
 #endif
 
-/* === CONFIGURA TU RED AQUÍ === */
+/* === CONFIGURA DE RED === */
 #define WIFI_SSID     "DIGIFIBRA-EXsP"//"thesirius""DIGIFIBRA-EXsP"
 #define WIFI_PASSWORD "Pue7zHutezDP"//"12345678"//
 const uint16_t socket_port = 80;
-//Estructura de comunucacion CAN
+
 
 
 
 //Maquina de estado para reiniciar conexion automaticamente.
-
-
 
 typedef enum {
     ESTADO_SIN_WIFI,
@@ -61,7 +69,14 @@ volatile int enlace_tcp_listo = 0;
 void tcp_task(void *pvParameters);
 void can_task(void *pvParameters);
 
-void main_task(void *pvParameters)
+#if MODO_INTERRUPCIONES == 1
+    void can_task_interrupciones(void *pvParameters);
+    void mi_can_rx_callback(void);
+#else
+    void can_task_polling(void *pvParameters);
+#endif
+
+void main_task(void*pvParameters)
 {
 
 
@@ -69,10 +84,13 @@ void main_task(void *pvParameters)
 
     R_Pins_Create();
 
-
+#if MODO_INTERRUPCIONES == 1
+    uint32_t can_status = R_CAN_Create(1, 0, my_bitrate, NULL, NULL, mi_can_rx_callback, NULL, NULL);
+    printf("R_CAN_Create status con interrupciones: 0x%X\r\n", can_status);
+#else
     uint32_t can_status = R_CAN_Create(1, 0, my_bitrate, NULL, NULL, NULL, NULL, NULL);
-    printf("R_CAN_Create status: 0x%X\r\n", can_status);
-
+    printf("R_CAN_Create status sin interrupciones: 0x%X\r\n", can_status);
+#endif
     uint32_t can_status1 = R_CAN_PortSet(1, ENABLE);
    	printf("R_CAN_PortSet (Cables fisicos) status: 0x%X\r\n", can_status1);
 
@@ -91,13 +109,17 @@ void main_task(void *pvParameters)
     printf("\r\n--- Iniciando TFG: Sistema Multitarea con Empaquetado ---\r\n");
 
 
-        xCanDataQueue = xQueueCreate(10, sizeof(can_frame_t));
+        xCanDataQueue = xQueueCreate(50, sizeof(can_frame_t));
 
         if (xCanDataQueue != NULL)
         {
 
             xTaskCreate(tcp_task, "TCP_Task", 2048, NULL, 2, NULL);
-            xTaskCreate(can_task, "CAN_Task", 512, NULL, 3, NULL);
+#if MODO_INTERRUPCIONES == 1
+            xTaskCreate(can_task_interrupciones, "CAN_INT_Task", 512, NULL, 3, NULL);
+#else
+            xTaskCreate(can_task_polling, "CAN_POL_Task", 512, NULL, 3, NULL);
+#endif
 
         }
         else
@@ -131,7 +153,7 @@ void tcp_task(void *pvParameters){
 	}
 
 	while(1){
-		can_frame_t buffer_mensajes[10];
+		can_frame_t buffer_mensajes[20];
 		int mensajes_listos = 0;
 
 		if(estado_actual == ESTADO_SIN_WIFI){
@@ -217,6 +239,7 @@ void tcp_task(void *pvParameters){
 	        	erro_envio = R_WIFI_ESP32_SocketSend(mi_socket, (uint8_t*)buffer_envio, strlen(buffer_envio), socket_port);
 	        	if(erro_envio >= 0){
 	        		printf("¡Mensaje enviado correctamente!\r\n");
+	        		vTaskDelay(pdMS_TO_TICKS(100));
 	        	}else{
 	        		printf("Fallo de conexion con el PC\r\n");
 	        		estado_actual = ESTADO_SIN_SOCKET;
@@ -235,28 +258,68 @@ void tcp_task(void *pvParameters){
 	vTaskDelete(NULL);
 }
 
-void can_task(void *pvParameters)
-{
-	can_frame_t paquete_rx;
-	printf("Escuchando el bus CAN\r\n");
 
-	while(1)
-	{
+
+#if MODO_INTERRUPCIONES == 1
+
+/* --- TAREA MODO INTERRUPCIONES --- */
+void can_task_interrupciones(void *pvParameters)
+{
+    printf("MODO: Interrupciones. El hardware hara el trabajo pesado.\r\n");
+
+    while(1)
+    {
+
+        vTaskDelay(portMAX_DELAY);
+    }
+    vTaskDelete(NULL);
+}
+
+
+void mi_can_rx_callback(void)
+{
+    can_frame_t paquete_rx;
+    BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+
+    if (R_CAN_RxRead(1, 0, 0, &paquete_rx) == R_CAN_OK)
+    {
+        xQueueSendFromISR(xCanDataQueue, &paquete_rx, &xHigherPriorityTaskWoken);
+    }
+
+    if (xHigherPriorityTaskWoken) {
+        portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
+    }
+}
+
+#else
+
+/* --- TAREA MODO POLLING --- */
+void can_task_polling(void *pvParameters)
+{
+    printf("MODO: Polling. Sondeando el bus manualmente...\r\n");
+    can_frame_t paquete_rx;
+
+    while(1)
+    {
         if(enlace_tcp_listo == 1){
-        	if (R_CAN_RxPoll(1, 0) == R_CAN_OK)
+
+            while (R_CAN_RxPoll(1, 0) == R_CAN_OK)
             {
-        		R_CAN_RxRead(1, 0, 0, &paquete_rx);
-                if (xQueueSend(xCanDataQueue, &paquete_rx, pdMS_TO_TICKS(5)) != pdPASS)
-                printf("Cola llena\r\n");
+                R_CAN_RxRead(1, 0, 0, &paquete_rx);
+                if (xQueueSend(xCanDataQueue, &paquete_rx, 0) != pdPASS){
+                    printf("Cola FreeRTOS llena\r\n");
+                }
             }
             vTaskDelay(pdMS_TO_TICKS(1));
         } else {
             vTaskDelay(pdMS_TO_TICKS(1000));
         }
-	}
-
-	    vTaskDelete(NULL);
+    }
+    vTaskDelete(NULL);
 }
+
+#endif
+
 
 #if BSP_CFG_CPLUSPLUS == 1
 void abort(void) {}

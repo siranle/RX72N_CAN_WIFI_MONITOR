@@ -1,4 +1,4 @@
-Renesas Optimizing Linker (W2.07.00 )             17-Jun-2026 19:59:59
+Renesas Optimizing Linker (W2.07.00 )             19-Jun-2026 18:20:26
 
 *** Options ***
 
@@ -89,7 +89,7 @@ W_2
 L
                                   fff05c5c  fff05e2c       1d1   4
 P
-                                  fff05e2d  fff0a103      42d7   1
+                                  fff05e2d  fff0a116      42ea   1
 $ADDR_C_FFFFFF80
                                   ffffff80  ffffff8f        10   1
 FIXEDVECT
