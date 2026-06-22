@@ -37,8 +37,8 @@ extern void abort(void);
 #endif
 
 /* === CONFIGURA DE RED === */
-#define WIFI_SSID     "DIGIFIBRA-EXsP"//"thesirius""DIGIFIBRA-EXsP"
-#define WIFI_PASSWORD "Pue7zHutezDP"//"12345678"//
+#define WIFI_SSID     "DIGIFIBRA-EXsP"//"thesirius"
+#define WIFI_PASSWORD "Pue7zHutezDP"//"12345678"
 const uint16_t socket_port = 80;
 
 
@@ -63,6 +63,7 @@ can_bitrate_config_t my_bitrate = {
 //Cola de comunicacion entre tareas
 
 static QueueHandle_t xCanDataQueue = NULL;
+volatile uint32_t contador_perdidas = 0;
 volatile int enlace_tcp_listo = 0;
 //Tareas principales
 
@@ -76,6 +77,8 @@ void can_task(void *pvParameters);
     void can_task_polling(void *pvParameters);
 #endif
 
+//Todos los printf comentados son para depuracion
+
 void main_task(void*pvParameters)
 {
 
@@ -85,20 +88,20 @@ void main_task(void*pvParameters)
     R_Pins_Create();
 
 #if MODO_INTERRUPCIONES == 1
-    uint32_t can_status = R_CAN_Create(1, 0, my_bitrate, NULL, NULL, mi_can_rx_callback, NULL, NULL);
-    printf("R_CAN_Create status con interrupciones: 0x%X\r\n", can_status);
+    R_CAN_Create(1, 0, my_bitrate, NULL, NULL, mi_can_rx_callback, NULL, NULL);
+    //printf("R_CAN_Create status con interrupciones: 0x%X\r\n", can_status);
 #else
-    uint32_t can_status = R_CAN_Create(1, 0, my_bitrate, NULL, NULL, NULL, NULL, NULL);
-    printf("R_CAN_Create status sin interrupciones: 0x%X\r\n", can_status);
+    R_CAN_Create(1, 0, my_bitrate, NULL, NULL, NULL, NULL, NULL);
+    //printf("R_CAN_Create status sin interrupciones: 0x%X\r\n", can_status);
 #endif
-    uint32_t can_status1 = R_CAN_PortSet(1, ENABLE);
-   	printf("R_CAN_PortSet (Cables fisicos) status: 0x%X\r\n", can_status1);
+    R_CAN_PortSet(1, ENABLE);
+   	//printf("R_CAN_PortSet (Cables fisicos) status: 0x%X\r\n", can_status1);
 
    	R_CAN_RxSetMask(1, 0, 0x00000000);
     R_CAN_RxSet(1, 0, 0, DATA_FRAME);
 
-    uint32_t can_status3 = R_CAN_Control(1,OPERATE_CANMODE);
-    printf("R_CAN_PortSet (Cables fisicos) status: 0x%X\r\n", can_status3);
+    R_CAN_Control(1,OPERATE_CANMODE);
+    //printf("R_CAN_PortSet (Cables fisicos) status: 0x%X\r\n", can_status3);
 
 
 
@@ -109,7 +112,7 @@ void main_task(void*pvParameters)
     printf("\r\n--- Iniciando TFG: Sistema Multitarea con Empaquetado ---\r\n");
 
 
-        xCanDataQueue = xQueueCreate(50, sizeof(can_frame_t));
+        xCanDataQueue = xQueueCreate(60, sizeof(can_frame_t));
 
         if (xCanDataQueue != NULL)
         {
@@ -124,7 +127,7 @@ void main_task(void*pvParameters)
         }
         else
         {
-            printf("Error crítico: No se pudo crear la cola FreeRTOS.\r\n");
+            //printf("Error crítico: No se pudo crear la cola FreeRTOS.\r\n");
         }
 
 
@@ -148,32 +151,32 @@ void tcp_task(void *pvParameters){
 
 
 	if(wifi_err != WIFI_SUCCESS){
-	    printf("Error al iniciar Wi-Fi. Codigo: %d\r\n", wifi_err);
+	    //printf("Error al iniciar Wi-Fi. Codigo: %d\r\n", wifi_err);
 	    vTaskDelete(NULL);
 	}
 
 	while(1){
-		can_frame_t buffer_mensajes[20];
+		can_frame_t buffer_mensajes[50];
 		int mensajes_listos = 0;
 
 		if(estado_actual == ESTADO_SIN_WIFI){
-			printf("Conectando a %s...\r\n", WIFI_SSID);
+			//printf("Conectando a %s...\r\n", WIFI_SSID);
 			wifi_err = R_WIFI_ESP32_Connect((uint8_t*)WIFI_SSID, (uint8_t*)WIFI_PASSWORD, WIFI_SECURITY_WPA2, 1, &ip_config);
 
 			if(wifi_err == WIFI_SUCCESS){
 
-				printf("¡Conectado con exito a Internet!\r\n");
+				//printf("¡Conectado con exito a Internet!\r\n");
 		        reintentos_socket = 0;
 		        estado_actual = ESTADO_SIN_SOCKET;
 
 			}else{
-				printf("Fallo de conexion a la red\r\n");
+				//printf("Fallo de conexion a la red\r\n");
 				vTaskDelay(pdMS_TO_TICKS(5000));
 			    continue;
 			}
 		}else if(estado_actual == ESTADO_SIN_SOCKET){
 
-			printf("Creando socket TCP...\r\n");
+			//printf("Creando socket TCP...\r\n");
 	        mi_socket = R_WIFI_ESP32_SocketCreate(WIFI_SOCKET_IP_PROTOCOL_TCP, WIFI_SOCKET_IP_VERSION_4);
 
 	        if(mi_socket >= 0){
@@ -181,26 +184,26 @@ void tcp_task(void *pvParameters){
 	   	        wifi_err = R_WIFI_ESP32_SocketConnect(mi_socket, ip_destino, socket_port);
 	   	        if (wifi_err == WIFI_SUCCESS) {
 
-		        	printf("Enlace TCP establecido\r\n");
+		        	//printf("Enlace TCP establecido\r\n");
 
 	              	estado_actual = ESTADO_CONECTADO;
 	               	reintentos_socket = 0;
-	               	char *mensaje = "¡Hola desde el RX72N por Wi-Fi!\r\n";
-	               	printf("Enviando mensaje de prueba...\r\n");
-	               	erro_envio = R_WIFI_ESP32_SocketSend(mi_socket, (uint8_t*)mensaje, strlen(mensaje), socket_port);
-	               	printf("estado mensaje prueba %d\r\n", erro_envio);
+	               	//char *mensaje = "¡Hola desde el RX72N por Wi-Fi!\r\n";
+	               	//printf("Enviando mensaje de prueba...\r\n");
+	               	//erro_envio = R_WIFI_ESP32_SocketSend(mi_socket, (uint8_t*)mensaje, strlen(mensaje), socket_port);
+	               	//printf("estado mensaje prueba %d\r\n", erro_envio);
 	               	enlace_tcp_listo = 1;
 	               	vTaskDelay(pdMS_TO_TICKS(500));
 
 	            } else {
 
-	             	printf("El PC no responde. Intento %d/10\r\n", reintentos_socket + 1);
+	             	//printf("El PC no responde. Intento %d/10\r\n", reintentos_socket + 1);
 	               	R_WIFI_ESP32_SocketClose(mi_socket);
 	              	reintentos_socket++;
 	               	vTaskDelay(pdMS_TO_TICKS(2000));
 
 	               	if (reintentos_socket >= 10) {
-	   	        		printf("Demasiados fallos TCP. Reiniciando Wi-Fi...\r\n");
+	   	        		//printf("Demasiados fallos TCP. Reiniciando Wi-Fi...\r\n");
 	      		   		estado_actual = ESTADO_SIN_WIFI;
 	      		   		enlace_tcp_listo = 0;
 	               	}
@@ -213,7 +216,7 @@ void tcp_task(void *pvParameters){
 	        if (xQueueReceive(xCanDataQueue, &buffer_mensajes[0], portMAX_DELAY ) == pdPASS){
 	        	mensajes_listos = 1;
 
-	        	while (mensajes_listos < 10){
+	        	while (mensajes_listos < 50){
 	        		if (xQueueReceive(xCanDataQueue, &buffer_mensajes[mensajes_listos], 0) == pdPASS) {
 	        			mensajes_listos++;
 	        		} else {
@@ -222,7 +225,7 @@ void tcp_task(void *pvParameters){
 	        	}
 
 
-	        	char buffer_envio[1024] = "";
+	        	char buffer_envio[3000] = "";
 
 	        	for (int i = 0; i < mensajes_listos; i++){
 	        		char linea[100];
@@ -235,18 +238,33 @@ void tcp_task(void *pvParameters){
 	        	}
 
 
-	        	printf("Enviando rafaga de %d mensajes CAN al PC...\r\n", mensajes_listos);
-	        	erro_envio = R_WIFI_ESP32_SocketSend(mi_socket, (uint8_t*)buffer_envio, strlen(buffer_envio), socket_port);
-	        	if(erro_envio >= 0){
-	        		printf("¡Mensaje enviado correctamente!\r\n");
-	        		vTaskDelay(pdMS_TO_TICKS(100));
-	        	}else{
-	        		printf("Fallo de conexion con el PC\r\n");
-	        		estado_actual = ESTADO_SIN_SOCKET;
-	        		R_WIFI_ESP32_SocketClose(mi_socket);
-	        		enlace_tcp_listo = 0;
-	        		vTaskDelay(pdMS_TO_TICKS(3000));
+	        	size_t total_bytes = strlen(buffer_envio);
+	        	size_t bytes_enviados_total = 0;
+	        	//bool fallo_conexion = false;
+
+	        	while (bytes_enviados_total < total_bytes) {
+	        	    erro_envio = R_WIFI_ESP32_SocketSend(mi_socket,
+	        	                                          (uint8_t*)(buffer_envio + bytes_enviados_total),
+	        	                                          total_bytes - bytes_enviados_total,
+	        	                                          socket_port);
+
+	        	    if (erro_envio > 0) {
+	        	        bytes_enviados_total += erro_envio;   // ← acumula el progreso
+	        	    } else {
+	        	        //printf("Fallo de conexion con el PC\r\n");
+	        	        estado_actual = ESTADO_SIN_SOCKET;
+	        	        R_WIFI_ESP32_SocketClose(mi_socket);
+	        	        enlace_tcp_listo = 0;
+	        	        //fallo_conexion = true;
+	        	        vTaskDelay(pdMS_TO_TICKS(3000));
+	        	        break;  // ← sale del while, no sigue intentando con socket cerrado
+	        	    }
 	        	}
+	        	/*
+	        	if (!fallo_conexion) {
+	        	    printf("¡Mensaje enviado correctamente! (%u/%u bytes)\r\n", bytes_enviados_total, total_bytes);
+	        	}
+				*/
 	      }else{
 	    	  vTaskDelay(pdMS_TO_TICKS(500));
 
@@ -265,7 +283,7 @@ void tcp_task(void *pvParameters){
 /* --- TAREA MODO INTERRUPCIONES --- */
 void can_task_interrupciones(void *pvParameters)
 {
-    printf("MODO: Interrupciones. El hardware hara el trabajo pesado.\r\n");
+
 
     while(1)
     {
@@ -280,15 +298,18 @@ void mi_can_rx_callback(void)
 {
     can_frame_t paquete_rx;
     BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+    if (enlace_tcp_listo == 0)
+        {
+            return;
+        }
+
+
 
     if (R_CAN_RxRead(1, 0, 0, &paquete_rx) == R_CAN_OK)
-    {
-        xQueueSendFromISR(xCanDataQueue, &paquete_rx, &xHigherPriorityTaskWoken);
-    }
-
-    if (xHigherPriorityTaskWoken) {
-        portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
-    }
+        {
+            xQueueSendFromISR(xCanDataQueue, &paquete_rx, &xHigherPriorityTaskWoken);
+        }
+    if (xHigherPriorityTaskWoken) portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
 }
 
 #else
@@ -296,7 +317,7 @@ void mi_can_rx_callback(void)
 /* --- TAREA MODO POLLING --- */
 void can_task_polling(void *pvParameters)
 {
-    printf("MODO: Polling. Sondeando el bus manualmente...\r\n");
+    //printf("MODO: Polling. Sondeando el bus manualmente...\r\n");
     can_frame_t paquete_rx;
 
     while(1)
@@ -307,7 +328,7 @@ void can_task_polling(void *pvParameters)
             {
                 R_CAN_RxRead(1, 0, 0, &paquete_rx);
                 if (xQueueSend(xCanDataQueue, &paquete_rx, 0) != pdPASS){
-                    printf("Cola FreeRTOS llena\r\n");
+                    //printf("Cola FreeRTOS llena\r\n");
                 }
             }
             vTaskDelay(pdMS_TO_TICKS(1));

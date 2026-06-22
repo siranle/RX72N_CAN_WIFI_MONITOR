@@ -86,10 +86,14 @@ Includes	<System Includes> , "Project Includes"
 *******************************************************************************/
 #include <machine.h>
 #include <stdint.h>
+#include <stdbool.h>
 
 #include "platform.h"
 #include "switches.h"
 #include "can_api_demo.h"
+
+
+
 
 /*******************************************************************************
 Macro definitions
@@ -120,6 +124,7 @@ void main(void)
     lcd_display(LCD_LINE2, "Simple");
     lcd_display(LCD_LINE3, "TxRx");
     lcd_display(LCD_LINE4, "CAN Demo");
+
 
     /* Blink board LEDs. */
     blink_leds(20);

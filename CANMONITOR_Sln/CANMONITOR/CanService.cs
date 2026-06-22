@@ -226,10 +226,17 @@ namespace CANMONITOR
             string ts = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss.fff",
                                               CultureInfo.InvariantCulture);
 
-            // Guardar en CSV
-            _csvWriter?.WriteLine($"{ts};0x{canId};0x{d0};0x{d1};0x{d2};0x{d3}");
+            
+            try
+            {
+                _csvWriter?.WriteLine($"{ts};0x{canId};0x{d0};0x{d1};0x{d2};0x{d3}");
+            }
+            catch (IOException ex)
+            {
+                StatusChanged?.Invoke($"Error al escribir en el CSV: {ex.Message}");
+            }
 
-            // Notificar a la UI
+            
             FrameReceived?.Invoke(new CanFrame
             {
                 Timestamp = ts,

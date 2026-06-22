@@ -3,12 +3,12 @@
   "WorkspaceRootPath": "C:\\Users\\sirio\\Desktop\\TFG\\RX72N_CAN_WIFI_MONITOR\\CANMONITOR_Sln\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{217B5BC2-65CF-4418-A2CE-1FEB4D2B677F}|CANMONITOR\\CANMONITOR.csproj|c:\\users\\sirio\\desktop\\tfg\\rx72n_can_wifi_monitor\\canmonitor_sln\\canmonitor\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{217B5BC2-65CF-4418-A2CE-1FEB4D2B677F}|CANMONITOR\\CANMONITOR.csproj|solutionrelative:canmonitor\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{217B5BC2-65CF-4418-A2CE-1FEB4D2B677F}|CANMONITOR\\CANMONITOR.csproj|c:\\users\\sirio\\desktop\\tfg\\rx72n_can_wifi_monitor\\canmonitor_sln\\canmonitor\\canservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{217B5BC2-65CF-4418-A2CE-1FEB4D2B677F}|CANMONITOR\\CANMONITOR.csproj|solutionrelative:canmonitor\\canservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{217B5BC2-65CF-4418-A2CE-1FEB4D2B677F}|CANMONITOR\\CANMONITOR.csproj|c:\\users\\sirio\\desktop\\tfg\\rx72n_can_wifi_monitor\\canmonitor_sln\\canmonitor\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{217B5BC2-65CF-4418-A2CE-1FEB4D2B677F}|CANMONITOR\\CANMONITOR.csproj|solutionrelative:canmonitor\\mainwindow.xaml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{217B5BC2-65CF-4418-A2CE-1FEB4D2B677F}|CANMONITOR\\CANMONITOR.csproj|c:\\users\\sirio\\desktop\\tfg\\rx72n_can_wifi_monitor\\canmonitor_sln\\canmonitor\\mainwindow.xaml||{F11ACC28-31D1-4C80-A34B-F4E09D3D753C}",
@@ -26,17 +26,17 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 0,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "CanService.cs",
               "DocumentMoniker": "C:\\Users\\sirio\\Desktop\\TFG\\RX72N_CAN_WIFI_MONITOR\\CANMONITOR_Sln\\CANMONITOR\\CanService.cs",
               "RelativeDocumentMoniker": "CANMONITOR\\CanService.cs",
               "ToolTip": "C:\\Users\\sirio\\Desktop\\TFG\\RX72N_CAN_WIFI_MONITOR\\CANMONITOR_Sln\\CANMONITOR\\CanService.cs",
               "RelativeToolTip": "CANMONITOR\\CanService.cs",
-              "ViewState": "AgIAACsAAAAAAAAAAAAwwPMAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAANsAAAAAAAAAAAAiwO4AAAAMAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-06-18T21:37:56.347Z",
               "EditorCaption": ""
@@ -50,8 +50,7 @@
               "ToolTip": "C:\\Users\\sirio\\Desktop\\TFG\\RX72N_CAN_WIFI_MONITOR\\CANMONITOR_Sln\\CANMONITOR\\MainWindow.xaml",
               "RelativeToolTip": "CANMONITOR\\MainWindow.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-06-18T21:34:26.281Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-18T21:34:26.281Z"
             },
             {
               "$type": "Document",
@@ -67,13 +66,13 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 1,
               "Title": "MainWindow.xaml.cs",
               "DocumentMoniker": "C:\\Users\\sirio\\Desktop\\TFG\\RX72N_CAN_WIFI_MONITOR\\CANMONITOR_Sln\\CANMONITOR\\MainWindow.xaml.cs",
               "RelativeDocumentMoniker": "CANMONITOR\\MainWindow.xaml.cs",
-              "ToolTip": "C:\\Users\\sirio\\Desktop\\TFG\\RX72N_CAN_WIFI_MONITOR\\CANMONITOR_Sln\\CANMONITOR\\MainWindow.xaml.cs*",
-              "RelativeToolTip": "CANMONITOR\\MainWindow.xaml.cs*",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAA5AAAAAAAAAA==",
+              "ToolTip": "C:\\Users\\sirio\\Desktop\\TFG\\RX72N_CAN_WIFI_MONITOR\\CANMONITOR_Sln\\CANMONITOR\\MainWindow.xaml.cs",
+              "RelativeToolTip": "CANMONITOR\\MainWindow.xaml.cs",
+              "ViewState": "AgIAAGoAAAAAAAAAAAAkwA4AAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-06-18T21:30:50.593Z",
               "EditorCaption": ""

@@ -100,7 +100,7 @@ Includes	<System Includes> , "Project Includes"
 Macro definitions
 *******************************************************************************/
 #define LCD_DELAY               0x00400000
-#define NR_STARTUP_TEST_FRAMES	10
+#define NR_STARTUP_TEST_FRAMES	9
 #define MAX_CHANNELS 3  /* RX63x */
 
 /* Pick only ONE demo testmode below by uncommenting the macro definition. */ 

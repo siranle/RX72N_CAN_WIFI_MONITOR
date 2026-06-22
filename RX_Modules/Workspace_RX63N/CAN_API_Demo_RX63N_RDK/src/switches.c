@@ -107,7 +107,7 @@ static void (* const g_switch_func_table[SW_TBL_SIZE])(void) = {sw_none_function
                                                                 sw32_function, 
                                                                 sw23_function };
 
-
+uint32_t num_tramas = 10;
 /*******************************************************************************
 * Function name: switches_initialize
 * Description  : Initializes push button switches I/O ports. 
@@ -326,12 +326,19 @@ void sw1_function(void)
     #endif
     
     /* Inc. 1st databyte for show. */
-    g_tx_dataframe.data[0]++;
     
+
     if (FRAME_ID_MODE == STD_ID_MODE )
     {
-    	for(uint32_t i = 0; i<10;i++){
+    	for(uint32_t i = 0; i< num_tramas;i++){
     		R_CAN_TxSet(0, CANBOX_TX, &g_tx_dataframe, DATA_FRAME);
+
+    		while (CAN0.MCTL[CANBOX_TX].BIT.TX.TRMREQ == 1) {
+    		        // espera activa
+    		}
+
+    		 g_tx_dataframe.data[0]++;
+
     	}
 
     }
@@ -373,7 +380,16 @@ void sw2_function(void)
 {
     uint32_t txid = (g_tx_dataframe.id & 0x1FFFFFFF); /* Keep only extended ID bits. */
     uint8_t     disp_buf[13] = {0};   /* Temporary storage for display strings. */ 
-        
+
+    char tramas[20];
+    num_tramas = num_tramas + 10;
+    if(num_tramas > 50){
+    	num_tramas = 10;
+    }
+    lcd_display(LCD_LINE6,"");
+    sprintf(tramas, "Num Tram: %d", num_tramas);
+    lcd_display(LCD_LINE6, (uint8_t *)tramas);
+
     lcd_display(LCD_LINE7,"Tx ID:      ");
     lcd_display(LCD_LINE8,"            ");
 
@@ -409,7 +425,14 @@ void sw3_function(void)
 {
     uint32_t rxid = g_rx_dataframe.id;    
     uint8_t     disp_buf[13] = {0}; /* Temporary storage for display strings. */ 
-         
+    char tramas[20];
+    num_tramas = num_tramas - 10;
+    if(num_tramas <= 10){
+        	num_tramas = 10;
+        }
+    lcd_display(LCD_LINE6,"");
+    sprintf(tramas, "Num Tram: %d", num_tramas);
+    lcd_display(LCD_LINE6, (uint8_t *)tramas);
     lcd_display(LCD_LINE7,"Rx ID:      ");
 
     if (FRAME_ID_MODE == STD_ID_MODE)
@@ -503,6 +526,7 @@ void sw32_function(void)
         if (FRAME_ID_MODE == STD_ID_MODE)
         {		
             R_CAN_RxSet(g_can_channel, CANBOX_RX, g_rx_dataframe.id, DATA_FRAME);
+
         }
         else
         {   /* Extended or Mixed ID mode. */

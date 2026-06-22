@@ -1,4 +1,4 @@
-Renesas Optimizing Linker (W3.07.00 )             20-Jun-2026 01:05:34
+Renesas Optimizing Linker (W3.07.00 )             22-Jun-2026 18:34:10
 
 *** Options ***
 
@@ -97,9 +97,9 @@ R_2
 B
                                   000117e8  0001770f      5f28   4
 R
-                                  00017710  00017ac3       3b4   4
+                                  00017710  00017ac7       3b8   4
 B_8
-                                  00017ac4  00017ac4         0   1
+                                  00017ac8  00017ac8         0   1
 R_8
                                   00017ac8  00017ae7        20   8
 BEXRAM_1
@@ -151,19 +151,19 @@ C$BSEC
 C$VECT
                                   ffc00d18  ffc01117       400   4
 D
-                                  ffc01118  ffc014cb       3b4   4
+                                  ffc01118  ffc014cf       3b8   4
 D_1
-                                  ffc014cc  ffc01522        57   1
+                                  ffc014d0  ffc01526        57   1
 DEXRAM
-                                  ffc01523  ffc01523         0   1
+                                  ffc01527  ffc01527         0   1
 DEXRAM_1
-                                  ffc01523  ffc01523         0   1
+                                  ffc01527  ffc01527         0   1
 DEXRAM_2
-                                  ffc01523  ffc01523         0   1
+                                  ffc01527  ffc01527         0   1
 DEXRAM_8
-                                  ffc01523  ffc01523         0   1
+                                  ffc01527  ffc01527         0   1
 D_2
-                                  ffc01523  ffc01523         0   1
+                                  ffc01527  ffc01527         0   1
 D_8
                                   ffc01528  ffc01547        20   8
 W
@@ -173,9 +173,9 @@ W_1
 W_2
                                   ffc01558  ffc01558         0   2
 L
-                                  ffc01558  ffc021ac       c55   4
+                                  ffc01558  ffc026cc      1175   4
 P
-                                  ffc021ad  ffc1519b     12fef   1
+                                  ffc026cd  ffc15554     12e88   1
 EXCEPTVECT
                                   ffffff80  fffffffb        7c   4
 RESETVECT
@@ -393,183 +393,185 @@ FILE=_errno
 
 SECTION=R
 FILE=.\src\CAN_LAN.obj
-                                  00017710  00017717         8
+                                  00017710  0001771b         c
   _xCanDataQueue
                                   00017710         4   data ,l         * 
-  _enlace_tcp_listo
+  _contador_perdidas
                                   00017714         4   data ,g         * 
+  _enlace_tcp_listo
+                                  00017718         4   data ,g         * 
 FILE=.\src\FreeRTOS\Source\portable\MemMang\heap_4.obj
-                                  00017718  0001772b        14
+                                  0001771c  0001772f        14
   _pxEnd
-                                  00017718         4   data ,l         * 
-  _xFreeBytesRemaining
                                   0001771c         4   data ,l         * 
-  _xMinimumEverFreeBytesRemaining
+  _xFreeBytesRemaining
                                   00017720         4   data ,l         * 
-  _xNumberOfSuccessfulAllocations
+  _xMinimumEverFreeBytesRemaining
                                   00017724         4   data ,l         * 
-  _xNumberOfSuccessfulFrees
+  _xNumberOfSuccessfulAllocations
                                   00017728         4   data ,l         * 
+  _xNumberOfSuccessfulFrees
+                                  0001772c         4   data ,l         * 
 FILE=.\src\FreeRTOS\Source\portable\Renesas\RX700v3_DPFPU\port.obj
-                                  0001772c  0001772f         4
+                                  00017730  00017733         4
   _p_vSoftwareInterruptEntry
-                                  0001772c         4   data ,g         * 
-FILE=.\src\FreeRTOS\Source\tasks.obj
-                                  00017730  0001775f        30
-  _pxCurrentTCB
                                   00017730         4   data ,g         * 
+FILE=.\src\FreeRTOS\Source\tasks.obj
+                                  00017734  00017763        30
+  _pxCurrentTCB
+                                  00017734         4   data ,g         * 
   _uxDeletedTasksWaitingCleanUp
-                                  00017734         4   data ,l         * 
-  _uxCurrentNumberOfTasks
                                   00017738         4   data ,l         * 
-  _xTickCount
+  _uxCurrentNumberOfTasks
                                   0001773c         4   data ,l         * 
-  _uxTopReadyPriority
+  _xTickCount
                                   00017740         4   data ,l         * 
-  _xSchedulerRunning
+  _uxTopReadyPriority
                                   00017744         4   data ,l         * 
-  _xPendedTicks
+  _xSchedulerRunning
                                   00017748         4   data ,l         * 
-  _xYieldPendings
+  _xPendedTicks
                                   0001774c         4   data ,l         * 
-  _xNumOfOverflows
+  _xYieldPendings
                                   00017750         4   data ,l         * 
-  _uxTaskNumber
+  _xNumOfOverflows
                                   00017754         4   data ,l         * 
-  _xNextTaskUnblockTime
+  _uxTaskNumber
                                   00017758         4   data ,l         * 
-  _uxSchedulerSuspended
+  _xNextTaskUnblockTime
                                   0001775c         4   data ,l         * 
-FILE=.\src\FreeRTOS\Source\timers.obj
-                                  00017760  0001776b         c
-  _xTimerQueue
+  _uxSchedulerSuspended
                                   00017760         4   data ,l         * 
-  _xTimerTaskHandle
+FILE=.\src\FreeRTOS\Source\timers.obj
+                                  00017764  0001776f         c
+  _xTimerQueue
                                   00017764         4   data ,l         * 
-  _xLastTime$1
+  _xTimerTaskHandle
                                   00017768         4   data ,l         * 
+  _xLastTime$1
+                                  0001776c         4   data ,l         * 
 FILE=.\src\smc_gen\r_bsp\mcu\all\lowsrc.obj
-                                  0001776c  0001777f        14
+                                  00017770  00017783        14
   _env_list
-                                  0001776c        10   data ,g         * 
+                                  00017770        10   data ,g         * 
   _environ
-                                  0001777c         4   data ,g         * 
+                                  00017780         4   data ,g         * 
 FILE=.\src\smc_gen\r_bsp\mcu\all\sbrk.obj
-                                  00017780  00017783         4
+                                  00017784  00017787         4
   _sp_brk
-                                  00017780         4   data ,l         * 
+                                  00017784         4   data ,l         * 
 FILE=.\src\smc_gen\r_can_rx\src\r_can_rx.obj
-                                  00017784  000177bf        3c
+                                  00017788  000177c3        3c
   _can_tx_callback
-                                  00017784         c   data ,g         * 
+                                  00017788         c   data ,g         * 
   _can_txf_callback
-                                  00017790         c   data ,g         * 
+                                  00017794         c   data ,g         * 
   _can_rx_callback
-                                  0001779c         c   data ,g         * 
+                                  000177a0         c   data ,g         * 
   _can_rxf_callback
-                                  000177a8         c   data ,g         * 
+                                  000177ac         c   data ,g         * 
   _can_err_callback
-                                  000177b4         c   data ,g         * 
+                                  000177b8         c   data ,g         * 
 FILE=.\src\smc_gen\r_cmt_rx\src\r_cmt_rx.obj
-                                  000177c0  000177cf        10
+                                  000177c4  000177d3        10
   _g_cmt_modes
-                                  000177c0        10   data ,l         * 
+                                  000177c4        10   data ,l         * 
 FILE=.\src\smc_gen\r_sci_rx\src\targets\rx72n\r_sci_rx72n_data.obj
-                                  000177d0  0001780f        40
+                                  000177d4  00017813        40
   _ch1_ctrl
-                                  000177d0        20   data ,g         * 
+                                  000177d4        20   data ,g         * 
   _ch2_ctrl
-                                  000177f0        20   data ,g         * 
+                                  000177f4        20   data ,g         * 
 FILE=.\src\smc_gen\r_sys_time_rx\src\r_sys_time_rx.obj
-                                  00017810  00017813         4
+                                  00017814  00017817         4
   _sys_time_opened_flag
-                                  00017810         4   data ,l         * 
+                                  00017814         4   data ,l         * 
 FILE=.\src\smc_gen\r_wifi_esp32\src\r_wifi_esp32_api.obj
-                                  00017814  0001781f         c
+                                  00017818  00017823         c
   _g_wifi_system_state
-                                  00017814         4   data ,g         * 
+                                  00017818         4   data ,g         * 
   _g_wifi_tx_semaphore
-                                  00017818         4   data ,l         * 
-  _g_wifi_rx_semaphore
                                   0001781c         4   data ,l         * 
+  _g_wifi_rx_semaphore
+                                  00017820         4   data ,l         * 
 FILE=xfiles
-                                  00017820  000178f7        d8
+                                  00017824  000178fb        d8
   __Stdin
-                                  00017820        48   data ,g         * 
+                                  00017824        48   data ,g         * 
   __Stdout
-                                  00017868        48   data ,g         * 
+                                  0001786c        48   data ,g         * 
   __Stderr
-                                  000178b0        48   data ,g         * 
+                                  000178b4        48   data ,g         * 
 FILE=xprintf
-                                  000178f8  000178fb         4
+                                  000178fc  000178ff         4
   _stderr
-                                  000178f8         4   data ,g         * 
-FILE=xctype
-                                  000178fc  00017903         8
-  __Ctype
                                   000178fc         4   data ,g         * 
-  __Tls_setup__Ctype
+FILE=xctype
+                                  00017900  00017907         8
+  __Ctype
                                   00017900         4   data ,g         * 
+  __Tls_setup__Ctype
+                                  00017904         4   data ,g         * 
 FILE=malloc
-                                  00017904  0001790b         8
+                                  00017908  0001790f         8
   __Aldata
-                                  00017904         8   data ,g         * 
+                                  00017908         8   data ,g         * 
 FILE=localeco
-                                  0001790c  0001795f        54
+                                  00017910  00017963        54
   __Locale
-                                  0001790c        50   data ,g         * 
+                                  00017910        50   data ,g         * 
   __Tls_setup__Locale
-                                  0001795c         4   data ,g         * 
-FILE=xstate
-                                  00017960  000179a7        48
-  __Tls_setup__Mbcurmax
                                   00017960         4   data ,g         * 
+FILE=xstate
+                                  00017964  000179ab        48
+  __Tls_setup__Mbcurmax
+                                  00017964         4   data ,g         * 
   __Mbstate
-                                  00017964        40   data ,g         * 
+                                  00017968        40   data ,g         * 
   __Tls_setup__Mbstate
-                                  000179a4         4   data ,g         * 
+                                  000179a8         4   data ,g         * 
 FILE=xwcstate
-                                  000179a8  000179eb        44
+                                  000179ac  000179ef        44
   __Wcstate
-                                  000179a8        40   data ,g         * 
+                                  000179ac        40   data ,g         * 
   __Tls_setup__Wcstate
-                                  000179e8         4   data ,g         * 
+                                  000179ec         4   data ,g         * 
 FILE=xlvalues
-                                  000179ec  00017a4b        60
+                                  000179f0  00017a4f        60
   __LDenorm
-                                  000179ec        10   data ,g         * 
+                                  000179f0        10   data ,g         * 
   __LEps
-                                  000179fc        10   data ,g         * 
+                                  00017a00        10   data ,g         * 
   __LInf
-                                  00017a0c        10   data ,g         * 
+                                  00017a10        10   data ,g         * 
   __LNan
-                                  00017a1c        10   data ,g         * 
+                                  00017a20        10   data ,g         * 
   __LSnan
-                                  00017a2c        10   data ,g         * 
+                                  00017a30        10   data ,g         * 
   __LRteps
-                                  00017a3c        10   data ,g         * 
+                                  00017a40        10   data ,g         * 
 FILE=xtolotab
-                                  00017a4c  00017a53         8
+                                  00017a50  00017a57         8
   __Tolotab
-                                  00017a4c         4   data ,g         * 
-  __Tls_setup__Tolotab
                                   00017a50         4   data ,g         * 
+  __Tls_setup__Tolotab
+                                  00017a54         4   data ,g         * 
 FILE=xvalues
-                                  00017a54  00017ac3        70
+                                  00017a58  00017ac7        70
   __Denorm
-                                  00017a54        10   data ,g         * 
+                                  00017a58        10   data ,g         * 
   __Eps
-                                  00017a64        10   data ,g         * 
+                                  00017a68        10   data ,g         * 
   __Hugeval
-                                  00017a74        10   data ,g         * 
+                                  00017a78        10   data ,g         * 
   __Inf
-                                  00017a84        10   data ,g         * 
+                                  00017a88        10   data ,g         * 
   __Nan
-                                  00017a94        10   data ,g         * 
+                                  00017a98        10   data ,g         * 
   __Snan
-                                  00017aa4        10   data ,g         * 
+                                  00017aa8        10   data ,g         * 
   __Rteps
-                                  00017ab4        10   data ,g         * 
+                                  00017ab8        10   data ,g         * 
 
 SECTION=R_8
 FILE=xlvalues
@@ -849,61 +851,61 @@ FILE=.\src\smc_gen\r_bsp\mcu\all\resetprg.obj
 
 SECTION=D
 FILE=.\src\CAN_LAN.obj
-                                  ffc01118  ffc0111f         8
+                                  ffc01118  ffc01123         c
 FILE=.\src\FreeRTOS\Source\portable\MemMang\heap_4.obj
-                                  ffc01120  ffc01133        14
+                                  ffc01124  ffc01137        14
 FILE=.\src\FreeRTOS\Source\portable\Renesas\RX700v3_DPFPU\port.obj
-                                  ffc01134  ffc01137         4
+                                  ffc01138  ffc0113b         4
 FILE=.\src\FreeRTOS\Source\tasks.obj
-                                  ffc01138  ffc01167        30
+                                  ffc0113c  ffc0116b        30
 FILE=.\src\FreeRTOS\Source\timers.obj
-                                  ffc01168  ffc01173         c
+                                  ffc0116c  ffc01177         c
 FILE=.\src\smc_gen\r_bsp\mcu\all\lowsrc.obj
-                                  ffc01174  ffc01187        14
+                                  ffc01178  ffc0118b        14
 FILE=.\src\smc_gen\r_bsp\mcu\all\sbrk.obj
-                                  ffc01188  ffc0118b         4
+                                  ffc0118c  ffc0118f         4
 FILE=.\src\smc_gen\r_can_rx\src\r_can_rx.obj
-                                  ffc0118c  ffc011c7        3c
+                                  ffc01190  ffc011cb        3c
 FILE=.\src\smc_gen\r_cmt_rx\src\r_cmt_rx.obj
-                                  ffc011c8  ffc011d7        10
+                                  ffc011cc  ffc011db        10
 FILE=.\src\smc_gen\r_sci_rx\src\targets\rx72n\r_sci_rx72n_data.obj
-                                  ffc011d8  ffc01217        40
+                                  ffc011dc  ffc0121b        40
 FILE=.\src\smc_gen\r_sys_time_rx\src\r_sys_time_rx.obj
-                                  ffc01218  ffc0121b         4
+                                  ffc0121c  ffc0121f         4
 FILE=.\src\smc_gen\r_wifi_esp32\src\r_wifi_esp32_api.obj
-                                  ffc0121c  ffc01227         c
+                                  ffc01220  ffc0122b         c
 FILE=xfiles
-                                  ffc01228  ffc012ff        d8
+                                  ffc0122c  ffc01303        d8
 FILE=xprintf
-                                  ffc01300  ffc01303         4
+                                  ffc01304  ffc01307         4
 FILE=xctype
-                                  ffc01304  ffc0130b         8
+                                  ffc01308  ffc0130f         8
 FILE=malloc
-                                  ffc0130c  ffc01313         8
+                                  ffc01310  ffc01317         8
 FILE=localeco
-                                  ffc01314  ffc01367        54
+                                  ffc01318  ffc0136b        54
 FILE=xstate
-                                  ffc01368  ffc013af        48
+                                  ffc0136c  ffc013b3        48
 FILE=xwcstate
-                                  ffc013b0  ffc013f3        44
+                                  ffc013b4  ffc013f7        44
 FILE=xlvalues
-                                  ffc013f4  ffc01453        60
+                                  ffc013f8  ffc01457        60
 FILE=xtolotab
-                                  ffc01454  ffc0145b         8
+                                  ffc01458  ffc0145f         8
 FILE=xvalues
-                                  ffc0145c  ffc014cb        70
+                                  ffc01460  ffc014cf        70
 
 SECTION=D_1
 FILE=.\src\CAN_LAN.obj
-                                  ffc014cc  ffc014cf         4
+                                  ffc014d0  ffc014d3         4
 FILE=.\src\smc_gen\r_byteq\src\r_byteq.obj
-                                  ffc014d0  ffc014d0         1
+                                  ffc014d4  ffc014d4         1
 FILE=.\src\smc_gen\r_wifi_esp32\src\r_wifi_esp32_api.obj
-                                  ffc014d1  ffc014d1         1
+                                  ffc014d5  ffc014d5         1
 FILE=xfiles
-                                  ffc014d2  ffc01521        50
+                                  ffc014d6  ffc01525        50
 FILE=xstate
-                                  ffc01522  ffc01522         1
+                                  ffc01526  ffc01526         1
 
 SECTION=D_8
 FILE=xlvalues
@@ -917,1271 +919,1271 @@ FILE=.\src\smc_gen\r_bsp\mcu\all\r_bsp_cpu.obj
 
 SECTION=L
 FILE=.\src\CAN_LAN.obj
-                                  ffc01558  ffc01caf       758
+                                  ffc01558  ffc021cf       c78
 FILE=.\src\FreeRTOS\Source\tasks.obj
-                                  ffc01cb0  ffc01cb4         5
+                                  ffc021d0  ffc021d4         5
 FILE=.\src\FreeRTOS\Source\timers.obj
-                                  ffc01cb8  ffc01cbf         8
+                                  ffc021d8  ffc021df         8
 FILE=.\src\application\startup\freertos_user_port.obj
-                                  ffc01cc0  ffc01cc9         a
+                                  ffc021e0  ffc021e9         a
 FILE=.\src\smc_gen\r_bsp\mcu\all\dbsct.obj
-                                  ffc01ccc  ffc01ccf         4
+                                  ffc021ec  ffc021ef         4
   _deadSpace
-                                  ffc01ccc         4   data ,g         * 
+                                  ffc021ec         4   data ,g         * 
 FILE=.\src\smc_gen\r_bsp\mcu\all\lowsrc.obj
-                                  ffc01cd0  ffc01d11        42
+                                  ffc021f0  ffc02231        42
 FILE=.\src\smc_gen\r_bsp\mcu\rx72n\mcu_clocks.obj
-                                  ffc01d14  ffc01d1f         c
+                                  ffc02234  ffc0223f         c
 FILE=.\src\smc_gen\r_sys_time_rx\src\r_sys_time_rx.obj
-                                  ffc01d20  ffc01d23         4
+                                  ffc02240  ffc02243         4
 FILE=.\src\smc_gen\r_wifi_esp32\src\r_wifi_esp32_api.obj
-                                  ffc01d24  ffc02058       335
+                                  ffc02244  ffc02578       335
 FILE=.\src\smc_gen\r_wifi_esp32\src\r_wifi_esp32_recv_task.obj
-                                  ffc0205c  ffc02162       107
+                                  ffc0257c  ffc02682       107
 FILE=xprintf
-                                  ffc02164  ffc0216a         7
+                                  ffc02684  ffc0268a         7
 FILE=xscanf
-                                  ffc0216c  ffc02177         c
+                                  ffc0268c  ffc02697         c
 FILE=xldtob
-                                  ffc02178  ffc02199        22
+                                  ffc02698  ffc026b9        22
 FILE=xgenld
-                                  ffc0219c  ffc0219d         2
+                                  ffc026bc  ffc026bd         2
 FILE=localeco
-                                  ffc021a0  ffc021ac         d
+                                  ffc026c0  ffc026cc         d
 
 SECTION=P
 FILE=.\src\FreeRTOS\Source\portable\Renesas\RX700v3_DPFPU\port_asm.obj
-                                  ffc021ad  ffc021b0         4
+                                  ffc026cd  ffc026d0         4
   _vSoftwareInterruptEntry
-                                  ffc021ad         0   none ,g         * 
+                                  ffc026cd         0   none ,g         * 
 FILE=.\src\CAN_LAN.obj
-                                  ffc021b1  ffc026b4       504
+                                  ffc026d1  ffc02a6d       39d
   _main_task
-                                  ffc021b1       121   func ,g         * 
+                                  ffc026d1        cc   func ,g         * 
   _tcp_task
-                                  ffc022d2       37e   func ,g         * 
+                                  ffc0279d       270   func ,g         * 
   _can_task_interrupciones
-                                  ffc02650        1d   func ,g         * 
+                                  ffc02a0d         d   func ,g         * 
   _mi_can_rx_callback
-                                  ffc0266d        48   func ,g         * 
+                                  ffc02a1a        54   func ,g         * 
 FILE=.\src\FreeRTOS\Source\event_groups.obj
-                                  ffc026b5  ffc02b11       45d
+                                  ffc02a6e  ffc02eca       45d
   _xEventGroupCreate
-                                  ffc026b5        24   func ,g         * 
+                                  ffc02a6e        24   func ,g         * 
   _xEventGroupSync
-                                  ffc026d9       10e   func ,g         * 
+                                  ffc02a92       10e   func ,g         * 
   _xEventGroupWaitBits
-                                  ffc027e7       138   func ,g         * 
+                                  ffc02ba0       138   func ,g         * 
   _xEventGroupClearBits
-                                  ffc0291f        41   func ,g         * 
+                                  ffc02cd8        41   func ,g         * 
   _xEventGroupGetBitsFromISR
-                                  ffc02960        2b   func ,g         * 
+                                  ffc02d19        2b   func ,g         * 
   _xEventGroupSetBits
-                                  ffc0298b        cd   func ,g         * 
+                                  ffc02d44        cd   func ,g         * 
   _vEventGroupDelete
-                                  ffc02a58        4b   func ,g         * 
+                                  ffc02e11        4b   func ,g         * 
   _vEventGroupSetBitsCallback
-                                  ffc02aa3         d   func ,g         * 
+                                  ffc02e5c         d   func ,g         * 
   _vEventGroupClearBitsCallback
-                                  ffc02ab0         d   func ,g         * 
+                                  ffc02e69         d   func ,g         * 
   _prvTestWaitCondition
-                                  ffc02abd        2d   func ,l         * 
+                                  ffc02e76        2d   func ,l         * 
   _uxEventGroupGetNumber
-                                  ffc02aea        1c   func ,g         * 
+                                  ffc02ea3        1c   func ,g         * 
   _vEventGroupSetNumber
-                                  ffc02b06         c   func ,g         * 
+                                  ffc02ebf         c   func ,g         * 
 FILE=.\src\FreeRTOS\Source\list.obj
-                                  ffc02b12  ffc02c0a        f9
+                                  ffc02ecb  ffc02fc3        f9
   _vListInitialise
-                                  ffc02b12        24   func ,g         * 
+                                  ffc02ecb        24   func ,g         * 
   _vListInitialiseItem
-                                  ffc02b36         9   func ,g         * 
+                                  ffc02eef         9   func ,g         * 
   _vListInsertEnd
-                                  ffc02b3f        37   func ,g         * 
+                                  ffc02ef8        37   func ,g         * 
   _vListInsert
-                                  ffc02b76        58   func ,g         * 
+                                  ffc02f2f        58   func ,g         * 
   _uxListRemove
-                                  ffc02bce        3d   func ,g         * 
+                                  ffc02f87        3d   func ,g         * 
 FILE=.\src\FreeRTOS\Source\portable\MemMang\heap_4.obj
-                                  ffc02c0b  ffc031c6       5bc
+                                  ffc02fc4  ffc0357f       5bc
   _pvPortMalloc
-                                  ffc02c0b       235   func ,g         * 
+                                  ffc02fc4       235   func ,g         * 
   _vPortFree
-                                  ffc02e40        cc   func ,g         * 
+                                  ffc031f9        cc   func ,g         * 
   _xPortGetFreeHeapSize
-                                  ffc02f0c         e   func ,g         * 
+                                  ffc032c5         e   func ,g         * 
   _xPortGetMinimumEverFreeHeapSize
-                                  ffc02f1a         e   func ,g         * 
+                                  ffc032d3         e   func ,g         * 
   _vPortInitialiseBlocks
-                                  ffc02f28         1   func ,g         * 
+                                  ffc032e1         1   func ,g         * 
   _pvPortCalloc
-                                  ffc02f29        4e   func ,g         * 
+                                  ffc032e2        4e   func ,g         * 
   _prvHeapInit
-                                  ffc02f77        b0   func ,l         * 
+                                  ffc03330        b0   func ,l         * 
   _prvInsertBlockIntoFreeList
-                                  ffc03027        ce   func ,l         * 
+                                  ffc033e0        ce   func ,l         * 
   _vPortGetHeapStats
-                                  ffc030f5        a4   func ,g         * 
+                                  ffc034ae        a4   func ,g         * 
   _vPortHeapResetState
-                                  ffc03199        2e   func ,g         * 
+                                  ffc03552        2e   func ,g         * 
 FILE=.\src\FreeRTOS\Source\portable\Renesas\RX700v3_DPFPU\port.obj
-                                  ffc031c7  ffc033db       215
+                                  ffc03580  ffc03794       215
   _pxPortInitialiseStack
-                                  ffc031c7        cc   func ,g         * 
+                                  ffc03580        cc   func ,g         * 
   _xPortStartScheduler
-                                  ffc03293        7a   func ,g         * 
+                                  ffc0364c        7a   func ,g         * 
   _vPortEndScheduler
-                                  ffc0330d        14   func ,g         * 
+                                  ffc036c6        14   func ,g         * 
   _vSoftwareInterruptISR
-                                  ffc03321        93   func ,g         * 
+                                  ffc036da        93   func ,g         * 
   _vTickISR
-                                  ffc033b4        28   func ,g         * 
+                                  ffc0376d        28   func ,g         * 
 FILE=.\src\FreeRTOS\Source\queue.obj
-                                  ffc033dc  ffc045ad      11d2
+                                  ffc03795  ffc04966      11d2
   _xQueueGenericReset
-                                  ffc033dc        e3   func ,g         * 
+                                  ffc03795        e3   func ,g         * 
   _xQueueGenericCreate
-                                  ffc034bf        8c   func ,g         * 
+                                  ffc03878        8c   func ,g         * 
   _prvInitialiseNewQueue
-                                  ffc0354b        3c   func ,l         * 
+                                  ffc03904        3c   func ,l         * 
   _prvInitialiseMutex
-                                  ffc03587        26   func ,l         * 
+                                  ffc03940        26   func ,l         * 
   _xQueueCreateMutex
-                                  ffc035ad        21   func ,g         * 
+                                  ffc03966        21   func ,g         * 
   _xQueueGiveMutexRecursive
-                                  ffc035ce        47   func ,g         * 
+                                  ffc03987        47   func ,g         * 
   _xQueueTakeMutexRecursive
-                                  ffc03615        49   func ,g         * 
+                                  ffc039ce        49   func ,g         * 
   _xQueueCreateCountingSemaphore
-                                  ffc0365e        4c   func ,g         * 
+                                  ffc03a17        4c   func ,g         * 
   _xQueueGenericSend
-                                  ffc036aa       203   func ,g         * 
+                                  ffc03a63       203   func ,g         * 
   _xQueueGenericSendFromISR
-                                  ffc038ad       15e   func ,g         * 
+                                  ffc03c66       15e   func ,g         * 
   _xQueueGiveFromISR
-                                  ffc03a0b       110   func ,g         * 
+                                  ffc03dc4       110   func ,g         * 
   _xQueueReceive
-                                  ffc03b1b       17b   func ,g         * 
+                                  ffc03ed4       17b   func ,g         * 
   _xQueueSemaphoreTake
-                                  ffc03c96       1a3   func ,g         * 
+                                  ffc0404f       1a3   func ,g         * 
   _xQueuePeek
-                                  ffc03e39       17f   func ,g         * 
+                                  ffc041f2       17f   func ,g         * 
   _xQueueReceiveFromISR
-                                  ffc03fb8        eb   func ,g         * 
+                                  ffc04371        eb   func ,g         * 
   _xQueuePeekFromISR
-                                  ffc040a3        9a   func ,g         * 
+                                  ffc0445c        9a   func ,g         * 
   _uxQueueMessagesWaiting
-                                  ffc0413d        1e   func ,g         * 
+                                  ffc044f6        1e   func ,g         * 
   _uxQueueSpacesAvailable
-                                  ffc0415b        28   func ,g         * 
+                                  ffc04514        28   func ,g         * 
   _uxQueueMessagesWaitingFromISR
-                                  ffc04183        1c   func ,g         * 
+                                  ffc0453c        1c   func ,g         * 
   _vQueueDelete
-                                  ffc0419f        17   func ,g         * 
+                                  ffc04558        17   func ,g         * 
   _uxQueueGetQueueNumber
-                                  ffc041b6         a   func ,g         * 
+                                  ffc0456f         a   func ,g         * 
   _vQueueSetQueueNumber
-                                  ffc041c0         c   func ,g         * 
+                                  ffc04579         c   func ,g         * 
   _ucQueueGetQueueType
-                                  ffc041cc         c   func ,g         * 
+                                  ffc04585         c   func ,g         * 
   _uxQueueGetQueueItemSize
-                                  ffc041d8         a   func ,g         * 
+                                  ffc04591         a   func ,g         * 
   _uxQueueGetQueueLength
-                                  ffc041e2         a   func ,g         * 
+                                  ffc0459b         a   func ,g         * 
   _prvGetDisinheritPriorityAfterTimeout
-                                  ffc041ec        1f   func ,l         * 
+                                  ffc045a5        1f   func ,l         * 
   _prvCopyDataToQueue
-                                  ffc0420b        a5   func ,l         * 
+                                  ffc045c4        a5   func ,l         * 
   _prvCopyDataFromQueue
-                                  ffc042b0        35   func ,l         * 
+                                  ffc04669        35   func ,l         * 
   _prvUnlockQueue
-                                  ffc042e5        a5   func ,l         * 
+                                  ffc0469e        a5   func ,l         * 
   _prvIsQueueEmpty
-                                  ffc0438a        20   func ,l         * 
+                                  ffc04743        20   func ,l         * 
   _xQueueIsQueueEmptyFromISR
-                                  ffc043aa        24   func ,g         * 
+                                  ffc04763        24   func ,g         * 
   _prvIsQueueFull
-                                  ffc043ce        24   func ,l         * 
+                                  ffc04787        24   func ,l         * 
   _xQueueIsQueueFullFromISR
-                                  ffc043f2        28   func ,g         * 
+                                  ffc047ab        28   func ,g         * 
   _vQueueWaitForMessageRestricted
-                                  ffc0441a        4e   func ,g         * 
+                                  ffc047d3        4e   func ,g         * 
   _xQueueCreateSet
-                                  ffc04468        13   func ,g         * 
+                                  ffc04821        13   func ,g         * 
   _xQueueAddToSet
-                                  ffc0447b        35   func ,g         * 
+                                  ffc04834        35   func ,g         * 
   _xQueueRemoveFromSet
-                                  ffc044b0        3a   func ,g         * 
+                                  ffc04869        3a   func ,g         * 
   _xQueueSelectFromSet
-                                  ffc044ea        19   func ,g         * 
+                                  ffc048a3        19   func ,g         * 
   _xQueueSelectFromSetFromISR
-                                  ffc04503        16   func ,g         * 
+                                  ffc048bc        16   func ,g         * 
   _prvNotifyQueueSetContainer
-                                  ffc04519        95   func ,l         * 
+                                  ffc048d2        95   func ,l         * 
 FILE=.\src\FreeRTOS\Source\stream_buffer.obj
-                                  ffc045ae  ffc04ff3       a46
+                                  ffc04967  ffc053ac       a46
   _xStreamBufferGenericCreate
-                                  ffc045ae        a0   func ,g         * 
+                                  ffc04967        a0   func ,g         * 
   _vStreamBufferDelete
-                                  ffc0464e        24   func ,g         * 
+                                  ffc04a07        24   func ,g         * 
   _xStreamBufferReset
-                                  ffc04672        6e   func ,g         * 
+                                  ffc04a2b        6e   func ,g         * 
   _xStreamBufferResetFromISR
-                                  ffc046e0        80   func ,g         * 
+                                  ffc04a99        80   func ,g         * 
   _xStreamBufferSetTriggerLevel
-                                  ffc04760        39   func ,g         * 
+                                  ffc04b19        39   func ,g         * 
   _xStreamBufferSpacesAvailable
-                                  ffc04799        50   func ,g         * 
+                                  ffc04b52        50   func ,g         * 
   _xStreamBufferBytesAvailable
-                                  ffc047e9        1d   func ,g         * 
+                                  ffc04ba2        1d   func ,g         * 
   _xStreamBufferSend
-                                  ffc04806       137   func ,g         * 
+                                  ffc04bbf       137   func ,g         * 
   _xStreamBufferSendFromISR
-                                  ffc0493d        a8   func ,g         * 
+                                  ffc04cf6        a8   func ,g         * 
   _prvWriteMessageToBuffer
-                                  ffc049e5        76   func ,l         * 
+                                  ffc04d9e        76   func ,l         * 
   _xStreamBufferReceive
-                                  ffc04a5b        f7   func ,g         * 
+                                  ffc04e14        f7   func ,g         * 
   _xStreamBufferNextMessageLengthBytes
-                                  ffc04b52        4a   func ,g         * 
+                                  ffc04f0b        4a   func ,g         * 
   _xStreamBufferReceiveFromISR
-                                  ffc04b9c        9b   func ,g         * 
+                                  ffc04f55        9b   func ,g         * 
   _prvReadMessageFromBuffer
-                                  ffc04c37        6e   func ,l         * 
+                                  ffc04ff0        6e   func ,l         * 
   _xStreamBufferIsEmpty
-                                  ffc04ca5        29   func ,g         * 
+                                  ffc0505e        29   func ,g         * 
   _xStreamBufferIsFull
-                                  ffc04cce        35   func ,g         * 
+                                  ffc05087        35   func ,g         * 
   _xStreamBufferSendCompletedFromISR
-                                  ffc04d03        63   func ,g         * 
+                                  ffc050bc        63   func ,g         * 
   _xStreamBufferReceiveCompletedFromISR
-                                  ffc04d66        63   func ,g         * 
+                                  ffc0511f        63   func ,g         * 
   _prvWriteBytesToBuffer
-                                  ffc04dc9        9e   func ,l         * 
+                                  ffc05182        9e   func ,l         * 
   _prvReadBytesFromBuffer
-                                  ffc04e67        98   func ,l         * 
+                                  ffc05220        98   func ,l         * 
   _prvBytesInBuffer
-                                  ffc04eff        2f   func ,l         * 
+                                  ffc052b8        2f   func ,l         * 
   _prvInitialiseNewStreamBuffer
-                                  ffc04f2e        52   func ,l         * 
+                                  ffc052e7        52   func ,l         * 
   _uxStreamBufferGetStreamBufferNotificationIndex
-                                  ffc04f80        17   func ,g         * 
+                                  ffc05339        17   func ,g         * 
   _vStreamBufferSetStreamBufferNotificationIndex
-                                  ffc04f97        39   func ,g         * 
+                                  ffc05350        39   func ,g         * 
   _uxStreamBufferGetStreamBufferNumber
-                                  ffc04fd0         a   func ,g         * 
+                                  ffc05389         a   func ,g         * 
   _vStreamBufferSetStreamBufferNumber
-                                  ffc04fda         c   func ,g         * 
+                                  ffc05393         c   func ,g         * 
   _ucStreamBufferGetStreamBufferType
-                                  ffc04fe6         e   func ,g         * 
+                                  ffc0539f         e   func ,g         * 
 FILE=.\src\FreeRTOS\Source\tasks.obj
-                                  ffc04ff4  ffc07709      2716
+                                  ffc053ad  ffc07ac2      2716
   _prvCreateTask
-                                  ffc04ff4        7c   func ,l         * 
+                                  ffc053ad        7c   func ,l         * 
   _xTaskCreate
-                                  ffc05070        42   func ,g         * 
+                                  ffc05429        42   func ,g         * 
   _prvInitialiseNewTask
-                                  ffc050b2        e2   func ,l         * 
+                                  ffc0546b        e2   func ,l         * 
   _prvAddNewTaskToReadyList
-                                  ffc05194       10f   func ,l         * 
+                                  ffc0554d       10f   func ,l         * 
   _vTaskDelete
-                                  ffc052a3        ed   func ,g         * 
+                                  ffc0565c        ed   func ,g         * 
   _xTaskDelayUntil
-                                  ffc05390        c1   func ,g         * 
+                                  ffc05749        c1   func ,g         * 
   _vTaskDelay
-                                  ffc05451        43   func ,g         * 
+                                  ffc0580a        43   func ,g         * 
   _eTaskGetState
-                                  ffc05494        df   func ,g         * 
+                                  ffc0584d        df   func ,g         * 
   _uxTaskPriorityGet
-                                  ffc05573        2a   func ,g         * 
+                                  ffc0592c        2a   func ,g         * 
   _uxTaskPriorityGetFromISR
-                                  ffc0559d        4e   func ,g         * 
+                                  ffc05956        4e   func ,g         * 
   _uxTaskBasePriorityGet
-                                  ffc055eb        2a   func ,g         * 
+                                  ffc059a4        2a   func ,g         * 
   _uxTaskBasePriorityGetFromISR
-                                  ffc05615        4e   func ,g         * 
+                                  ffc059ce        4e   func ,g         * 
   _vTaskPrioritySet
-                                  ffc05663       173   func ,g         * 
+                                  ffc05a1c       173   func ,g         * 
   _vTaskSuspend
-                                  ffc057d6        e0   func ,g         * 
+                                  ffc05b8f        e0   func ,g         * 
   _prvTaskIsTaskSuspended
-                                  ffc058b6        88   func ,l         * 
+                                  ffc05c6f        88   func ,l         * 
   _vTaskResume
-                                  ffc0593e        d0   func ,g         * 
+                                  ffc05cf7        d0   func ,g         * 
   _xTaskResumeFromISR
-                                  ffc05a0e        f6   func ,g         * 
+                                  ffc05dc7        f6   func ,g         * 
   _prvCreateIdleTasks
-                                  ffc05b04        80   func ,l         * 
+                                  ffc05ebd        80   func ,l         * 
   _vTaskStartScheduler
-                                  ffc05b84        5c   func ,g         * 
+                                  ffc05f3d        5c   func ,g         * 
   _vTaskEndScheduler
-                                  ffc05be0        49   func ,g         * 
+                                  ffc05f99        49   func ,g         * 
   _vTaskSuspendAll
-                                  ffc05c29         d   func ,g         * 
+                                  ffc05fe2         d   func ,g         * 
   _xTaskResumeAll
-                                  ffc05c36       1ce   func ,g         * 
+                                  ffc05fef       1ce   func ,g         * 
   _xTaskGetTickCount
-                                  ffc05e04        10   func ,g         * 
+                                  ffc061bd        10   func ,g         * 
   _xTaskGetTickCountFromISR
-                                  ffc05e14        24   func ,g         * 
+                                  ffc061cd        24   func ,g         * 
   _uxTaskGetNumberOfTasks
-                                  ffc05e38         e   func ,g         * 
+                                  ffc061f1         e   func ,g         * 
   _pcTaskGetName
-                                  ffc05e46        28   func ,g         * 
+                                  ffc061ff        28   func ,g         * 
   _uxTaskGetSystemState
-                                  ffc05e6e        d1   func ,g         * 
+                                  ffc06227        d1   func ,g         * 
   _xTaskCatchUpTicks
-                                  ffc05f3f        34   func ,g         * 
+                                  ffc062f8        34   func ,g         * 
   _xTaskIncrementTick
-                                  ffc05f73       217   func ,g         * 
+                                  ffc0632c       217   func ,g         * 
   _vTaskSwitchContext
-                                  ffc0618a       10c   func ,g         * 
+                                  ffc06543       10c   func ,g         * 
   _vTaskPlaceOnEventList
-                                  ffc06296        29   func ,g         * 
+                                  ffc0664f        29   func ,g         * 
   _vTaskPlaceOnUnorderedEventList
-                                  ffc062bf        72   func ,g         * 
+                                  ffc06678        72   func ,g         * 
   _vTaskPlaceOnEventListRestricted
-                                  ffc06331        5e   func ,g         * 
+                                  ffc066ea        5e   func ,g         * 
   _xTaskRemoveFromEventList
-                                  ffc0638f       151   func ,g         * 
+                                  ffc06748       151   func ,g         * 
   _vTaskRemoveFromUnorderedEventList
-                                  ffc064e0       11b   func ,g         * 
+                                  ffc06899       11b   func ,g         * 
   _vTaskSetTimeOutState
-                                  ffc065fb        28   func ,g         * 
+                                  ffc069b4        28   func ,g         * 
   _vTaskInternalSetTimeOutState
-                                  ffc06623        19   func ,g         * 
+                                  ffc069dc        19   func ,g         * 
   _xTaskCheckForTimeOut
-                                  ffc0663c        95   func ,g         * 
+                                  ffc069f5        95   func ,g         * 
   _vTaskMissedYield
-                                  ffc066d1         a   func ,g         * 
+                                  ffc06a8a         a   func ,g         * 
   _uxTaskGetTaskNumber
-                                  ffc066db        1c   func ,g         * 
+                                  ffc06a94        1c   func ,g         * 
   _vTaskSetTaskNumber
-                                  ffc066f7        19   func ,g         * 
+                                  ffc06ab0        19   func ,g         * 
   _prvIdleTask
-                                  ffc06710        29   func ,l         * 
+                                  ffc06ac9        29   func ,l         * 
   _prvInitialiseTaskLists
-                                  ffc06739        74   func ,l         * 
+                                  ffc06af2        74   func ,l         * 
   _prvCheckTasksWaitingTermination
-                                  ffc067ad        48   func ,l         * 
+                                  ffc06b66        48   func ,l         * 
   _vTaskGetInfo
-                                  ffc067f5       107   func ,g         * 
+                                  ffc06bae       107   func ,g         * 
   _prvListTasksWithinSingleList
-                                  ffc068fc        56   func ,l         * 
+                                  ffc06cb5        56   func ,l         * 
   _prvTaskCheckFreeStackSpace
-                                  ffc06952        2a   func ,l         * 
+                                  ffc06d0b        2a   func ,l         * 
   _uxTaskGetStackHighWaterMark
-                                  ffc0697c        29   func ,g         * 
+                                  ffc06d35        29   func ,g         * 
   _prvDeleteTCB
-                                  ffc069a5        14   func ,l         * 
+                                  ffc06d5e        14   func ,l         * 
   _prvResetNextTaskUnblockTime
-                                  ffc069b9        3b   func ,l         * 
+                                  ffc06d72        3b   func ,l         * 
   _xTaskGetCurrentTaskHandle
-                                  ffc069f4        10   func ,g         * 
+                                  ffc06dad        10   func ,g         * 
   _xTaskGetCurrentTaskHandleForCore
-                                  ffc06a04        3b   func ,g         * 
+                                  ffc06dbd        3b   func ,g         * 
   _xTaskGetSchedulerState
-                                  ffc06a3f        2a   func ,g         * 
+                                  ffc06df8        2a   func ,g         * 
   _xTaskPriorityInherit
-                                  ffc06a69       108   func ,g         * 
+                                  ffc06e22       108   func ,g         * 
   _xTaskPriorityDisinherit
-                                  ffc06b71        ce   func ,g         * 
+                                  ffc06f2a        ce   func ,g         * 
   _vTaskPriorityDisinheritAfterTimeout
-                                  ffc06c3f       10b   func ,g         * 
+                                  ffc06ff8       10b   func ,g         * 
   _vTaskEnterCritical
-                                  ffc06d4a        33   func ,g         * 
+                                  ffc07103        33   func ,g         * 
   _vTaskExitCritical
-                                  ffc06d7d        4b   func ,g         * 
+                                  ffc07136        4b   func ,g         * 
   _uxTaskResetEventItemValue
-                                  ffc06dc8        25   func ,g         * 
+                                  ffc07181        25   func ,g         * 
   _pvTaskIncrementMutexHeldCount
-                                  ffc06ded        1d   func ,g         * 
+                                  ffc071a6        1d   func ,g         * 
   _ulTaskGenericNotifyTake
-                                  ffc06e0a        e1   func ,g         * 
+                                  ffc071c3        e1   func ,g         * 
   _xTaskGenericNotifyWait
-                                  ffc06eeb       104   func ,g         * 
+                                  ffc072a4       104   func ,g         * 
   _xTaskGenericNotify
-                                  ffc06fef       196   func ,g         * 
+                                  ffc073a8       196   func ,g         * 
   _xTaskGenericNotifyFromISR
-                                  ffc07185       206   func ,g         * 
+                                  ffc0753e       206   func ,g         * 
   _vTaskGenericNotifyGiveFromISR
-                                  ffc0738b       182   func ,g         * 
+                                  ffc07744       182   func ,g         * 
   _xTaskGenericNotifyStateClear
-                                  ffc0750d        4c   func ,g         * 
+                                  ffc078c6        4c   func ,g         * 
   _ulTaskGenericNotifyValueClear
-                                  ffc07559        50   func ,g         * 
+                                  ffc07912        50   func ,g         * 
   _prvAddCurrentTaskToDelayedList
-                                  ffc075a9        dc   func ,l         * 
+                                  ffc07962        dc   func ,l         * 
   _vTaskResetState
-                                  ffc07685        85   func ,g         * 
+                                  ffc07a3e        85   func ,g         * 
 FILE=.\src\FreeRTOS\Source\timers.obj
-                                  ffc0770a  ffc07d9d       694
+                                  ffc07ac3  ffc08156       694
   _xTimerCreateTimerTask
-                                  ffc0770a        49   func ,g         * 
+                                  ffc07ac3        49   func ,g         * 
   _xTimerCreate
-                                  ffc07753        42   func ,g         * 
+                                  ffc07b0c        42   func ,g         * 
   _prvInitialiseNewTimer
-                                  ffc07795        4c   func ,l         * 
+                                  ffc07b4e        4c   func ,l         * 
   _xTimerGenericCommandFromTask
-                                  ffc077e1        72   func ,g         * 
+                                  ffc07b9a        72   func ,g         * 
   _xTimerGenericCommandFromISR
-                                  ffc07853        5c   func ,g         * 
+                                  ffc07c0c        5c   func ,g         * 
   _xTimerGetTimerDaemonTaskHandle
-                                  ffc078af        1d   func ,g         * 
+                                  ffc07c68        1d   func ,g         * 
   _xTimerGetPeriod
-                                  ffc078cc        17   func ,g         * 
+                                  ffc07c85        17   func ,g         * 
   _vTimerSetReloadMode
-                                  ffc078e3        33   func ,g         * 
+                                  ffc07c9c        33   func ,g         * 
   _xTimerGetReloadMode
-                                  ffc07916        2b   func ,g         * 
+                                  ffc07ccf        2b   func ,g         * 
   _uxTimerGetReloadMode
-                                  ffc07941         f   func ,g         * 
+                                  ffc07cfa         f   func ,g         * 
   _xTimerGetExpiryTime
-                                  ffc07950        1b   func ,g         * 
+                                  ffc07d09        1b   func ,g         * 
   _pcTimerGetName
-                                  ffc0796b        17   func ,g         * 
+                                  ffc07d24        17   func ,g         * 
   _prvReloadTimer
-                                  ffc07982        2f   func ,l         * 
+                                  ffc07d3b        2f   func ,l         * 
   _prvProcessExpiredTimer
-                                  ffc079b1        34   func ,l         * 
+                                  ffc07d6a        34   func ,l         * 
   _prvTimerTask
-                                  ffc079e5        17   func ,l         * 
+                                  ffc07d9e        17   func ,l         * 
   _prvProcessTimerOrBlockTask
-                                  ffc079fc        92   func ,l         * 
+                                  ffc07db5        92   func ,l         * 
   _prvGetNextExpireTime
-                                  ffc07a8e        3a   func ,l         * 
+                                  ffc07e47        3a   func ,l         * 
   _prvSampleTimeNow
-                                  ffc07ac8        33   func ,l         * 
+                                  ffc07e81        33   func ,l         * 
   _prvInsertTimerInActiveList
-                                  ffc07afb        76   func ,l         * 
+                                  ffc07eb4        76   func ,l         * 
   _prvProcessReceivedCommands
-                                  ffc07b71        ef   func ,l         * 
+                                  ffc07f2a        ef   func ,l         * 
   _prvSwitchTimerLists
-                                  ffc07c60        4e   func ,l         * 
+                                  ffc08019        4e   func ,l         * 
   _prvCheckForValidListAndQueue
-                                  ffc07cae        57   func ,l         * 
+                                  ffc08067        57   func ,l         * 
   _xTimerIsTimerActive
-                                  ffc07d05        2b   func ,g         * 
+                                  ffc080be        2b   func ,g         * 
   _pvTimerGetTimerID
-                                  ffc07d30        23   func ,g         * 
+                                  ffc080e9        23   func ,g         * 
   _vTimerSetTimerID
-                                  ffc07d53        22   func ,g         * 
+                                  ffc0810c        22   func ,g         * 
   _uxTimerGetTimerNumber
-                                  ffc07d75         a   func ,g         * 
+                                  ffc0812e         a   func ,g         * 
   _vTimerSetTimerNumber
-                                  ffc07d7f         c   func ,g         * 
+                                  ffc08138         c   func ,g         * 
   _vTimerResetState
-                                  ffc07d8b        13   func ,g         * 
+                                  ffc08144        13   func ,g         * 
 FILE=.\src\application\startup\freertos_helper.obj
-                                  ffc07d9e  ffc07dc9        2c
+                                  ffc08157  ffc08182        2c
   _vApplicationIdleHook
-                                  ffc07d9e         1   func ,g         * 
+                                  ffc08157         1   func ,g         * 
   _vApplicationTickHook
-                                  ffc07d9f         1   func ,g         * 
+                                  ffc08158         1   func ,g         * 
   _vApplicationMallocFailedHook
-                                  ffc07da0        12   func ,g         * 
+                                  ffc08159        12   func ,g         * 
   _vApplicationStackOverflowHook
-                                  ffc07db2        18   func ,g         * 
+                                  ffc0816b        18   func ,g         * 
 FILE=.\src\application\startup\freertos_user_port.obj
-                                  ffc07dca  ffc07e8a        c1
+                                  ffc08183  ffc08243        c1
   _vApplicationSetupTimerInterrupt
-                                  ffc07dca        78   func ,g         * 
+                                  ffc08183        78   func ,g         * 
   _vAssertCalled
-                                  ffc07e42        18   func ,g         * 
+                                  ffc081fb        18   func ,g         * 
   _Processing_Before_Start_Kernel
-                                  ffc07e5a        31   func ,g         * 
+                                  ffc08213        31   func ,g         * 
 FILE=.\src\frtos_startup\freertos_object_init.obj
-                                  ffc07e8b  ffc07e8c         2
+                                  ffc08244  ffc08245         2
   _Kernel_Object_init
-                                  ffc07e8b         1   func ,g         * 
+                                  ffc08244         1   func ,g         * 
   _Object_init_manual
-                                  ffc07e8c         1   func ,g         * 
+                                  ffc08245         1   func ,g         * 
 FILE=.\src\smc_gen\general\r_cg_hardware_setup.obj
-                                  ffc07e8d  ffc07ed8        4c
+                                  ffc08246  ffc08291        4c
   _r_undefined_exception
-                                  ffc07e8d         1   func ,g         * 
+                                  ffc08246         1   func ,g         * 
   _R_Systeminit
-                                  ffc07e8e        4b   func ,g         * 
+                                  ffc08247        4b   func ,g         * 
 FILE=.\src\smc_gen\general\r_smc_cgc.obj
-                                  ffc07ed9  ffc07edd         5
+                                  ffc08292  ffc08296         5
   _R_CGC_Create
-                                  ffc07ed9         5   func ,g         * 
+                                  ffc08292         5   func ,g         * 
 FILE=.\src\smc_gen\general\r_smc_cgc_user.obj
-                                  ffc07ede  ffc07ede         1
+                                  ffc08297  ffc08297         1
   _R_CGC_Create_UserInit
-                                  ffc07ede         1   func ,g         * 
+                                  ffc08297         1   func ,g         * 
 FILE=.\src\smc_gen\general\r_smc_interrupt.obj
-                                  ffc07edf  ffc07f21        43
+                                  ffc08298  ffc082da        43
   _R_Interrupt_Create
-                                  ffc07edf        43   func ,g         * 
+                                  ffc08298        43   func ,g         * 
 FILE=.\src\smc_gen\r_bsp\board\generic_rx72n\hwsetup.obj
-                                  ffc07f22  ffc08000        df
+                                  ffc082db  ffc083b9        df
   _hardware_setup
-                                  ffc07f22        17   func ,g         * 
+                                  ffc082db        17   func ,g         * 
   _rom_cache_function_set
-                                  ffc07f39        11   func ,l         * 
+                                  ffc082f2        11   func ,l         * 
   _output_ports_configure
-                                  ffc07f4a         2   func ,l         * 
+                                  ffc08303         2   func ,l         * 
   _interrupts_configure
-                                  ffc07f4c         2   func ,l         * 
+                                  ffc08305         2   func ,l         * 
   _peripheral_modules_enable
-                                  ffc07f4e         5   func ,l         * 
+                                  ffc08307         5   func ,l         * 
   _bsp_adc_initial_configure
-                                  ffc07f53        6c   func ,l         * 
+                                  ffc0830c        6c   func ,l         * 
   _bsp_bsc_initial_configure
-                                  ffc07fbf        42   func ,l         * 
+                                  ffc08378        42   func ,l         * 
 FILE=.\src\smc_gen\r_bsp\mcu\all\lowlvl.obj
-                                  ffc08001  ffc0803a        3a
+                                  ffc083ba  ffc083f3        3a
   _charput
-                                  ffc08001        1d   func ,g         * 
+                                  ffc083ba        1d   func ,g         * 
   _charget
-                                  ffc0801e        1d   func ,g         * 
+                                  ffc083d7        1d   func ,g         * 
 FILE=.\src\smc_gen\r_bsp\mcu\all\lowsrc.obj
-                                  ffc0803b  ffc08320       2e6
+                                  ffc083f4  ffc086d9       2e6
   _init_iolib
-                                  ffc0803b        e8   func ,g         * 
+                                  ffc083f4        e8   func ,g         * 
   _close_all
-                                  ffc08123        3e   func ,g         * 
+                                  ffc084dc        3e   func ,g         * 
   _open
-                                  ffc08161        a7   func ,g         * 
+                                  ffc0851a        a7   func ,g         * 
   _close
-                                  ffc08208         b   func ,g         * 
+                                  ffc085c1         b   func ,g         * 
   _write
-                                  ffc08213        8c   func ,g         * 
+                                  ffc085cc        8c   func ,g         * 
   _read
-                                  ffc0829f        71   func ,g         * 
+                                  ffc08658        71   func ,g         * 
   _lseek
-                                  ffc08310        11   func ,g         * 
+                                  ffc086c9        11   func ,g         * 
 FILE=.\src\smc_gen\r_bsp\mcu\all\r_bsp_common.obj
-                                  ffc08321  ffc0844f       12f
+                                  ffc086da  ffc08808       12f
   _R_BSP_GetVersion
-                                  ffc08321         e   func ,g         * 
+                                  ffc086da         e   func ,g         * 
   _R_BSP_GetIClkFreqHz
-                                  ffc0832f         a   func ,g         * 
+                                  ffc086e8         a   func ,g         * 
   _R_BSP_SoftwareDelay
-                                  ffc08339       117   func ,g         * 
+                                  ffc086f2       117   func ,g         * 
 FILE=.\src\smc_gen\r_bsp\mcu\all\r_bsp_cpu.obj
-                                  ffc08450  ffc08664       215
+                                  ffc08809  ffc08a1d       215
   _R_BSP_InterruptsDisable
-                                  ffc08450        17   func ,g         * 
+                                  ffc08809        17   func ,g         * 
   _R_BSP_InterruptsEnable
-                                  ffc08467        17   func ,g         * 
+                                  ffc08820        17   func ,g         * 
   _R_BSP_CpuInterruptLevelRead
-                                  ffc0847e        1d   func ,g         * 
+                                  ffc08837        1d   func ,g         * 
   _R_BSP_CpuInterruptLevelWrite
-                                  ffc0849b        84   func ,g         * 
+                                  ffc08854        84   func ,g         * 
   _R_BSP_RegisterProtectEnable
-                                  ffc0851f        84   func ,g         * 
+                                  ffc088d8        84   func ,g         * 
   _R_BSP_RegisterProtectDisable
-                                  ffc085a3        6c   func ,g         * 
+                                  ffc0895c        6c   func ,g         * 
   _R_BSP_SoftwareReset
-                                  ffc0860f        11   func ,g         * 
+                                  ffc089c8        11   func ,g         * 
   _bsp_register_protect_open
-                                  ffc08620        22   func ,g         * 
+                                  ffc089d9        22   func ,g         * 
   _bsp_ram_initialize
-                                  ffc08642        23   func ,g         * 
+                                  ffc089fb        23   func ,g         * 
 FILE=.\src\smc_gen\r_bsp\mcu\all\r_bsp_interrupts.obj
-                                  ffc08665  ffc09075       a11
+                                  ffc08a1e  ffc0942e       a11
   _R_BSP_InterruptRequestEnable
-                                  ffc08665        21   func ,g         * 
+                                  ffc08a1e        21   func ,g         * 
   _R_BSP_InterruptRequestDisable
-                                  ffc08686        21   func ,g         * 
+                                  ffc08a3f        21   func ,g         * 
   _bsp_interrupt_open
-                                  ffc086a7        2b   func ,g         * 
+                                  ffc08a60        2b   func ,g         * 
   _R_BSP_InterruptWrite
-                                  ffc086d2        77   func ,g         * 
+                                  ffc08a8b        77   func ,g         * 
   _R_BSP_InterruptRead
-                                  ffc08749        51   func ,g         * 
+                                  ffc08b02        51   func ,g         * 
   _R_BSP_InterruptControl
-                                  ffc0879a        ea   func ,g         * 
+                                  ffc08b53        ea   func ,g         * 
   _bsp_fit_interrupts_control
-                                  ffc08884        77   func ,l         * 
+                                  ffc08c3d        77   func ,l         * 
   _bsp_gr_int_enable_disable
-                                  ffc088fb       418   func ,l         * 
+                                  ffc08cb4       418   func ,l         * 
   _excep_supervisor_inst_isr
-                                  ffc08d13        17   func ,g         * 
+                                  ffc090cc        17   func ,g         * 
   _excep_access_isr
-                                  ffc08d2a        17   func ,g         * 
+                                  ffc090e3        17   func ,g         * 
   _excep_undefined_inst_isr
-                                  ffc08d41        17   func ,g         * 
+                                  ffc090fa        17   func ,g         * 
   _excep_floating_point_isr
-                                  ffc08d58        29   func ,g         * 
+                                  ffc09111        29   func ,g         * 
   _excep_address_isr
-                                  ffc08d81        17   func ,g         * 
+                                  ffc0913a        17   func ,g         * 
   _non_maskable_isr
-                                  ffc08d98       2a9   func ,g         * 
+                                  ffc09151       2a9   func ,g         * 
   _undefined_interrupt_source_isr
-                                  ffc09041        17   func ,g         * 
+                                  ffc093fa        17   func ,g         * 
   _bus_error_isr
-                                  ffc09058        1e   func ,g         * 
+                                  ffc09411        1e   func ,g         * 
 FILE=.\src\smc_gen\r_bsp\mcu\all\r_bsp_locking.obj
-                                  ffc09076  ffc090da        65
+                                  ffc0942f  ffc09493        65
   _R_BSP_SoftwareLock
-                                  ffc09076        27   func ,g         * 
+                                  ffc0942f        27   func ,g         * 
   _R_BSP_SoftwareUnlock
-                                  ffc0909d         e   func ,g         * 
+                                  ffc09456         e   func ,g         * 
   _R_BSP_HardwareLock
-                                  ffc090ab        18   func ,g         * 
+                                  ffc09464        18   func ,g         * 
   _R_BSP_HardwareUnlock
-                                  ffc090c3        18   func ,g         * 
+                                  ffc0947c        18   func ,g         * 
 FILE=.\src\smc_gen\r_bsp\mcu\all\sbrk.obj
-                                  ffc090db  ffc09116        3c
+                                  ffc09494  ffc094cf        3c
   _sbrk
-                                  ffc090db        3c   func ,g         * 
+                                  ffc09494        3c   func ,g         * 
 FILE=.\src\smc_gen\r_bsp\mcu\rx72n\mcu_clocks.obj
-                                  ffc09117  ffc09570       45a
+                                  ffc094d0  ffc09929       45a
   _get_iclk_freq_hz
-                                  ffc09117        dd   func ,g         * 
+                                  ffc094d0        dd   func ,g         * 
   _mcu_clock_setup
-                                  ffc091f4         4   func ,g         * 
+                                  ffc095ad         4   func ,g         * 
   _operating_frequency_set
-                                  ffc091f8        f2   func ,l         * 
+                                  ffc095b1        f2   func ,l         * 
   _clock_source_select
-                                  ffc092ea       287   func ,l         * 
+                                  ffc096a3       287   func ,l         * 
 FILE=.\src\smc_gen\r_bsp\mcu\rx72n\mcu_init.obj
-                                  ffc09571  ffc09650        e0
+                                  ffc0992a  ffc09a09        e0
   _bsp_non_existent_port_init
-                                  ffc09571        e0   func ,g         * 
+                                  ffc0992a        e0   func ,g         * 
 FILE=.\src\smc_gen\r_bsp\mcu\rx72n\mcu_interrupts.obj
-                                  ffc09651  ffc0a1f6       ba6
+                                  ffc09a0a  ffc0a5af       ba6
   _bsp_interrupt_enable_disable
-                                  ffc09651       143   func ,g         * 
+                                  ffc09a0a       143   func ,g         * 
   _group_bl0_handler_isr
-                                  ffc09794       351   func ,l         * 
+                                  ffc09b4d       351   func ,l         * 
   _group_bl1_handler_isr
-                                  ffc09ae5       2ba   func ,l         * 
+                                  ffc09e9e       2ba   func ,l         * 
   _group_bl2_handler_isr
-                                  ffc09d9f        8c   func ,l         * 
+                                  ffc0a158        8c   func ,l         * 
   _group_al0_handler_isr
-                                  ffc09e2b       1ff   func ,l         * 
+                                  ffc0a1e4       1ff   func ,l         * 
   _group_al1_handler_isr
-                                  ffc0a02a       107   func ,l         * 
+                                  ffc0a3e3       107   func ,l         * 
   _group_ie0_handler_isr
-                                  ffc0a131        39   func ,l         * 
+                                  ffc0a4ea        39   func ,l         * 
   _group_be0_handler_isr
-                                  ffc0a16a        8d   func ,l         * 
+                                  ffc0a523        8d   func ,l         * 
 FILE=.\src\smc_gen\r_bsp\mcu\rx72n\mcu_mapped_interrupts.obj
-                                  ffc0a1f7  ffc0a691       49b
+                                  ffc0a5b0  ffc0aa4a       49b
   _bsp_mapped_interrupt_open
-                                  ffc0a1f7       49b   func ,g         * 
+                                  ffc0a5b0       49b   func ,g         * 
 FILE=.\src\smc_gen\r_byteq\src\r_byteq.obj
-                                  ffc0a692  ffc0a8ac       21b
+                                  ffc0aa4b  ffc0ac65       21b
   _R_BYTEQ_Open
-                                  ffc0a692        cb   func ,g         * 
+                                  ffc0aa4b        cb   func ,g         * 
   _R_BYTEQ_Put
-                                  ffc0a75d        51   func ,g         * 
+                                  ffc0ab16        51   func ,g         * 
   _R_BYTEQ_Get
-                                  ffc0a7ae        5a   func ,g         * 
+                                  ffc0ab67        5a   func ,g         * 
   _R_BYTEQ_Flush
-                                  ffc0a808        24   func ,g         * 
+                                  ffc0abc1        24   func ,g         * 
   _R_BYTEQ_Used
-                                  ffc0a82c        2b   func ,g         * 
+                                  ffc0abe5        2b   func ,g         * 
   _R_BYTEQ_Unused
-                                  ffc0a857        30   func ,g         * 
+                                  ffc0ac10        30   func ,g         * 
   _R_BYTEQ_Close
-                                  ffc0a887        19   func ,g         * 
+                                  ffc0ac40        19   func ,g         * 
   _R_BYTEQ_GetVersion
-                                  ffc0a8a0         d   func ,g         * 
+                                  ffc0ac59         d   func ,g         * 
 FILE=.\src\smc_gen\r_can_rx\src\r_can_rx.obj
-                                  ffc0a8ad  ffc0bf9d      16f1
+                                  ffc0ac66  ffc0c356      16f1
   _R_CAN_Create
-                                  ffc0a8ad       282   func ,g         * 
+                                  ffc0ac66       282   func ,g         * 
   _R_CAN_PortSet
-                                  ffc0ab2f       134   func ,g         * 
+                                  ffc0aee8       134   func ,g         * 
   _R_CAN_Control
-                                  ffc0ac63       1da   func ,g         * 
+                                  ffc0b01c       1da   func ,g         * 
   _R_CAN_TxSet
-                                  ffc0ae3d       396   func ,g         * 
+                                  ffc0b1f6       396   func ,g         * 
   _R_CAN_TxSetXid
-                                  ffc0b1d3        3f   func ,g         * 
+                                  ffc0b58c        3f   func ,g         * 
   _R_CAN_Tx
-                                  ffc0b212       16d   func ,g         * 
+                                  ffc0b5cb       16d   func ,g         * 
   _R_CAN_TxCheck
-                                  ffc0b37f        5f   func ,g         * 
+                                  ffc0b738        5f   func ,g         * 
   _R_CAN_TxStopMsg
-                                  ffc0b3de       119   func ,g         * 
+                                  ffc0b797       119   func ,g         * 
   _R_CAN_RxSet
-                                  ffc0b4f7       1ba   func ,g         * 
+                                  ffc0b8b0       1ba   func ,g         * 
   _R_CAN_RxSetFIFO
-                                  ffc0b6b1       288   func ,g         * 
+                                  ffc0ba6a       288   func ,g         * 
   _R_CAN_RxSetXid
-                                  ffc0b939        1e   func ,g         * 
+                                  ffc0bcf2        1e   func ,g         * 
   _R_CAN_RxSetFIFOXid
-                                  ffc0b957        59   func ,g         * 
+                                  ffc0bd10        59   func ,g         * 
   _R_CAN_RxPoll
-                                  ffc0b9b0        80   func ,g         * 
+                                  ffc0bd69        80   func ,g         * 
   _R_CAN_RxRead
-                                  ffc0ba30       256   func ,g         * 
+                                  ffc0bde9       256   func ,g         * 
   _R_CAN_RxSetMask
-                                  ffc0bc86        b1   func ,g         * 
+                                  ffc0c03f        b1   func ,g         * 
   _R_CAN_CheckErr
-                                  ffc0bd37        60   func ,g         * 
+                                  ffc0c0f0        60   func ,g         * 
   _R_CAN_SetBitrate
-                                  ffc0bd97        85   func ,g         * 
+                                  ffc0c150        85   func ,g         * 
   _can_module_stop_state_cancel
-                                  ffc0be1c        62   func ,l         * 
+                                  ffc0c1d5        62   func ,l         * 
   _config_can_interrupts
-                                  ffc0be7e        ce   func ,l         * 
+                                  ffc0c237        ce   func ,l         * 
   _CAN1_TXM1_ISR
-                                  ffc0bf4c        14   func ,g         * 
+                                  ffc0c305        14   func ,g         * 
   _CAN1_TXF1_ISR
-                                  ffc0bf60        14   func ,g         * 
+                                  ffc0c319        14   func ,g         * 
   _CAN1_RXM1_ISR
-                                  ffc0bf74        14   func ,g         * 
+                                  ffc0c32d        14   func ,g         * 
   _CAN1_RXF1_ISR
-                                  ffc0bf88        14   func ,g         * 
+                                  ffc0c341        14   func ,g         * 
   _universal_can_callback
-                                  ffc0bf9c         2   func ,l         * 
+                                  ffc0c355         2   func ,l         * 
 FILE=.\src\smc_gen\r_cmt_rx\src\r_cmt_rx.obj
-                                  ffc0bf9e  ffc0ca54       ab7
+                                  ffc0c357  ffc0ce0d       ab7
   _R_CMT_CreatePeriodic
-                                  ffc0bf9e        1a   func ,g         * 
+                                  ffc0c357        1a   func ,g         * 
   _R_CMT_CreatePeriodicAssignChannelPriority
-                                  ffc0bfb8        24   func ,g         * 
+                                  ffc0c371        24   func ,g         * 
   _R_CMT_CreateOneShot
-                                  ffc0bfdc        22   func ,g         * 
+                                  ffc0c395        22   func ,g         * 
   _R_CMT_CreateOneShotAssignChannelPriority
-                                  ffc0bffe        2c   func ,g         * 
+                                  ffc0c3b7        2c   func ,g         * 
   _R_CMT_Stop
-                                  ffc0c02a        48   func ,g         * 
+                                  ffc0c3e3        48   func ,g         * 
   _R_CMT_Control
-                                  ffc0c072       313   func ,g         * 
+                                  ffc0c42b       313   func ,g         * 
   _cmt_create
-                                  ffc0c385        74   func ,l         * 
+                                  ffc0c73e        74   func ,l         * 
   _cmt_create_priority
-                                  ffc0c3f9        a0   func ,l         * 
+                                  ffc0c7b2        a0   func ,l         * 
   _cmt_lock_state
-                                  ffc0c499        12   func ,l         * 
+                                  ffc0c852        12   func ,l         * 
   _cmt_unlock_state
-                                  ffc0c4ab         7   func ,l         * 
+                                  ffc0c864         7   func ,l         * 
   _cmt_find_channel
-                                  ffc0c4b2        3d   func ,l         * 
+                                  ffc0c86b        3d   func ,l         * 
   _power_on
-                                  ffc0c4ef        a4   func ,l         * 
+                                  ffc0c8a8        a4   func ,l         * 
   _power_off
-                                  ffc0c593        d7   func ,l         * 
+                                  ffc0c94c        d7   func ,l         * 
   _cmt_counter_start
-                                  ffc0c66a        f2   func ,l         * 
+                                  ffc0ca23        f2   func ,l         * 
   _cmt_counter_start_priority
-                                  ffc0c75c       102   func ,l         * 
+                                  ffc0cb15       102   func ,l         * 
   _cmt_counter_stop
-                                  ffc0c85e        d3   func ,l         * 
+                                  ffc0cc17        d3   func ,l         * 
   _cmt_setup_channel
-                                  ffc0c931        92   func ,l         * 
+                                  ffc0ccea        92   func ,l         * 
   _R_CMT_GetVersion
-                                  ffc0c9c3         e   func ,g         * 
+                                  ffc0cd7c         e   func ,g         * 
   _cmt_isr_common
-                                  ffc0c9d1        57   func ,l         * 
+                                  ffc0cd8a        57   func ,l         * 
   _cmt1_isr
-                                  ffc0ca28         f   func ,l         * 
+                                  ffc0cde1         f   func ,l         * 
   _cmt2_isr
-                                  ffc0ca37         f   func ,l         * 
+                                  ffc0cdf0         f   func ,l         * 
   _cmt3_isr
-                                  ffc0ca46         f   func ,l         * 
+                                  ffc0cdff         f   func ,l         * 
 FILE=.\src\smc_gen\r_pincfg\Pin.obj
-                                  ffc0ca55  ffc0cb06        b2
+                                  ffc0ce0e  ffc0cebf        b2
   _R_Pins_Create
-                                  ffc0ca55        b2   func ,g         * 
+                                  ffc0ce0e        b2   func ,g         * 
 FILE=.\src\smc_gen\r_pincfg\r_can_rx_pinset.obj
-                                  ffc0cb07  ffc0cb5f        59
+                                  ffc0cec0  ffc0cf18        59
   _R_CAN_PinSet_CAN1
-                                  ffc0cb07        59   func ,g         * 
+                                  ffc0cec0        59   func ,g         * 
 FILE=.\src\smc_gen\r_pincfg\r_sci_rx_pinset.obj
-                                  ffc0cb60  ffc0cbd3        74
+                                  ffc0cf19  ffc0cf8c        74
   _R_SCI_PinSet_SCI1
-                                  ffc0cb60        3a   func ,g         * 
+                                  ffc0cf19        3a   func ,g         * 
   _R_SCI_PinSet_SCI2
-                                  ffc0cb9a        3a   func ,g         * 
+                                  ffc0cf53        3a   func ,g         * 
 FILE=.\src\smc_gen\r_sci_rx\src\r_sci_rx.obj
-                                  ffc0cbd4  ffc0d6c6       af3
+                                  ffc0cf8d  ffc0da7f       af3
   _R_SCI_Open
-                                  ffc0cbd4       198   func ,g         * 
+                                  ffc0cf8d       198   func ,g         * 
   _power_on
-                                  ffc0cd6c        37   func ,l         * 
+                                  ffc0d125        37   func ,l         * 
   _power_off
-                                  ffc0cda3        35   func ,l         * 
+                                  ffc0d15c        35   func ,l         * 
   _sci_init_queues
-                                  ffc0cdd8        a5   func ,l         * 
+                                  ffc0d191        a5   func ,l         * 
   _sci_init_async
-                                  ffc0ce7d       17d   func ,l         * 
+                                  ffc0d236       17d   func ,l         * 
   _R_SCI_Send
-                                  ffc0cffa        ac   func ,g         * 
+                                  ffc0d3b3        ac   func ,g         * 
   _sci_send_async_data
-                                  ffc0d0a6        80   func ,l         * 
+                                  ffc0d45f        80   func ,l         * 
   _sci_put_byte
-                                  ffc0d126        1c   func ,l         * 
+                                  ffc0d4df        1c   func ,l         * 
   _sci_transfer
-                                  ffc0d142        60   func ,l         * 
+                                  ffc0d4fb        60   func ,l         * 
   _txi_handler
-                                  ffc0d1a2         9   func ,g         * 
+                                  ffc0d55b         9   func ,g         * 
   _tei_handler
-                                  ffc0d1ab        52   func ,g         * 
+                                  ffc0d564        52   func ,g         * 
   _R_SCI_Receive
-                                  ffc0d1fd        ac   func ,g         * 
+                                  ffc0d5b6        ac   func ,g         * 
   _sci_receive_async_data
-                                  ffc0d2a9        76   func ,l         * 
+                                  ffc0d662        76   func ,l         * 
   _sci_receive
-                                  ffc0d31f        71   func ,l         * 
+                                  ffc0d6d8        71   func ,l         * 
   _rxi_handler
-                                  ffc0d390         9   func ,g         * 
+                                  ffc0d749         9   func ,g         * 
   _sci_error
-                                  ffc0d399        bb   func ,l         * 
+                                  ffc0d752        bb   func ,l         * 
   _eri_handler
-                                  ffc0d454         9   func ,g         * 
+                                  ffc0d80d         9   func ,g         * 
   _R_SCI_Control
-                                  ffc0d45d       1f7   func ,g         * 
+                                  ffc0d816       1f7   func ,g         * 
   _R_SCI_Close
-                                  ffc0d654        66   func ,g         * 
+                                  ffc0da0d        66   func ,g         * 
   _R_SCI_GetVersion
-                                  ffc0d6ba         d   func ,g         * 
+                                  ffc0da73         d   func ,g         * 
 FILE=.\src\smc_gen\r_sci_rx\src\targets\rx72n\r_sci_rx72n.obj
-                                  ffc0d6c7  ffc0df2f       869
+                                  ffc0da80  ffc0e2e8       869
   _sci_mcu_param_check
-                                  ffc0d6c7        17   func ,g         * 
+                                  ffc0da80        17   func ,g         * 
   _sci_init_register
-                                  ffc0d6de       134   func ,g         * 
+                                  ffc0da97       134   func ,g         * 
   _sci_init_bit_rate
-                                  ffc0d812       28b   func ,g         * 
+                                  ffc0dbcb       28b   func ,g         * 
   _sci_initialize_ints
-                                  ffc0da9d        f0   func ,g         * 
+                                  ffc0de56        f0   func ,g         * 
   _sci_disable_ints
-                                  ffc0db8d        5a   func ,g         * 
+                                  ffc0df46        5a   func ,g         * 
   _sci_async_cmds
-                                  ffc0dbe7       2b9   func ,g         * 
+                                  ffc0dfa0       2b9   func ,g         * 
   _sci1_txi1_isr
-                                  ffc0dea0        14   func ,l         * 
+                                  ffc0e259        14   func ,l         * 
   _sci2_txi2_isr
-                                  ffc0deb4        14   func ,l         * 
+                                  ffc0e26d        14   func ,l         * 
   _sci1_tei1_isr
-                                  ffc0dec8        10   func ,g         * 
+                                  ffc0e281        10   func ,g         * 
   _sci2_tei2_isr
-                                  ffc0ded8        10   func ,g         * 
+                                  ffc0e291        10   func ,g         * 
   _sci1_rxi1_isr
-                                  ffc0dee8        14   func ,l         * 
+                                  ffc0e2a1        14   func ,l         * 
   _sci2_rxi2_isr
-                                  ffc0defc        14   func ,l         * 
+                                  ffc0e2b5        14   func ,l         * 
   _sci1_eri1_isr
-                                  ffc0df10        10   func ,g         * 
+                                  ffc0e2c9        10   func ,g         * 
   _sci2_eri2_isr
-                                  ffc0df20        10   func ,g         * 
+                                  ffc0e2d9        10   func ,g         * 
 FILE=.\src\smc_gen\r_sys_time_rx\src\r_sys_time_rx.obj
-                                  ffc0df30  ffc0e789       85a
+                                  ffc0e2e9  ffc0eb42       85a
   _R_SYS_TIME_Open
-                                  ffc0df30        7f   func ,g         * 
+                                  ffc0e2e9        7f   func ,g         * 
   _R_SYS_TIME_GetCurrentTime
-                                  ffc0dfaf        3b   func ,g         * 
+                                  ffc0e368        3b   func ,g         * 
   _R_SYS_TIME_SetCurrentTime
-                                  ffc0dfea       214   func ,g         * 
+                                  ffc0e3a3       214   func ,g         * 
   _R_SYS_TIME_ConvertUnixTimeToSystemTime
-                                  ffc0e1fe       1d2   func ,g         * 
+                                  ffc0e5b7       1d2   func ,g         * 
   _R_SYS_TIME_RegisterPeriodicCallback
-                                  ffc0e3d0        c6   func ,g         * 
+                                  ffc0e789        c6   func ,g         * 
   _R_SYS_TIME_UnregisterPeriodicCallback
-                                  ffc0e496        71   func ,g         * 
+                                  ffc0e84f        71   func ,g         * 
   _R_SYS_TIME_IsPeriodicCallbackRegistered
-                                  ffc0e507        53   func ,g         * 
+                                  ffc0e8c0        53   func ,g         * 
   _R_SYS_TIME_Close
-                                  ffc0e55a        38   func ,g         * 
+                                  ffc0e913        38   func ,g         * 
   _R_SYS_TIME_GetVersion
-                                  ffc0e592         d   func ,g         * 
+                                  ffc0e94b         d   func ,g         * 
   _sys_time_process
-                                  ffc0e59f       199   func ,l         * 
+                                  ffc0e958       199   func ,l         * 
   _is_leap_year
-                                  ffc0e738        52   func ,l         * 
+                                  ffc0eaf1        52   func ,l         * 
 FILE=.\src\smc_gen\r_wifi_esp32\src\r_wifi_esp32_api.obj
-                                  ffc0e78a  ffc108ed      2164
+                                  ffc0eb43  ffc10ca6      2164
   _R_WIFI_ESP32_Open
-                                  ffc0e78a       322   func ,g         * 
+                                  ffc0eb43       322   func ,g         * 
   _R_WIFI_ESP32_Close
-                                  ffc0eaac        4b   func ,g         * 
+                                  ffc0ee65        4b   func ,g         * 
   _R_WIFI_ESP32_SetDnsServerAddress
-                                  ffc0eaf7       101   func ,g         * 
+                                  ffc0eeb0       101   func ,g         * 
   _R_WIFI_ESP32_Connect
-                                  ffc0ebf8       294   func ,g         * 
+                                  ffc0efb1       294   func ,g         * 
   _R_WIFI_ESP32_Disconnect
-                                  ffc0ee8c        7f   func ,g         * 
+                                  ffc0f245        7f   func ,g         * 
   _R_WIFI_ESP32_IsConnected
-                                  ffc0ef0b        19   func ,g         * 
+                                  ffc0f2c4        19   func ,g         * 
   _R_WIFI_ESP32_GetMacAddress
-                                  ffc0ef24        7d   func ,g         * 
+                                  ffc0f2dd        7d   func ,g         * 
   _R_WIFI_ESP32_GetIpAddress
-                                  ffc0efa1        81   func ,g         * 
+                                  ffc0f35a        81   func ,g         * 
   _R_WIFI_ESP32_Scan
-                                  ffc0f022        c9   func ,g         * 
+                                  ffc0f3db        c9   func ,g         * 
   _R_WIFI_ESP32_SocketCreate
-                                  ffc0f0eb       11d   func ,g         * 
+                                  ffc0f4a4       11d   func ,g         * 
   _R_WIFI_ESP32_SocketOptRequireTls
-                                  ffc0f208        7e   func ,g         * 
+                                  ffc0f5c1        7e   func ,g         * 
   _R_WIFI_ESP32_SetSslConfiguration
-                                  ffc0f286        fb   func ,g         * 
+                                  ffc0f63f        fb   func ,g         * 
   _R_WIFI_ESP32_SocketConnect
-                                  ffc0f381       233   func ,g         * 
+                                  ffc0f73a       233   func ,g         * 
   _R_WIFI_ESP32_SocketSend
-                                  ffc0f5b4       1fa   func ,g         * 
+                                  ffc0f96d       1fa   func ,g         * 
   _R_WIFI_ESP32_SocketRecv
-                                  ffc0f7ae       167   func ,g         * 
+                                  ffc0fb67       167   func ,g         * 
   _R_WIFI_ESP32_SocketShutdown
-                                  ffc0f915        f1   func ,g         * 
+                                  ffc0fcce        f1   func ,g         * 
   _R_WIFI_ESP32_SocketClose
-                                  ffc0fa06        dd   func ,g         * 
+                                  ffc0fdbf        dd   func ,g         * 
   _R_WIFI_ESP32_DnsQuery
-                                  ffc0fae3        d1   func ,g         * 
+                                  ffc0fe9c        d1   func ,g         * 
   _R_WIFI_ESP32_Ping
-                                  ffc0fbb4       101   func ,g         * 
+                                  ffc0ff6d       101   func ,g         * 
   _R_WIFI_ESP32_RegistSSLClientCertAndKey
-                                  ffc0fcb5        83   func ,g         * 
+                                  ffc1006e        83   func ,g         * 
   _R_WIFI_ESP32_ReadSSLClientCertAndKeyNum
-                                  ffc0fd38        53   func ,g         * 
+                                  ffc100f1        53   func ,g         * 
   _R_WIFI_ESP32_SocketOptSetTrustRootCertificate
-                                  ffc0fd8b        94   func ,g         * 
+                                  ffc10144        94   func ,g         * 
   _R_WIFI_ESP32_RegistTrustRootCertificate
-                                  ffc0fe1f        3e   func ,g         * 
+                                  ffc101d8        3e   func ,g         * 
   _R_WIFI_ESP32_RegistServerCertificate
-                                  ffc0fe5d       2aa   func ,g         * 
+                                  ffc10216       2aa   func ,g         * 
   _R_WIFI_ESP32_ReadServerCertificateNum
-                                  ffc10107        f0   func ,g         * 
+                                  ffc104c0        f0   func ,g         * 
   _R_WIFI_ESP32_DeleteServerCertificate
-                                  ffc101f7       21e   func ,g         * 
+                                  ffc105b0       21e   func ,g         * 
   _R_WIFI_ESP32_GetVersion
-                                  ffc10415         e   func ,g         * 
+                                  ffc107ce         e   func ,g         * 
   _wifi_execute_at_command
-                                  ffc10423       118   func ,l         * 
+                                  ffc107dc       118   func ,l         * 
   _timeout_init
-                                  ffc1053b        41   func ,l         * 
+                                  ffc108f4        41   func ,l         * 
   _check_timeout
-                                  ffc1057c        7f   func ,l         * 
+                                  ffc10935        7f   func ,l         * 
   _socket_timeout_init
-                                  ffc105fb        8e   func ,l         * 
+                                  ffc109b4        8e   func ,l         * 
   _socket_check_timeout
-                                  ffc10689        ca   func ,l         * 
+                                  ffc10a42        ca   func ,l         * 
   _wifi_take_mutex
-                                  ffc10753        66   func ,l         * 
+                                  ffc10b0c        66   func ,l         * 
   _wifi_give_mutex
-                                  ffc107b9        36   func ,l         * 
+                                  ffc10b72        36   func ,l         * 
   _wifi_serial_open
-                                  ffc107ef        77   func ,l         * 
+                                  ffc10ba8        77   func ,l         * 
   _wifi_serial_close
-                                  ffc10866        15   func ,l         * 
+                                  ffc10c1f        15   func ,l         * 
   _wifi_socket_init
-                                  ffc1087b         9   func ,g         * 
+                                  ffc10c34         9   func ,g         * 
   _wifi_uart_callback_command_port
-                                  ffc10884        6a   func ,l         * 
+                                  ffc10c3d        6a   func ,l         * 
 FILE=.\src\smc_gen\r_wifi_esp32\src\r_wifi_esp32_queue.obj
-                                  ffc108ee  ffc10a8a       19d
+                                  ffc10ca7  ffc10e43       19d
   _wifi_init_at_execute_queue
-                                  ffc108ee        29   func ,g         * 
+                                  ffc10ca7        29   func ,g         * 
   _wifi_set_request_in_queue
-                                  ffc10917        91   func ,g         * 
+                                  ffc10cd0        91   func ,g         * 
   _wifi_get_current_running_queue
-                                  ffc109a8        18   func ,g         * 
+                                  ffc10d61        18   func ,g         * 
   _wifi_set_result_to_current_running_queue
-                                  ffc109c0        56   func ,g         * 
+                                  ffc10d79        56   func ,g         * 
   _wifi_get_result_from_queue
-                                  ffc10a16        75   func ,g         * 
+                                  ffc10dcf        75   func ,g         * 
 FILE=.\src\smc_gen\r_wifi_esp32\src\r_wifi_esp32_recv_task.obj
-                                  ffc10a8b  ffc117d0       d46
+                                  ffc10e44  ffc11b89       d46
   _wifi_start_recv_task
-                                  ffc10a8b        3b   func ,g         * 
+                                  ffc10e44        3b   func ,g         * 
   _wifi_delete_recv_task
-                                  ffc10ac6        23   func ,g         * 
+                                  ffc10e7f        23   func ,g         * 
   _wifi_recv_task
-                                  ffc10ae9       7cf   func ,l         * 
+                                  ffc10ea2       7cf   func ,l         * 
   _wifi_analyze_ipaddress_string
-                                  ffc112b8       156   func ,l         * 
+                                  ffc11671       156   func ,l         * 
   _wifi_analyze_get_macaddress_string
-                                  ffc1140e        79   func ,l         * 
+                                  ffc117c7        79   func ,l         * 
   _wifi_analyze_get_aplist_string
-                                  ffc11487       2b1   func ,l         * 
+                                  ffc11840       2b1   func ,l         * 
   _wifi_analyze_get_dnsquery_string
-                                  ffc11738        4e   func ,l         * 
+                                  ffc11af1        4e   func ,l         * 
   _wifi_analyze_get_sysflash_list_string
-                                  ffc11786        4b   func ,l         * 
+                                  ffc11b3f        4b   func ,l         * 
 FILE=freopen
-                                  ffc117d1  ffc117fd        2d
+                                  ffc11b8a  ffc11bb6        2d
   _freopen
-                                  ffc117d1        2d   func ,g         * 
+                                  ffc11b8a        2d   func ,g         * 
 FILE=fclose
-                                  ffc117fe  ffc11851        54
+                                  ffc11bb7  ffc11c0a        54
   _fclose
-                                  ffc117fe        54   func ,g         * 
+                                  ffc11bb7        54   func ,g         * 
 FILE=printf
-                                  ffc11852  ffc1188b        3a
+                                  ffc11c0b  ffc11c44        3a
   _prout
-                                  ffc11852        1d   func ,l         * 
+                                  ffc11c0b        1d   func ,l         * 
   _printf
-                                  ffc1186f        1d   func ,g         * 
+                                  ffc11c28        1d   func ,g         * 
 FILE=sprintf
-                                  ffc1188c  ffc118bd        32
+                                  ffc11c45  ffc11c76        32
   _prout
-                                  ffc1188c         a   func ,l         * 
+                                  ffc11c45         a   func ,l         * 
   _sprintf
-                                  ffc11896        28   func ,g         * 
+                                  ffc11c4f        28   func ,g         * 
 FILE=sscanf
-                                  ffc118be  ffc118f7        3a
+                                  ffc11c77  ffc11cb0        3a
   _scin
-                                  ffc118be        1d   func ,l         * 
+                                  ffc11c77        1d   func ,l         * 
   _sscanf
-                                  ffc118db        1d   func ,g         * 
+                                  ffc11c94        1d   func ,g         * 
 FILE=strchr
-                                  ffc118f8  ffc1190a        13
+                                  ffc11cb1  ffc11cc3        13
   _strchr
-                                  ffc118f8        13   func ,g         * 
+                                  ffc11cb1        13   func ,g         * 
 FILE=strstr
-                                  ffc1190b  ffc1193b        31
+                                  ffc11cc4  ffc11cf4        31
   _strstr
-                                  ffc1190b        31   func ,g         * 
+                                  ffc11cc4        31   func ,g         * 
 FILE=__COM_DIV64u
-                                  ffc1193c  ffc119d4        99
+                                  ffc11cf5  ffc11d8d        99
   __COM_DIV64u
-                                  ffc1193c         0   none ,g         * 
+                                  ffc11cf5         0   none ,g         * 
   _Loop_Init
-                                  ffc11946         0   none ,l         * 
+                                  ffc11cff         0   none ,l         * 
   _Loop
-                                  ffc1194e         0   none ,l         * 
+                                  ffc11d07         0   none ,l         * 
   _DivStart
-                                  ffc1195a         0   none ,l         * 
+                                  ffc11d13         0   none ,l         * 
   _Success
-                                  ffc11968         0   none ,l         * 
+                                  ffc11d21         0   none ,l         * 
   _DivEnd
-                                  ffc11974         0   none ,l         * 
+                                  ffc11d2d         0   none ,l         * 
   IXI6DIV
-                                  ffc11979         0   none ,l         * 
+                                  ffc11d32         0   none ,l         * 
   IXI4DIV
-                                  ffc1198b         0   none ,l         * 
+                                  ffc11d44         0   none ,l         * 
   IXI2DIV
-                                  ffc1199b         0   none ,l         * 
+                                  ffc11d54         0   none ,l         * 
   I8I2DIV
-                                  ffc119a3         0   none ,l         * 
+                                  ffc11d5c         0   none ,l         * 
   I4I2DIV
-                                  ffc119d1         0   none ,l         * 
+                                  ffc11d8a         0   none ,l         * 
   _i8divU_End
-                                  ffc119d4         0   none ,l         * 
+                                  ffc11d8d         0   none ,l         * 
 FILE=__initsct
-                                  ffc119d5  ffc11a1e        4a
+                                  ffc11d8e  ffc11dd7        4a
   __INITSCT
-                                  ffc119d5         0   none ,g         * 
+                                  ffc11d8e         0   none ,g         * 
   loop1
-                                  ffc119e7         0   none ,l         * 
+                                  ffc11da0         0   none ,l         * 
   next_loop1
-                                  ffc119f5         0   none ,l         * 
+                                  ffc11dae         0   none ,l         * 
   loop3
-                                  ffc11a07         0   none ,l         * 
+                                  ffc11dc0         0   none ,l         * 
   next_loop3
-                                  ffc11a18         0   none ,l         * 
+                                  ffc11dd1         0   none ,l         * 
 FILE=fwrite
-                                  ffc11a1f  ffc11af4        d6
+                                  ffc11dd8  ffc11ead        d6
   _fwrite
-                                  ffc11a1f        d6   func ,g         * 
+                                  ffc11dd8        d6   func ,g         * 
 FILE=fflush
-                                  ffc11af5  ffc11b76        82
+                                  ffc11eae  ffc11f2f        82
   _fflush
-                                  ffc11af5        82   func ,g         * 
+                                  ffc11eae        82   func ,g         * 
 FILE=xfoprep
-                                  ffc11b77  ffc11c48        d2
+                                  ffc11f30  ffc12001        d2
   __Foprep
-                                  ffc11b77        d2   func ,g         * 
+                                  ffc11f30        d2   func ,g         * 
 FILE=xfofind
-                                  ffc11c49  ffc11cd5        8d
+                                  ffc12002  ffc1208e        8d
   __Fofind
-                                  ffc11c49        44   func ,g         * 
+                                  ffc12002        44   func ,g         * 
   __Fofree
-                                  ffc11c8d        49   func ,g         * 
+                                  ffc12046        49   func ,g         * 
 FILE=xprintf
-                                  ffc11cd6  ffc11f25       250
+                                  ffc1208f  ffc122de       250
   __Printf
-                                  ffc11cd6       250   func ,g         * 
+                                  ffc1208f       250   func ,g         * 
 FILE=xscanf
-                                  ffc11f26  ffc121b7       292
+                                  ffc122df  ffc12570       292
   __Scanf
-                                  ffc11f26       292   func ,g         * 
+                                  ffc122df       292   func ,g         * 
 FILE=free
-                                  ffc121b8  ffc12239        82
+                                  ffc12571  ffc125f2        82
   _free
-                                  ffc121b8        82   func ,g         * 
+                                  ffc12571        82   func ,g         * 
 FILE=xfwprep
-                                  ffc1223a  ffc122d1        98
+                                  ffc125f3  ffc1268a        98
   __Fwprep
-                                  ffc1223a        98   func ,g         * 
+                                  ffc125f3        98   func ,g         * 
 FILE=xgetfld
-                                  ffc122d2  ffc1242b       15a
+                                  ffc1268b  ffc127e4       15a
   __Getfld
-                                  ffc122d2       15a   func ,g         * 
+                                  ffc1268b       15a   func ,g         * 
 FILE=xputfld
-                                  ffc1242c  ffc1289b       470
+                                  ffc127e5  ffc12c54       470
   __Putfld
-                                  ffc1242c       470   func ,g         * 
+                                  ffc127e5       470   func ,g         * 
 FILE=xfopen
-                                  ffc1289c  ffc128cb        30
+                                  ffc12c55  ffc12c84        30
   __Fopen
-                                  ffc1289c        30   func ,g         * 
+                                  ffc12c55        30   func ,g         * 
 FILE=xvacopy
-                                  ffc128cc  ffc128ce         3
+                                  ffc12c85  ffc12c87         3
   __Vacopy
-                                  ffc128cc         3   func ,g         * 
+                                  ffc12c85         3   func ,g         * 
 FILE=xputtxt
-                                  ffc128cf  ffc12b26       258
+                                  ffc12c88  ffc12edf       258
   __Puttxt
-                                  ffc128cf       258   func ,g         * 
+                                  ffc12c88       258   func ,g         * 
 FILE=xctype
-                                  ffc12b27  ffc12b3c        16
+                                  ffc12ee0  ffc12ef5        16
   __Getpctype
-                                  ffc12b27        16   func ,g         * 
+                                  ffc12ee0        16   func ,g         * 
 FILE=malloc
-                                  ffc12b3d  ffc12c17        db
+                                  ffc12ef6  ffc12fd0        db
   _findmem
-                                  ffc12b3d        79   func ,l         * 
+                                  ffc12ef6        79   func ,l         * 
   _malloc
-                                  ffc12bb6        62   func ,g         * 
+                                  ffc12f6f        62   func ,g         * 
 FILE=xldtob
-                                  ffc12c18  ffc1303d       426
+                                  ffc12fd1  ffc133f6       426
   __Ldtob
-                                  ffc12c18       426   func ,g         * 
+                                  ffc12fd1       426   func ,g         * 
 FILE=xgetint
-                                  ffc1303e  ffc132cd       290
+                                  ffc133f7  ffc13686       290
   __Getint
-                                  ffc1303e       290   func ,g         * 
+                                  ffc133f7       290   func ,g         * 
 FILE=xputstr
-                                  ffc132ce  ffc133a9        dc
+                                  ffc13687  ffc13762        dc
   __Putstr
-                                  ffc132ce        dc   func ,g         * 
+                                  ffc13687        dc   func ,g         * 
 FILE=xlitob
-                                  ffc133aa  ffc134b3       10a
+                                  ffc13763  ffc1386c       10a
   __Litob
-                                  ffc133aa       10a   func ,g         * 
+                                  ffc13763       10a   func ,g         * 
 FILE=xgetfloa
-                                  ffc134b4  ffc13c2d       77a
+                                  ffc1386d  ffc13fe6       77a
   __Getfloat
-                                  ffc134b4       77a   func ,g         * 
+                                  ffc1386d       77a   func ,g         * 
 FILE=xgetstr
-                                  ffc13c2e  ffc13f49       31c
+                                  ffc13fe7  ffc14302       31c
   _ranmatch
-                                  ffc13c2e        42   func ,l         * 
+                                  ffc13fe7        42   func ,l         * 
   __Getstr
-                                  ffc13c70       2da   func ,g         * 
+                                  ffc14029       2da   func ,g         * 
 FILE=xgetmem
-                                  ffc13f4a  ffc13f64        1b
+                                  ffc14303  ffc1431d        1b
   __Getmem
-                                  ffc13f4a        1b   func ,g         * 
+                                  ffc14303        1b   func ,g         * 
 FILE=xgenld
-                                  ffc13f65  ffc141ed       289
+                                  ffc1431e  ffc145a6       289
   __Genld
-                                  ffc13f65       289   func ,g         * 
+                                  ffc1431e       289   func ,g         * 
 FILE=xstold
-                                  ffc141ee  ffc14327       13a
+                                  ffc145a7  ffc146e0       13a
   __Stoldx
-                                  ffc141ee       135   func ,g         * 
+                                  ffc145a7       135   func ,g         * 
   __Stold
-                                  ffc14323         5   func ,g         * 
+                                  ffc146dc         5   func ,g         * 
 FILE=localeco
-                                  ffc14328  ffc1432e         7
+                                  ffc146e1  ffc146e7         7
   _localeconv
-                                  ffc14328         7   func ,g         * 
+                                  ffc146e1         7   func ,g         * 
 FILE=xmbtowc
-                                  ffc1432f  ffc14486       158
+                                  ffc146e8  ffc1483f       158
   __Mbtowcx
-                                  ffc1432f       129   func ,g         * 
+                                  ffc146e8       129   func ,g         * 
   __Mbtowc
-                                  ffc14458        2f   func ,g         * 
+                                  ffc14811        2f   func ,g         * 
 FILE=xwctomb
-                                  ffc14487  ffc145ca       144
+                                  ffc14840  ffc14983       144
   __Wctombx
-                                  ffc14487       100   func ,g         * 
+                                  ffc14840       100   func ,g         * 
   __Wctomb
-                                  ffc14587        44   func ,g         * 
+                                  ffc14940        44   func ,g         * 
 FILE=xstate
-                                  ffc145cb  ffc145fc        32
+                                  ffc14984  ffc149b5        32
   __Getmbcurmax
-                                  ffc145cb        16   func ,g         * 
+                                  ffc14984        16   func ,g         * 
   __Getpmbstate
-                                  ffc145e1        1c   func ,g         * 
+                                  ffc1499a        1c   func ,g         * 
 FILE=xldscale
-                                  ffc145fd  ffc14600         4
+                                  ffc149b6  ffc149b9         4
   __LDscale
-                                  ffc145fd         4   func ,g         * 
+                                  ffc149b6         4   func ,g         * 
 FILE=xldunsca
-                                  ffc14601  ffc14604         4
+                                  ffc149ba  ffc149bd         4
   __LDunscale
-                                  ffc14601         4   func ,g         * 
+                                  ffc149ba         4   func ,g         * 
 FILE=xstoull
-                                  ffc14605  ffc1478e       18a
+                                  ffc149be  ffc14b47       18a
   __Stoullx
-                                  ffc14605       185   func ,g         * 
+                                  ffc149be       185   func ,g         * 
   __Stoull
-                                  ffc1478a         5   func ,g         * 
+                                  ffc14b43         5   func ,g         * 
 FILE=xstoll
-                                  ffc1478f  ffc1483e        b0
+                                  ffc14b48  ffc14bf7        b0
   __Stollx
-                                  ffc1478f        ab   func ,g         * 
+                                  ffc14b48        ab   func ,g         * 
   __Stoll
-                                  ffc1483a         5   func ,g         * 
+                                  ffc14bf3         5   func ,g         * 
 FILE=__COM_MOD64u
-                                  ffc1483f  ffc148c5        87
+                                  ffc14bf8  ffc14c7e        87
   __COM_MOD64u
-                                  ffc1483f         0   none ,g         * 
+                                  ffc14bf8         0   none ,g         * 
   _Loop_Init
-                                  ffc14849         0   none ,l         * 
+                                  ffc14c02         0   none ,l         * 
   _Loop
-                                  ffc1484d         0   none ,l         * 
+                                  ffc14c06         0   none ,l         * 
   _DivStart
-                                  ffc14859         0   none ,l         * 
+                                  ffc14c12         0   none ,l         * 
   _Success
-                                  ffc14867         0   none ,l         * 
+                                  ffc14c20         0   none ,l         * 
   _DivEnd
-                                  ffc1486f         0   none ,l         * 
+                                  ffc14c28         0   none ,l         * 
   IXI6DIV
-                                  ffc14870         0   none ,l         * 
+                                  ffc14c29         0   none ,l         * 
   IXI4DIV
-                                  ffc14882         0   none ,l         * 
+                                  ffc14c3b         0   none ,l         * 
   IXI2DIV
-                                  ffc14892         0   none ,l         * 
+                                  ffc14c4b         0   none ,l         * 
   I8I2DIV
-                                  ffc1489a         0   none ,l         * 
+                                  ffc14c53         0   none ,l         * 
   I4I2DIV
-                                  ffc148ba         0   none ,l         * 
+                                  ffc14c73         0   none ,l         * 
 FILE=_div
-                                  ffc148c6  ffc148d1         c
+                                  ffc14c7f  ffc14c8a         c
   _ldiv
-                                  ffc148c6         0   none ,g         * 
+                                  ffc14c7f         0   none ,g         * 
   _div
-                                  ffc148c6         0   none ,g         * 
+                                  ffc14c7f         0   none ,g         * 
 FILE=xwcstate
-                                  ffc148d2  ffc148ed        1c
+                                  ffc14c8b  ffc14ca6        1c
   __Getpwcstate
-                                  ffc148d2        1c   func ,g         * 
+                                  ffc14c8b        1c   func ,g         * 
 FILE=xdscale
-                                  ffc148ee  ffc14a71       184
+                                  ffc14ca7  ffc14e2a       184
   __Dscale
-                                  ffc148ee       184   func ,g         * 
+                                  ffc14ca7       184   func ,g         * 
 FILE=xdunscal
-                                  ffc14a72  ffc14ad5        64
+                                  ffc14e2b  ffc14e8e        64
   __Dunscale
-                                  ffc14a72        64   func ,g         * 
+                                  ffc14e2b        64   func ,g         * 
 FILE=xtolotab
-                                  ffc14ad6  ffc14aeb        16
+                                  ffc14e8f  ffc14ea4        16
   __Getptolower
-                                  ffc14ad6        16   func ,g         * 
+                                  ffc14e8f        16   func ,g         * 
 FILE=xldtento
-                                  ffc14aec  ffc14c49       15e
+                                  ffc14ea5  ffc15002       15e
   _dmul
-                                  ffc14aec        3a   func ,l         * 
+                                  ffc14ea5        3a   func ,l         * 
   __LDtentox
-                                  ffc14b26       124   func ,g         * 
+                                  ffc14edf       124   func ,g         * 
 FILE=xstoxflt
-                                  ffc14c4a  ffc14e33       1ea
+                                  ffc15003  ffc151ec       1ea
   __Stoxflt
-                                  ffc14c4a       1ea   func ,g         * 
+                                  ffc15003       1ea   func ,g         * 
 FILE=xstoflt
-                                  ffc14e34  ffc14ff2       1bf
+                                  ffc151ed  ffc153ab       1bf
   __Stoflt
-                                  ffc14e34       1bf   func ,g         * 
+                                  ffc151ed       1bf   func ,g         * 
 FILE=xstopfx
-                                  ffc14ff3  ffc150eb        f9
+                                  ffc153ac  ffc154a4        f9
   __Stopfx
-                                  ffc14ff3        f9   func ,g         * 
+                                  ffc153ac        f9   func ,g         * 
 FILE=xdnorm
-                                  ffc150ec  ffc1519b        b0
+                                  ffc154a5  ffc15554        b0
   __Dnorm
-                                  ffc150ec        b0   func ,g         * 
+                                  ffc154a5        b0   func ,g         * 
 
 SECTION=EXCEPTVECT
 FILE=.\src\smc_gen\r_bsp\mcu\rx72n\vecttbl.obj
