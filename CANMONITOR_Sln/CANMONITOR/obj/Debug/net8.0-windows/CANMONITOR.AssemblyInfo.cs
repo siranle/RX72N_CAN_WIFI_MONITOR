@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("CANMONITOR")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+9302bc9b8c727ed494afb9a85066599b7b3aa880")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+252f4eea2529da6d13e33d7d5bf69e4cb4a58d06")]
 [assembly: System.Reflection.AssemblyProductAttribute("CANMONITOR")]
 [assembly: System.Reflection.AssemblyTitleAttribute("CANMONITOR")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

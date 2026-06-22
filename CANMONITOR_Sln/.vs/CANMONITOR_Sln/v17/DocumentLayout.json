@@ -36,7 +36,7 @@
               "RelativeDocumentMoniker": "CANMONITOR\\CanService.cs",
               "ToolTip": "C:\\Users\\sirio\\Desktop\\TFG\\RX72N_CAN_WIFI_MONITOR\\CANMONITOR_Sln\\CANMONITOR\\CanService.cs",
               "RelativeToolTip": "CANMONITOR\\CanService.cs",
-              "ViewState": "AgIAANsAAAAAAAAAAAAiwO4AAAAMAAAAAAAAAA==",
+              "ViewState": "AgIAANkAAAAAAAAAAAAiwOUAAAAPAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-06-18T21:37:56.347Z",
               "EditorCaption": ""
@@ -61,8 +61,7 @@
               "ToolTip": "C:\\Users\\sirio\\Desktop\\TFG\\RX72N_CAN_WIFI_MONITOR\\CANMONITOR_Sln\\CANMONITOR\\App.xaml",
               "RelativeToolTip": "CANMONITOR\\App.xaml",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003549|",
-              "WhenOpened": "2026-06-18T21:31:05.061Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-18T21:31:05.061Z"
             },
             {
               "$type": "Document",
@@ -74,8 +73,7 @@
               "RelativeToolTip": "CANMONITOR\\MainWindow.xaml.cs",
               "ViewState": "AgIAAGoAAAAAAAAAAAAkwA4AAAA5AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-06-18T21:30:50.593Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-06-18T21:30:50.593Z"
             }
           ]
         }
