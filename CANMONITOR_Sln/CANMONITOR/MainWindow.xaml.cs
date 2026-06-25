@@ -9,19 +9,19 @@ namespace CANMONITOR
 {
     public partial class MainWindow : Window
     {
-        // ── Valores por defecto (mismos que el Program.cs original) ────────
+        
         private const string DefaultFolder =
             @"C:\Users\sirio\Desktop\TFG\RX72N_CAN_WIFI_MONITOR\CANMONITOR_Sln\Tramas_prueba";
         private const string DefaultIp = "192.168.1.131";
         private const int DefaultPort = 80;
 
-        // ── Modelo de datos para la tabla ───────────────────────────────────
+        
         private readonly ObservableCollection<CanFrame> _frames = new();
 
-        // ── Servicio TCP/CSV ────────────────────────────────────────────────
+       
         private readonly CanService _service = new();
 
-        // ── Colores de estado ───────────────────────────────────────────────
+        
         private static readonly SolidColorBrush BrushIdle = new(Color.FromRgb(0x30, 0x36, 0x3D));
         private static readonly SolidColorBrush BrushListening = new(Color.FromRgb(0xFF, 0xB3, 0x00)); // ámbar
         private static readonly SolidColorBrush BrushConnected = new(Color.FromRgb(0x00, 0xE6, 0x76)); // verde
@@ -31,26 +31,22 @@ namespace CANMONITOR
         {
             InitializeComponent();
 
-            // Valores por defecto en los campos
             TxtCsvPath.Text = Path.Combine(DefaultFolder, "can_log.csv");
             TxtIp.Text = DefaultIp;
             TxtPort.Text = DefaultPort.ToString();
 
-            // Enlazar la colección con el DataGrid
+            
             GridTramas.ItemsSource = _frames;
 
-            // Suscribirse a los eventos del servicio
             _service.FrameReceived += OnFrameReceived;
             _service.StatusChanged += OnStatusChanged;
         }
 
-        // ══════════════════════════════════════════════════════════════════
-        // EVENTOS DE BOTONES
-        // ══════════════════════════════════════════════════════════════════
+        
 
         private async void BtnConnect_Click(object sender, RoutedEventArgs e)
         {
-            // ── Validar IP ─────────────────────────────────────────────────
+            
             string ip = TxtIp.Text.Trim();
             if (!System.Net.IPAddress.TryParse(ip, out _))
             {
@@ -59,7 +55,7 @@ namespace CANMONITOR
                 return;
             }
 
-            // ── Validar puerto ─────────────────────────────────────────────
+            
             if (!int.TryParse(TxtPort.Text.Trim(), out int port) || port < 1 || port > 65535)
             {
                 MessageBox.Show("El puerto debe ser un número entre 1 y 65535.", "Error de configuración",
@@ -67,14 +63,14 @@ namespace CANMONITOR
                 return;
             }
 
-            // ── Resolver ruta CSV (misma lógica que el Program.cs original) ─
+            
             string csvPath = ResolveCsvPath(TxtCsvPath.Text.Trim());
-            TxtCsvPath.Text = csvPath; // mostrar la ruta resuelta
+            TxtCsvPath.Text = csvPath; 
 
-            // ── Actualizar UI ──────────────────────────────────────────────
+            
             SetConnectingState();
 
-            // ── Arrancar servicio en background ────────────────────────────
+            
             try
             {
                 await _service.StartAsync(ip, port, csvPath);
@@ -85,7 +81,7 @@ namespace CANMONITOR
                 SetStoppedState();
             }
 
-            // Al llegar aquí el servicio ha terminado (cliente desconectado o Stop())
+            
             SetStoppedState();
         }
 
@@ -116,10 +112,7 @@ namespace CANMONITOR
             TxtCount.Text = "0";
         }
 
-        // ══════════════════════════════════════════════════════════════════
-        // CALLBACKS DEL SERVICIO  (se llaman desde hilo de fondo → Dispatcher)
-        // ══════════════════════════════════════════════════════════════════
-
+        
         private void OnFrameReceived(CanFrame frame)
         {
             Dispatcher.Invoke(() =>
@@ -127,11 +120,11 @@ namespace CANMONITOR
                 _frames.Add(frame);
                 TxtCount.Text = _frames.Count.ToString();
 
-                // Auto-scroll a la última trama
+                
                 if (_frames.Count > 0)
                     GridTramas.ScrollIntoView(_frames[^1]);
 
-                // Indicador verde "conectado y recibiendo"
+                
                 StatusDot.Fill = BrushConnected;
             });
         }
@@ -142,7 +135,7 @@ namespace CANMONITOR
             {
                 TxtStatus.Text = msg;
 
-                // Actualizar indicador según el mensaje
+                
                 if (msg.StartsWith("Escuchando") || msg.StartsWith("Esperando"))
                 {
                     StatusDot.Fill = BrushListening;
@@ -166,9 +159,7 @@ namespace CANMONITOR
             });
         }
 
-        // ══════════════════════════════════════════════════════════════════
-        // HELPERS DE ESTADO UI
-        // ══════════════════════════════════════════════════════════════════
+        
 
         private void SetConnectingState()
         {
@@ -195,9 +186,7 @@ namespace CANMONITOR
             });
         }
 
-        // ══════════════════════════════════════════════════════════════════
-        // RESOLUCIÓN DE RUTA CSV  (lógica idéntica al Program.cs original)
-        // ══════════════════════════════════════════════════════════════════
+        
 
         private static string ResolveCsvPath(string entrada)
         {
@@ -209,13 +198,13 @@ namespace CANMONITOR
 
             if (tieneCarpeta)
             {
-                // Si es una carpeta existente o no tiene extensión → añadir nombre por defecto
+                
                 if (Directory.Exists(valor) || !Path.HasExtension(valor))
                     valor = Path.Combine(valor, "can_log.csv");
             }
             else
             {
-                // Solo nombre de archivo → guardar en carpeta por defecto
+                
                 if (!Path.HasExtension(valor))
                     valor += ".csv";
 
@@ -225,10 +214,7 @@ namespace CANMONITOR
             return valor;
         }
 
-        // ══════════════════════════════════════════════════════════════════
-        // CIERRE DE VENTANA
-        // ══════════════════════════════════════════════════════════════════
-
+       
         protected override void OnClosed(EventArgs e)
         {
             _service.Stop();

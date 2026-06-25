@@ -10,9 +10,7 @@ using System.Threading.Tasks;
 
 namespace CANMONITOR
 {
-    /// <summary>
-    /// Datos de una trama CAN recibida y ya parseada.
-    /// </summary>
+    
     public class CanFrame
     {
         public string Timestamp { get; set; } = string.Empty;
@@ -23,26 +21,21 @@ namespace CANMONITOR
         public string Data3 { get; set; } = string.Empty;
     }
 
-    /// <summary>
-    /// Servidor TCP que recibe tramas CAN de la placa RX72N y las persiste en CSV.
-    /// Toda la lógica es idéntica al Program.cs original; sólo se adapta para
-    /// ejecutarse en un hilo de fondo y notificar a la UI mediante eventos.
-    /// </summary>
+   
     public class CanService
     {
-        // ── Expresión regular original ──────────────────────────────────────
+        
         private static readonly Regex CanLineRegex = new Regex(
             @"CAN_ID:\s*0x([0-9A-Fa-f]+)\s*->\s*DATA:\s*([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})\s+([0-9A-Fa-f]{2})",
             RegexOptions.Compiled);
 
-        // ── Eventos para la UI ──────────────────────────────────────────────
-        /// <summary>Se dispara cada vez que llega una trama CAN válida.</summary>
+        
         public event Action<CanFrame>? FrameReceived;
 
-        /// <summary>Mensajes de log (estado, errores, avisos).</summary>
+        
         public event Action<string>? StatusChanged;
 
-        // ── Estado interno ─────────────────────────────────────────────────
+       
         private CancellationTokenSource? _cts;
         private StreamWriter? _csvWriter;
         private string _csvPath = string.Empty;
@@ -51,9 +44,7 @@ namespace CANMONITOR
 
         public bool IsRunning => _cts is { IsCancellationRequested: false };
 
-        // ── API pública ────────────────────────────────────────────────────
-
-        /// <summary>Arranca el servidor TCP en un hilo de fondo.</summary>
+        
         public Task StartAsync(string ip, int port, string csvPath)
         {
             if (IsRunning)
@@ -65,28 +56,25 @@ namespace CANMONITOR
             return Task.Run(() => Run(ip, port, _cts.Token), _cts.Token);
         }
 
-        /// <summary>Detiene el servidor y cierra el fichero CSV.</summary>
+      
         public void Stop()
         {
             _cts?.Cancel();
 
-            // Cerrar la conexión activa (si hay un cliente conectado) para
-            // desbloquear inmediatamente el stream.Read() que pueda estar
-            // esperando datos. Sin esto, el hilo no se entera de que hay
-            // que parar hasta que llega (o falla) el siguiente Read().
-            try { _activeClient?.Close(); } catch { /* ya cerrado */ }
+           
+            try { _activeClient?.Close(); } catch {  }
 
-            // Por si Stop() se llama mientras seguimos en AcceptTcpClient()
-            try { _server?.Stop(); } catch { /* ya detenido */ }
+            
+            try { _server?.Stop(); } catch { }
         }
 
-        // ── Lógica TCP (equivalente al Main() original) ────────────────────
+        
 
         private void Run(string ip, int port, CancellationToken token)
         {
             TcpListener? server = null;
 
-            // Preparar CSV ─────────────────────────────────────────────────
+            
             try
             {
                 string? carpeta = Path.GetDirectoryName(_csvPath);
@@ -104,7 +92,7 @@ namespace CANMONITOR
                 return;
             }
 
-            // Servidor TCP ──────────────────────────────────────────────────
+            
             try
             {
                 IPAddress localAddr = IPAddress.Parse(ip);
@@ -114,7 +102,7 @@ namespace CANMONITOR
 
                 StatusChanged?.Invoke($"Escuchando en {ip}:{port} …");
 
-                // Registrar cancelación para desbloquear AcceptTcpClientAsync
+                
                 token.Register(() => server.Stop());
 
                 while (!token.IsCancellationRequested)
@@ -128,13 +116,13 @@ namespace CANMONITOR
                     }
                     catch (SocketException) when (token.IsCancellationRequested)
                     {
-                        break; // Stop() llamado → salir limpiamente
+                        break; 
                     }
 
                     StatusChanged?.Invoke("Cliente conectado");
                     _activeClient = client;
 
-                    // KeepAlive (igual que el original) ────────────────────
+                    
                     client.Client.SetSocketOption(SocketOptionLevel.Socket,
                         SocketOptionName.KeepAlive, true);
                     client.Client.SetSocketOption(SocketOptionLevel.Tcp,
@@ -162,12 +150,12 @@ namespace CANMONITOR
                                 string contenido = pending.ToString();
                                 string[] partes = contenido.Split('\n');
 
-                                // Igual que en el original: todas las líneas completas
+                               
                                 for (int idx = 0; idx < partes.Length - 1; idx++)
                                     ProcesarLinea(partes[idx]);
 
                                 pending.Clear();
-                                pending.Append(partes[^1]); // última parte (puede ser incompleta)
+                                pending.Append(partes[^1]); 
                             }
 
                             if (!token.IsCancellationRequested)
@@ -175,15 +163,13 @@ namespace CANMONITOR
                         }
                         catch (IOException ex)
                         {
-                            // Si la excepción viene de que Stop() cerró el socket a
-                            // propósito, no es un error real: simplemente paramos.
+                            
                             if (!token.IsCancellationRequested)
                                 StatusChanged?.Invoke($"Cliente desconectado (conexión perdida): {ex.Message}");
                         }
                         catch (ObjectDisposedException)
                         {
-                            // Mismo caso: el socket se cerró desde Stop() mientras
-                            // estaba bloqueado en Read(). Salida limpia, sin log de error.
+
                         }
                         finally
                         {
@@ -207,7 +193,7 @@ namespace CANMONITOR
             }
         }
 
-        // ── Parser de línea (idéntico al original) ─────────────────────────
+        
 
         private void ProcesarLinea(string linea)
         {
