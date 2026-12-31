@@ -1,5 +1,7 @@
 # Analizador CAN remoto
 
+**Español** · [English](README.en.md)
+
 Sistema embebido que captura el tráfico de un bus CAN y lo envía por WiFi a un PC, donde las tramas se ven en tiempo real y se guardan en un archivo CSV.
 
 **Tecnologías:** C · FreeRTOS · CAN 2.0 · TCP/IP · UART · Renesas RX72N y RX63N · ESP32 · C# · .NET 8 · WPF
@@ -146,13 +148,6 @@ El sistema es una prueba de concepto. Los siguientes pasos serían:
 **Desarrollo propio:** la aplicación de la RX72N (`CAN_LAN.c`), los dos programas de PC y, en el emisor RX63N, el envío de ráfagas con contador y la selección del número de tramas.
 
 **Código de terceros:** el emisor RX63N parte de la demo CAN de Renesas. El driver del ESP32 es de Renesas, adaptado para que funcionara con el módulo de la placa. Los demás drivers de Renesas y FreeRTOS pertenecen a sus autores y conservan sus licencias.
-
-## Sobre el proyecto
-
-Trabajo de Fin de Grado de **Sirio Randazzo Lecubarri**, Grado en Ingeniería Informática - Ingeniería de Computadores, Universidad de Sevilla, curso 2025/26.
-
-Contacto: [github.com/siranle](https://github.com/siranle)
-
 
 ## Sobre el proyecto
 
