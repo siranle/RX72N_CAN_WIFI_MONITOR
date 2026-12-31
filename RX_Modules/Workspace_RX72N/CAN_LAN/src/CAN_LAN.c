@@ -37,8 +37,8 @@ extern void abort(void);
 #endif
 
 /* === CONFIGURA DE RED === */
-#define WIFI_SSID     "DIGIFIBRA-EXsP"//"thesirius"
-#define WIFI_PASSWORD "Pue7zHutezDP"//"12345678"
+#define WIFI_SSID     "SSID"
+#define WIFI_PASSWORD "Password"
 const uint16_t socket_port = 80;
 
 
