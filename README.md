@@ -8,11 +8,17 @@ Sistema embebido que captura el tráfico de un bus CAN y lo envía por WiFi a un
 
 *Prototipo en funcionamiento: pasarela RX72N (izquierda), generador de tramas RX63N (derecha) y transceptor CAN (abajo).*
 
+## Resultados
+
+- **Sin pérdidas en las pruebas finales:** ráfagas de 10, 20 y 50 tramas recibidas completas en el PC ([ver captura](CANMONITOR_Sln/Tramas_prueba/can_log9.csv)).
+- **Reconexión automática** si falla el WiFi o el PC, sin reiniciar la placa.
+- **Material por 217 €**, IVA incluido, con placas de desarrollo.
+
 ## Qué problema resuelve
 
 El bus CAN comunica entre sí los controladores de un coche, un ascensor o una línea de producción. Para diagnosticarlo, lo habitual es desplazarse hasta la máquina y conectar un analizador por cable.
 
-Esta pasarela permite hacer la primera comprobación desde el puesto de trabajo. Si el tráfico es correcto, el bus queda descartado como causa del fallo sin necesidad de desplazarse. Ya existen equipos comerciales con WiFi, pero son de gama profesional; este prototipo usa placas de desarrollo y costó 217 € en material, IVA incluido.
+Esta pasarela permite hacer la primera comprobación desde el puesto de trabajo. Si el tráfico es correcto, el bus queda descartado como causa del fallo sin necesidad de desplazarse.
 
 ## Cómo funciona
 
@@ -31,23 +37,11 @@ flowchart LR
 2. La **RX72N** es el núcleo del proyecto: captura cada trama por interrupción, la guarda en una cola de FreeRTOS y la envía por WiFi.
 3. La **aplicación de PC** hace de servidor TCP: muestra las tramas en una tabla y las escribe en un CSV con fecha y hora.
 
-## Resultados
+## Decisiones técnicas
 
-**La versión final recibió completas las ráfagas de 10, 20 y 50 tramas.** El primer byte de cada trama es un contador, de modo que cualquier pérdida aparece como un hueco en el CSV.
-
-| Versión del firmware | Tramas enviadas | Tramas recibidas |
-|---|---:|---:|
-| Recepción por sondeo | 10 | entre 5 y 8 |
-| Interrupciones, envío sin comprobar | 20 | 15 |
-| **Final** | **50** | **50** |
-
-Las capturas de las dos últimas filas están en [`can_log.csv`](CANMONITOR_Sln/Tramas_prueba/can_log.csv) y [`can_log9.csv`](CANMONITOR_Sln/Tramas_prueba/can_log9.csv).
-
-## El firmware por dentro
-
-El código principal está en [`CAN_LAN.c`](RX_Modules/Workspace_RX72N/CAN_LAN/src/CAN_LAN.c).
-
-**La recepción y el envío están separados.** Las tramas CAN llegan muy seguidas y el WiFi es más lento. La interrupción solo lee la trama y la deja en la cola; una tarea aparte la envía cuando puede.
+- **Interrupciones en lugar de sondeo.** Con sondeo llegaban entre 5 y 8 de cada 10 tramas; con interrupciones llegan todas.
+- **Una cola de FreeRTOS entre el CAN y el WiFi.** La captura no espera a la red, que es más lenta, y las tramas se envían en lotes de hasta 50.
+- **Envío TCP con comprobación de bytes.** El firmware repite cada envío hasta completarlo, y así las ráfagas de 50 tramas llegan enteras.
 
 ```mermaid
 flowchart LR
@@ -56,9 +50,7 @@ flowchart LR
     T --> W["Envío por WiFi"]
 ```
 
-**Las tramas se envían en lotes.** Cada envío por el ESP32 tiene un coste fijo de comandos AT, así que la tarea agrupa todas las tramas que haya en la cola, hasta 50.
-
-**La conexión se recupera sola.** Una máquina de estados detecta si falla el WiFi o el servidor y vuelve a conectar sin reiniciar la placa. Si no hay WiFi, lo reintenta cada 5 segundos.
+El código principal está en [`CAN_LAN.c`](RX_Modules/Workspace_RX72N/CAN_LAN/src/CAN_LAN.c). Una máquina de estados gestiona la conexión:
 
 ```mermaid
 stateDiagram-v2
@@ -72,44 +64,29 @@ stateDiagram-v2
     C --> S: error al enviar
 ```
 
-**Hay dos modos de recepción.** `MODO_INTERRUPCIONES` elige al compilar entre interrupciones, que es el modo normal, y sondeo (*polling*), más lento pero más cómodo para depurar.
+## La aplicación de PC
 
-## Problemas resueltos
+[`CANMONITOR`](CANMONITOR_Sln/CANMONITOR) es una aplicación de escritorio en C# y WPF que muestra las tramas en tiempo real y las guarda en CSV. La red funciona en un hilo aparte, así que la ventana no se bloquea, y detecta la desconexión de la placa en unos 25 segundos.
 
-**Se perdían tramas al leer el bus.** Con sondeo, de cada 10 tramas llegaban entre 5 y 8: entre una lectura y la siguiente, las tramas nuevas sobrescribían a las anteriores. Al pasar a interrupciones, los huecos desaparecieron.
+```text
+La placa envía:   CAN_ID: 0x1 -> DATA: 00 11 22 33
+El PC guarda:     2026-06-22 19:07:18.866;0x1;0x00;0x11;0x22;0x33
+```
 
-**Las ráfagas grandes llegaban cortadas.** A partir de unas 15 tramas se perdía el final. La función de envío del driver WiFi tiene un límite de bytes por llamada y devuelve cuántos ha enviado, un valor que no se comprobaba. La solución fue repetir el envío hasta completar todos los bytes.
-
-**La placa RX72N no respondía en el bus.** El generador indicaba error en cada trama porque nadie la confirmaba (ACK). Un analizador CAN externo permitió descartar el cableado. El periférico estaba bien configurado, pero seguía en modo reposo: faltaba la llamada que lo pone en modo operativo.
-
-**El driver WiFi bloqueaba el arranque.** La librería de Renesas para el ESP32 estaba descatalogada y usaba comandos AT que el módulo ya no admitía. Depurando paso a paso se localizaron y eliminaron los que causaban el bloqueo.
+También hay una versión de consola, [`WIFI_MONITOR`](WIFI_MONITOR-Sol/WIFI_MONITOR).
 
 ## Cómo se ha probado
 
 Cada bloque se validó por separado antes de unirlo al resto:
 
 - **Generador:** primero en bucle interno y después con un analizador USB-CAN comercial y SavvyCAN, ajenos al proyecto.
-- **Cadena completa:** ráfagas de 10 a 50 tramas, comprobando en el CSV que el contador no tuviera saltos.
+- **Cadena completa:** ráfagas de 10 a 50 tramas, comprobando en el CSV que no faltara ninguna. Cada trama lleva un contador que delata cualquier hueco.
 - **Recuperación ante fallos:** contraseña WiFi incorrecta, punto de acceso apagado, PC sin responder y pasarela detenida sin cerrar la conexión.
 
-## La aplicación de PC
-
-[`CANMONITOR`](CANMONITOR_Sln/CANMONITOR) es una aplicación de escritorio en C# y WPF. Permite elegir la IP, el puerto y el archivo CSV, e indica con un color el estado de la conexión.
-
-- **Reconstruye las líneas.** TCP entrega un flujo de bytes, no mensajes, así que una trama puede llegar partida en dos lecturas. La aplicación guarda el trozo incompleto hasta que llega el resto.
-- **Detecta cortes** en unos 25 segundos mediante *keepalive* de TCP, aunque la placa se apague de golpe.
-- **No bloquea la ventana**, porque la red trabaja en un hilo aparte.
-
-La placa envía cada trama como una línea de texto, y el PC la guarda como una fila:
-
-```text
-Recibido:  CAN_ID: 0x1 -> DATA: 00 11 22 33
-Guardado:  2026-06-22 19:07:18.866;0x1;0x00;0x11;0x22;0x33
-```
-
-[`WIFI_MONITOR`](WIFI_MONITOR-Sol/WIFI_MONITOR) es la versión de consola, más sencilla.
-
 ## Puesta en marcha
+
+<details>
+<summary>Requisitos, conexiones y pasos</summary>
 
 **Requisitos**
 
@@ -144,6 +121,8 @@ Las salidas CANH y CANL del transceptor van a los pines J6.1 y J6.3 de la RX63N.
 4. Indicar la IP del PC, el puerto 80 y el archivo CSV de destino, y pulsar **Conectar**. El cortafuegos de Windows debe permitir la conexión entrante.
 5. Pulsar **SWITCH 1** en la RX63N para enviar una ráfaga. **SWITCH 2** aumenta el número de tramas de 10 en 10 y **SWITCH 3** lo reduce.
 
+</details>
+
 ## Estructura del repositorio
 
 | Carpeta | Contenido |
@@ -155,23 +134,25 @@ Las salidas CANH y CANL del transceptor van a los pines J6.1 y J6.3 de la RX63N.
 
 ## Alcance y posibles mejoras
 
-El sistema es una prueba de concepto. Esta versión tiene los siguientes límites:
+El sistema es una prueba de concepto. Los siguientes pasos serían:
 
-| Situación actual | Mejora posible |
-|---|---|
-| Transmite los 4 primeros bytes de datos de cada trama | Transmitir los 8 bytes que admite CAN, junto con la longitud |
-| Recibe identificadores estándar de 11 bits | Admitir también los extendidos de 29 bits |
-| El PC asigna la fecha y hora al recibir la trama | Asignarla en la placa, para registrar el instante de llegada al bus |
-| Descarta las tramas que llegan sin conexión con el PC | Almacenarlas hasta recuperar la conexión |
-| No cuenta las tramas perdidas si se llena la cola | Contarlas y mostrarlas en la aplicación |
-| Envía los datos en texto plano | Cifrar la conexión con TLS y usar un formato binario más compacto |
-| La red y la IP de destino se fijan al compilar | Configurarlas sin recompilar el firmware |
+- Transmitir los 8 bytes de datos de cada trama; ahora se envían los 4 primeros.
+- Admitir identificadores extendidos de 29 bits, además de los estándar de 11.
+- Cifrar la conexión con TLS.
+- Configurar la red sin recompilar el firmware.
 
 ## Autoría y código de terceros
 
 **Desarrollo propio:** la aplicación de la RX72N (`CAN_LAN.c`), los dos programas de PC y, en el emisor RX63N, el envío de ráfagas con contador y la selección del número de tramas.
 
-**Código de terceros:** el emisor RX63N parte de la demo CAN de Renesas. El driver del ESP32 es de Renesas, con los cambios descritos arriba. Los demás drivers de Renesas y FreeRTOS pertenecen a sus autores y conservan sus licencias.
+**Código de terceros:** el emisor RX63N parte de la demo CAN de Renesas. El driver del ESP32 es de Renesas, adaptado para que funcionara con el módulo de la placa. Los demás drivers de Renesas y FreeRTOS pertenecen a sus autores y conservan sus licencias.
+
+## Sobre el proyecto
+
+Trabajo de Fin de Grado de **Sirio Randazzo Lecubarri**, Grado en Ingeniería Informática - Ingeniería de Computadores, Universidad de Sevilla, curso 2025/26.
+
+Contacto: [github.com/siranle](https://github.com/siranle)
+
 
 ## Sobre el proyecto
 
